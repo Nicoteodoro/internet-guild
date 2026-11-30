@@ -12,106 +12,306 @@
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
-  :root { color-scheme: dark; --fg: #ffffff; --grey: #7c7c7c; --line: #1c1c1c; --tick: #ffffff; }
-  html, body { margin: 0; height: 100%; background: #000000; color: var(--fg); }
+  :root { color-scheme: dark; --black: #ffffff; --fg: #ffffff; --grey: #7c7c7c; }
+  html, body { margin: 0; background: #000000; color: var(--fg); }
   body {
     font-family: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  p, h1 { margin: 0; }
+  p, h1, h2, figure { margin: 0; }
   a { color: inherit; text-decoration: none; }
+  body.locked { overflow: hidden; }
 
-  /* three columns: small notes in the corners, everything else in the middle */
-  .page { display: grid; grid-template-columns: 1fr minmax(0, 910px) 1fr; min-height: 100vh; min-height: 100svh; }
-  .side { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 48px;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; line-height: 14px; color: #6a6a6a; }
-  .side.right { text-align: right; }
-  .side a:hover { color: var(--fg); }
+  /* one screen: bar, title, the moving row of work, clients */
+  .page { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; }
 
-  .center { position: relative; display: flex; flex-direction: column; align-items: center; padding: 48px 24px; text-align: center;
-    border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-  /* short marks where the lines meet the top and bottom of the screen */
-  .center::before, .center::after { content: ""; position: absolute; left: -1px; right: -1px; height: 12px;
-    border-left: 1px solid var(--tick); border-right: 1px solid var(--tick); }
-  .center::before { top: 0; }
-  .center::after { bottom: 0; }
+  .top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 24px; }
+  .nav { display: flex; gap: 24px; font-size: 13px; line-height: 16px; color: #a0a0a0; }
+  .nav a:hover { color: var(--fg); }
+  .logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .logo img { display: block; width: 150px; height: auto; filter: invert(1); } /* the logo file is black */
 
-  .logo img { display: block; width: 170px; height: auto; filter: invert(1); } /* the logo file is black */
+  .btn { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; border-radius: 4px;
+    background: #ffffff; color: #000000; transition: background .2s ease; }
+  .btn:hover { background: #dcdcdc; }
 
-  .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 0; }
-  h1 { font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
-  .lede { margin-top: 16px; max-width: 420px; font-size: 15px; line-height: 21px; letter-spacing: -0.01em; text-wrap: balance; }
-  .lede .g { color: var(--grey); }
+  .hero { flex: none; padding: 32px 24px 0; text-align: center; }
+  .kicker { font-size: 13px; line-height: 16px; font-weight: 500; }
+  h1 { margin-top: 14px; font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+  .hero .btn { margin-top: 22px; }
 
-  .actions { display: flex; gap: 6px; margin-top: 24px; }
-  .btn { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; border-radius: 2px; transition: background .2s ease; }
-  .btn.light { background: #1a1a1a; }
-  .btn.light:hover { background: #262626; }
-  .btn.dark { background: #ffffff; color: #000000; }
-  .btn.dark:hover { background: #e6e6e6; }
+  /* the carousel: scroll, swipe or drag to move it sideways; it bends like a curved screen */
+  .reel { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .reel.dragging { cursor: grabbing; }
+  .track { display: flex; align-items: flex-start; gap: 48px; will-change: transform; }
+  .card { flex: none; display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .card .media { position: relative; height: var(--h); aspect-ratio: var(--ar); background: #141414; overflow: hidden; }
+  .card img, .card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+  .card .loaded { opacity: 1; }
+  .card .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 12px; line-height: 15px; }
+  .card .cap b { display: block; font-weight: 500; }
+  .card .cap span { color: var(--grey); }
+  .card:focus-visible { outline: 2px solid #ffffff; outline-offset: 6px; }
 
-  .clients { margin-top: 80px; }
-  .clients p { font-size: 11px; line-height: 14px; color: #6a6a6a; }
+  .foot { flex: none; position: relative; display: flex; justify-content: center; padding: 8px 24px 28px; }
   /* client logos to come: grey placeholders for now */
-  .logos { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 96px); gap: 18px 28px; justify-content: center; }
-  .logos li { height: 22px; background: #1a1a1a; border-radius: 2px; }
+  .logos { list-style: none; margin: 0; padding: 0; display: flex; gap: 40px; }
+  .logos li { width: 96px; height: 22px; background: #1a1a1a; border-radius: 2px; }
+  .foot .note { position: absolute; right: 24px; bottom: 28px; font-size: 12px; line-height: 15px; color: var(--grey); }
+  .foot .note b { font-weight: 500; color: var(--fg); }
 
-  @media (max-width: 1100px) {
-    .page { grid-template-columns: 1fr; }
-    .side { display: none; }
-    .center { border: 0; padding-top: 32px; }
-    .center::before, .center::after { display: none; }
-  }
-  @media (max-width: 600px) {
+  /* the project window: one piece, a macOS window in liquid glass */
+  .shade { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 24px;
+    background: rgba(255, 255, 255, 0); transition: background .35s ease, backdrop-filter .35s ease, -webkit-backdrop-filter .35s ease; }
+  .shade.open { display: flex; }
+  .shade.shown { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .win { position: relative; display: flex; flex-direction: column; max-width: 100%; max-height: 100%; border-radius: 26px; overflow: hidden;
+    background: rgba(40, 40, 44, 0.5);
+    -webkit-backdrop-filter: blur(40px) saturate(1.8); backdrop-filter: blur(40px) saturate(1.8);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+      0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 30px 80px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+    opacity: 0; transform: scale(0.2); transition: transform .45s cubic-bezier(.2, .9, .25, 1), opacity .25s ease; }
+  .win::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.05)); }
+  .shown .win { opacity: 1; transform: none; }
+  .bar { position: relative; flex: none; display: flex; align-items: center; gap: 18px; height: 48px; padding: 0 18px; }
+  .lights { display: flex; gap: 8px; }
+  .lights span, .lights button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+  .lights .close { background: #ff5f57; cursor: pointer; }
+  .lights .min { background: #febc2e; }
+  .lights .max { background: #28c840; }
+  .lights .close:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+  .bar h2 { font-size: 13px; line-height: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row { position: relative; padding: 0 12px 12px; }
+  .frame .media { border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, 0.04); }
+  .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  @media (max-width: 800px) {
+    .nav { gap: 16px; }
+    .logo { position: static; transform: none; }
+    .logo img { width: 120px; }
+    .top .btn { display: none; }
     h1 { font-size: 30px; line-height: 34px; }
-    .logos { grid-template-columns: repeat(3, 88px); gap: 16px 20px; }
-    .clients { margin-top: 56px; }
+    .logos { gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .logos li { width: 72px; }
+    .foot .note { display: none; }
+    .track { gap: 24px; }
+    .shade { padding: 12px; }
   }
+  @media (prefers-reduced-motion: reduce) { .win, .shade, .card img, .card video { transition: none; } }
 </style>
 </head>
 <body>
 
 <div class="page">
-  <aside class="side left">
-    <a href="/">internetguild.co</a>
-    <span>© 2026 Internet Guild</span>
-  </aside>
-
-  <main class="center">
+  <header class="top">
+    <nav class="nav" aria-label="Main">
+      <a href="/works">Work</a>
+      <a href="mailto:hello@internetguild.co">About</a>
+    </nav>
     <a class="logo" href="/" aria-label="Internet Guild"><img src="/logo.svg?v=3" alt="Internet Guild" width="2683" height="425"></a>
+    <a class="btn" href="mailto:hello@internetguild.co">Hire the guild</a>
+  </header>
 
-    <section class="hero">
-      <h1>Design and engineering<br>for the new web</h1>
-      <p class="lede">We design, build and ship websites, products and AI&#8209;powered experiences <span class="g">for founders who embrace simplicity.</span></p>
-      <div class="actions">
-        <a class="btn light" href="/works">View works</a>
-        <a class="btn dark" href="mailto:hello@internetguild.co">Hire the guild</a>
-      </div>
+  <section class="hero">
+    <p class="kicker">Internet Guild&copy;</p>
+    <h1>Design and engineering for the new web</h1>
+    <a class="btn" href="mailto:hello@internetguild.co">Hire the guild</a>
+  </section>
 
-      <div class="clients">
-        <p>Our clients</p>
-        <ul class="logos" aria-label="Client logos coming soon">
-          <li></li><li></li><li></li><li></li><li></li><li></li>
-          <li></li><li></li><li></li><li></li><li></li><li></li>
-          <li></li><li></li><li></li><li></li><li></li><li></li>
-        </ul>
-      </div>
-    </section>
-  </main>
+  <section class="reel" id="reel" aria-label="Projects, scroll sideways">
+    <div class="track" id="track"></div>
+  </section>
 
-  <aside class="side right">
-    <span id="clock" aria-label="Local time">&nbsp;</span>
-    <a href="mailto:hello@internetguild.co">hello@internetguild.co</a>
-  </aside>
+  <footer class="foot">
+    <ul class="logos" aria-label="Client logos coming soon">
+      <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    <p class="note"><b>Humans</b> / AI</p>
+  </footer>
+</div>
+
+<div class="shade" id="shade">
+  <div class="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="bar">
+      <div class="lights"><button class="close" type="button" aria-label="Close"></button><span class="min"></span><span class="max"></span></div>
+      <h2 id="win-title"></h2>
+    </div>
+    <div class="row" id="row"></div>
+  </div>
 </div>
 
 <script>
 (function () {
-  // the time where the visitor is, like the clock in the corner of a desktop
-  var c = document.getElementById("clock");
-  function tick() { c.textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }); }
-  tick(); setInterval(tick, 15000);
+  "use strict";
+  var PROJECTS = [
+    {"client": "Towerbank", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/towerbank-poster.webp", "desc": "Towerbank credit card street poster."},
+    {"client": "Towerbank", "tags": ["brand"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/towerbank-cards.mp4", "desc": "Towerbank Visa cards.", "poster": "/projects/poster-towerbank-cards.webp"},
+    {"client": "Towerbank", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/towerbank-app.webp", "desc": "Towerbank investments app on iPhone."},
+    {"client": "Towerbank", "tags": ["web", "product"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/towerbank-website-ui.mp4", "desc": "Towerbank website interface.", "poster": "/projects/poster-towerbank-website-ui.webp"},
+    {"client": "Numia", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-icons.webp", "desc": "Numia icon system."},
+    {"client": "Numia", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-poster.webp", "desc": "Numia poster on a concrete wall."},
+    {"client": "Numia", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-website-laptop.webp", "desc": "Numia website on a MacBook."},
+    {"client": "Numia", "tags": ["web", "product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-website-mobile.webp", "desc": "Numia website on iPhone."},
+    {"client": "Numia", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-website-sections.webp", "desc": "Numia website sections."},
+    {"client": "Numia", "tags": ["web", "product"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/numia-customer-journey.mp4", "desc": "Numia customer journey website on a laptop.", "poster": "/projects/poster-numia-customer-journey.webp"},
+    {"client": "Numia", "tags": ["product", "ai"], "w": 630, "h": 880, "type": "video", "src": "/projects/numia-virtual-assistance.mp4", "desc": "Numia virtual assistance interface.", "poster": "/projects/poster-numia-virtual-assistance.webp"},
+    {"client": "Emi", "tags": ["brand"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/emi-brand.mp4", "desc": "Emi brand identity.", "poster": "/projects/poster-emi-brand.webp"},
+    {"client": "Emi", "tags": ["web"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/emi-website.mp4", "desc": "Emi website.", "poster": "/projects/poster-emi-website.webp"},
+    {"client": "Emi", "tags": ["web"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/emi-website-es.mp4", "desc": "Emi website in Spanish on laptops.", "poster": "/projects/poster-emi-website-es.webp"},
+    {"client": "Emi", "tags": ["web", "product"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/emi-onboarding.mp4", "desc": "Emi onboarding website on a laptop.", "poster": "/projects/poster-emi-onboarding.webp"},
+    {"client": "Emi", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/emilabs-report.webp", "desc": "Emi report on an iPad."},
+    {"client": "Great Sky Solar", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-website.webp", "desc": "Great Sky Solar homepage and savings calculator."},
+    {"client": "Great Sky Solar", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-products.webp", "desc": "Great Sky Solar product cards."},
+    {"client": "Great Sky Solar", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-team.webp", "desc": "Great Sky Solar team page."},
+    {"client": "Studio", "tags": ["product", "ai"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/agent-activity-panel.webp", "desc": "Agent activity panel on a studio display."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/token-statement.webp", "desc": "Token statement dashboard on a studio display."},
+    {"client": "xrank", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/xrank.webp", "desc": "xrank.tech leaderboard on a MacBook."},
+    {"client": "China.Supply", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/china-supply.webp", "desc": "China.Supply landing page on a MacBook."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/journal-app.webp", "desc": "Journal app on iPhone resting on concrete blocks."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/journal-app-closeup.webp", "desc": "Journal app on iPhone, close-up."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/calm-app-login.webp", "desc": "Calm app login screen on iPhone."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/music-player.webp", "desc": "Music player interface."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/writing-app.webp", "desc": "Writing app on a MacBook."},
+    {"client": "Godzilla Minus One", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/godzilla-minus-one-poster.webp", "desc": "Godzilla Minus One poster."},
+    {"client": "Godzilla Minus One", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/godzilla-minus-one-bus-stop.webp", "desc": "Godzilla Minus One poster at a bus stop."},
+    {"client": "Nine2Five", "tags": ["product", "brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/nine2five.webp", "desc": "Nine2Five work glasses spec sheet and stage screen."},
+    {"client": "Internet Guild", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/ids-shopping-bag.webp", "desc": "Internet Guild shopping bag."},
+    {"client": "Towerbank", "tags": ["brand"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/towerbank-campaign.mp4", "desc": "Towerbank campaign.", "poster": "/projects/poster-towerbank-campaign.webp"},
+    {"client": "Numia", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-stationery.webp", "desc": "Numia stationery."},
+    {"client": "Great Sky Solar", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-calculator.webp", "desc": "Great Sky Solar savings calculator."},
+    {"client": "Great Sky Solar", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-monitoring.webp", "desc": "Great Sky Solar monitoring app."}
+  ];
+
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reel = document.getElementById("reel"), track = document.getElementById("track"), cards = [];
+
+  // the list twice in a row, so the carousel never ends
+  for (var copy = 0; copy < 2; copy++) {
+    PROJECTS.forEach(function (p, i) {
+      var b = el("button", "card"), box = el("div", "media"), cap = el("div", "cap"), m;
+      b.type = "button"; b.setAttribute("aria-label", p.desc.replace(/\.$/, ""));
+      if (copy) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
+      box.style.setProperty("--ar", (p.w / p.h).toFixed(4));
+      if (p.type === "video") {
+        m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
+        m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); m.setAttribute("aria-hidden", "true"); if (p.poster) m.poster = p.poster;
+      } else { m = el("img"); m.alt = ""; m.decoding = "async"; m.draggable = false; }
+      var left = el("div"), name = el("b"), what = el("span"), right = el("span");
+      name.textContent = p.client; what.textContent = p.desc.replace(/\.$/, "");
+      right.textContent = p.tags.map(function (t) { return t === "ai" ? "AI" : t.charAt(0).toUpperCase() + t.slice(1); }).join(" · ");
+      left.appendChild(name); left.appendChild(what); cap.appendChild(left); cap.appendChild(right);
+      box.appendChild(m); b.appendChild(box); b.appendChild(cap); track.appendChild(b);
+      var c = { el: b, p: p, m: m, requested: false, inView: false };
+      cards.push(c);
+      b.addEventListener("click", function (e) { if (moved > 6) { e.preventDefault(); return; } open(p, b); });
+    });
+  }
+
+  function load(c) {
+    if (c.requested) return; c.requested = true;
+    var done = function () { c.m.classList.add("loaded"); if (c.p.type === "video" && c.inView && !reduced) c.m.play().catch(function () {}); };
+    if (c.p.type === "video") { c.m.addEventListener("loadeddata", done, { once: true }); c.m.src = c.p.src; c.m.load(); }
+    else { c.m.addEventListener("load", done, { once: true }); c.m.src = c.p.src; if (c.m.complete && c.m.naturalWidth) done(); }
+  }
+
+  // card height follows the space between the title and the client logos
+  function size() {
+    var h = Math.max(180, Math.min(window.innerWidth < 800 ? 300 : 520, reel.clientHeight - 90));
+    track.style.setProperty("--h", h + "px");
+    loopW = track.scrollWidth / 2;
+  }
+
+  // position: wheel (up/down or sideways), drag and swipe all move it; it eases toward the target
+  var x = 0, target = 0, loopW = 1, moved = 0, dragging = false, lastX = 0;
+  reel.addEventListener("wheel", function (e) {
+    if (document.body.classList.contains("locked")) return;
+    e.preventDefault();
+    target += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 32 : 1);
+  }, { passive: false });
+  window.addEventListener("wheel", function (e) {
+    if (document.body.classList.contains("locked") || reel.contains(e.target)) return;
+    if (document.documentElement.scrollHeight <= window.innerHeight + 1) { e.preventDefault(); target += e.deltaY + e.deltaX; }
+  }, { passive: false });
+  reel.addEventListener("pointerdown", function (e) {
+    dragging = true; moved = 0; lastX = e.clientX; reel.classList.add("dragging");
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); target -= dx;
+  });
+  window.addEventListener("pointerup", function () { dragging = false; reel.classList.remove("dragging"); setTimeout(function () { moved = 0; }, 0); });
+  document.addEventListener("keydown", function (e) {
+    if (document.body.classList.contains("locked")) return;
+    if (e.key === "ArrowRight") target += 400; if (e.key === "ArrowLeft") target -= 400;
+  });
+
+  function frame() {
+    x += (target - x) * (reduced ? 1 : 0.1);
+    // keep the numbers inside one copy of the list
+    if (x > loopW) { x -= loopW; target -= loopW; } else if (x < 0) { x += loopW; target += loopW; }
+    track.style.transform = "translate3d(" + (-x) + "px,0,0)";
+    var mid = window.innerWidth / 2, W = window.innerWidth;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i], r = c.el.offsetLeft - x + c.el.offsetWidth / 2, d = (r - mid) / W;
+      var on = Math.abs(d) < 0.9;
+      if (Math.abs(d) < 1.6) load(c);
+      if (c.p.type === "video" && c.m.classList.contains("loaded") && !reduced && on !== c.inView) { if (on) c.m.play().catch(function () {}); else c.m.pause(); }
+      c.inView = on;
+      // bend: cards turn toward the middle the further out they are
+      var k = Math.max(-1.2, Math.min(1.2, d));
+      c.el.style.transform = reduced ? "" : "perspective(1400px) rotateY(" + (-k * 34).toFixed(2) + "deg) translateZ(" + (-Math.abs(k) * 120).toFixed(1) + "px)";
+    }
+    requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener("resize", size);
+  if (document.fonts) document.fonts.ready.then(size);
+  requestAnimationFrame(frame);
+
+  var shade = document.getElementById("shade"), win = shade.querySelector(".win"), row = document.getElementById("row");
+  var title = document.getElementById("win-title"), closeBtn = shade.querySelector(".close"), lastTile = null;
+  var current = null;
+
+  function open(p, tile) {
+    lastTile = tile; current = p; title.textContent = p.desc.replace(/\.$/, ""); row.innerHTML = "";
+    var f = el("figure", "frame"), box = el("div", "media"), m;
+    if (p.type === "video") {
+      m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.autoplay = !reduced; m.preload = "auto";
+      m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); if (p.poster) m.poster = p.poster; m.src = p.src;
+    } else { m = el("img"); m.alt = p.desc; m.decoding = "async"; m.src = p.src; }
+    box.appendChild(m); f.appendChild(box); row.appendChild(f);
+    // grow out of the tile that was clicked
+    var r = tile.getBoundingClientRect();
+    shade.classList.add("open");
+    fit();
+    var w = win.getBoundingClientRect();
+    win.style.transformOrigin = (r.left + r.width / 2 - w.left) + "px " + (r.top + r.height / 2 - w.top) + "px";
+    document.body.classList.add("locked");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { shade.classList.add("shown"); closeBtn.focus(); }); });
+  }
+  function close() {
+    if (!shade.classList.contains("open")) return;
+    shade.classList.remove("shown");
+    row.querySelectorAll("video").forEach(function (v) { v.pause(); });
+    setTimeout(function () { shade.classList.remove("open"); row.innerHTML = ""; }, reduced ? 0 : 380);
+    document.body.classList.remove("locked");
+    if (lastTile) lastTile.focus();
+  }
+  // the window wraps the piece: as large as the screen allows, never cropped
+  function fit() {
+    var box = row.querySelector(".media"); if (!box || !current) return;
+    var sc = getComputedStyle(shade), rc = getComputedStyle(row), bar = shade.querySelector(".bar").offsetHeight;
+    var maxW = Math.min(1180, window.innerWidth - parseFloat(sc.paddingLeft) - parseFloat(sc.paddingRight)) - parseFloat(rc.paddingLeft) - parseFloat(rc.paddingRight);
+    var maxH = Math.min(860, window.innerHeight - parseFloat(sc.paddingTop) - parseFloat(sc.paddingBottom)) - bar - parseFloat(rc.paddingBottom);
+    var ar = current.w / current.h, bw = Math.floor(Math.min(maxW, maxH * ar));
+    box.style.width = bw + "px"; box.style.height = Math.floor(bw / ar) + "px";
+  }
+  window.addEventListener("resize", function () { if (shade.classList.contains("open")) fit(); });
+  closeBtn.addEventListener("click", close);
+  shade.addEventListener("click", function (e) { if (e.target === shade) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
 </script>
 </body>
