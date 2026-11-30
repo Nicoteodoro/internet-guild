@@ -4,65 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internet Guild</title>
-<meta name="description" content="Design and engineering for the new web. We design, build and ship websites, products and AI-powered experiences for founders who embrace simplicity.">
+<meta name="description" content="Internet Guild is a design and engineering studio for the new web. We design, build and ship websites, products and AI-powered experiences for founders who embrace simplicity.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="/fonts/HelveticaNowDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
-  :root { color-scheme: dark; --black: #ffffff; --fg: #ffffff; --grey: #8a8a8a; --gap: 30px; }
-  html, body { margin: 0; background: #000000; color: var(--fg); }
+  :root { --black: #111111; --fg: #111111; --grey: #7a7a7a; --faint: #c4c4c4; --bg: #f7f7f7; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
   body {
     font-family: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 12px; line-height: 18px; letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  p, h1, h2, figure { margin: 0; }
-  a { color: inherit; text-decoration: none; }
+  p, h1, h2, figure, ul { margin: 0; }
+  a { color: inherit; }
   body.locked { overflow: hidden; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; line-height: 12px; letter-spacing: 0.02em; text-transform: uppercase; }
 
-  /* four columns of work, each piece at its own shape; the studio block opens the first column */
-  .wall { display: flex; gap: var(--gap); padding: var(--gap) var(--gap) 120px; align-items: flex-start; }
-  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+  /* the name, as big as the page allows */
+  .mast { padding: 130px 24px 150px; display: flex; justify-content: center; }
+  .mast h1 { margin: 0; width: min(1000px, 100%); }
+  .mast img { display: block; width: 100%; height: auto; }
 
-  .intro { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 5; }
-  .intro .logo img { display: block; width: 100%; height: auto; filter: invert(1); } /* the logo file is black */
-  .intro h1 { font-size: 22px; line-height: 27px; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+  /* one narrow column of reading */
+  .col { width: min(330px, 100% - 32px); margin: 0 auto; padding-bottom: 140px; }
+  .col section + section { margin-top: 52px; }
+  .col h2 { margin-bottom: 14px; font-size: 12px; font-weight: 500; }
+  .text p { color: var(--grey); }
+  .text p + p { margin-top: 12px; }
+  .text a { color: var(--fg); text-underline-offset: 2px; }
 
-  .piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .piece .media { position: relative; aspect-ratio: var(--ar); background: #121212; overflow: hidden; }
-  .piece img, .piece video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease, transform .6s ease; }
-  .piece .loaded { opacity: 1; }
-  .piece:hover img, .piece:hover video { transform: scale(1.015); }
-  .piece .cap { margin-top: 12px; font-size: 13px; line-height: 17px; }
-  .piece .cap b { display: block; font-weight: 500; }
-  .piece .cap span { color: var(--grey); }
-  .piece:focus-visible { outline: 2px solid #ffffff; outline-offset: 6px; }
+  .list { list-style: none; padding: 0; }
+  .list li { display: flex; justify-content: space-between; color: var(--grey); line-height: 20px; }
+  .list li span { color: var(--faint); }
 
-  /* two pills floating at the bottom */
-  .dock { position: fixed; left: 50%; bottom: 28px; z-index: 5; transform: translateX(-50%); display: flex; gap: 8px; }
-  .pill { display: inline-flex; align-items: center; height: 38px; padding: 0 24px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
-    transition: background .2s ease; }
-  .pill.glass { color: #ffffff; background: rgba(90, 90, 90, 0.55); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
-  .pill.glass:hover { background: rgba(120, 120, 120, 0.6); }
-  .pill.solid { color: #000000; background: #ffffff; }
-  .pill.solid:hover { background: #e2e2e2; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; background: #ffffff; cursor: pointer; overflow: hidden; position: relative; }
+  .tile img, .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease, transform .6s ease; }
+  .tile .loaded { opacity: 1; }
+  .tile:hover img, .tile:hover video { transform: scale(1.03); }
+  .tile:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+  /* corners: two clocks, the links, and where the pointer is */
+  .corner { position: fixed; z-index: 4; color: var(--fg); }
+  .corner.bl { left: 14px; bottom: 12px; }
+  .corner.br { right: 14px; bottom: 12px; }
+  .corner.tr { right: 14px; top: 12px; text-align: right; color: var(--grey); }
+  .links { position: fixed; z-index: 4; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 18px; }
+  .links a { text-underline-offset: 2px; }
+  .links a:hover { color: var(--grey); }
 
   /* the project window: one piece, a macOS window in liquid glass */
   .shade { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 24px;
     background: rgba(255, 255, 255, 0); transition: background .35s ease, backdrop-filter .35s ease, -webkit-backdrop-filter .35s ease; }
   .shade.open { display: flex; }
-  .shade.shown { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .shade.shown { background: rgba(240, 240, 245, 0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .win { position: relative; display: flex; flex-direction: column; max-width: 100%; max-height: 100%; border-radius: 26px; overflow: hidden;
-    background: rgba(40, 40, 44, 0.5);
+    background: rgba(255, 255, 255, 0.42);
     -webkit-backdrop-filter: blur(40px) saturate(1.8); backdrop-filter: blur(40px) saturate(1.8);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-      0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 30px 80px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+      0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 30px 80px rgba(0, 0, 0, 0.22), 0 8px 24px rgba(0, 0, 0, 0.1);
     opacity: 0; transform: scale(0.2); transition: transform .45s cubic-bezier(.2, .9, .25, 1), opacity .25s ease; }
   .win::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.05)); }
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.18)); }
   .shown .win { opacity: 1; transform: none; }
   .bar { position: relative; flex: none; display: flex; align-items: center; gap: 18px; height: 48px; padding: 0 18px; }
   .lights { display: flex; gap: 8px; }
@@ -71,35 +78,71 @@
   .lights .min { background: #febc2e; }
   .lights .max { background: #28c840; }
   .lights .close:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
-  .bar h2 { font-size: 13px; line-height: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar h2 { font-size: 13px; line-height: 16px; font-weight: 500; color: rgba(0, 0, 0, 0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row { position: relative; padding: 0 12px 12px; }
-  .frame .media { border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, 0.04); }
+  .frame .media { border-radius: 16px; overflow: hidden; background: rgba(0, 0, 0, 0.06); }
   .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-  @media (max-width: 1200px) { :root { --gap: 24px; } }
-  @media (max-width: 600px) {
-    :root { --gap: 16px; }
-    .intro { aspect-ratio: auto; gap: 120px; padding-bottom: 8px; }
-    .intro h1 { font-size: 20px; line-height: 25px; }
+  @media (max-width: 700px) {
+    .mast { padding: 72px 16px 80px; }
+    .corner.tr { display: none; }
+    .corner.bl, .corner.br { display: none; }
     .shade { padding: 12px; }
-    .dock { bottom: 16px; }
   }
-  @media (prefers-reduced-motion: reduce) { .win, .shade, .piece img, .piece video { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .win, .shade, .tile img, .tile video { transition: none; } }
 </style>
 </head>
 <body>
 
-<main class="wall" id="wall">
-  <section class="intro" id="intro">
-    <a class="logo" href="/" aria-label="Internet Guild"><img src="/logo.svg?v=4" alt="Internet Guild" width="1516" height="120"></a>
-    <h1>Internet Guild&reg; designs and engineers websites, products and AI for founders who embrace simplicity.</h1>
+<header class="mast">
+  <h1><img src="/logo.svg?v=4" alt="Internet Guild" width="1516" height="120"></h1>
+</header>
+
+<main class="col">
+  <section class="text">
+    <p>Internet Guild is a design and engineering studio for the new web. We design, build and ship websites, products and AI-powered experiences for founders who embrace simplicity.</p>
+    <p>Founder-led by Nico Teodoro. Eleven years of practice. Made by humans, powered by AI. Take everything, or just what you need.</p>
+    <p>Get in touch: <a href="mailto:hello@internetguild.co">hello@internetguild.co</a></p>
+  </section>
+
+  <section>
+    <h2>Past Engagements</h2>
+    <ul class="list">
+      <li>Towerbank</li>
+      <li>Numia</li>
+      <li>Emi</li>
+      <li>Great Sky Solar</li>
+      <li>Aerolab</li>
+      <li>Buenbit</li>
+      <li>Eureka Labs</li>
+      <li>White Prompt</li>
+      <li>xrank</li>
+      <li>China.Supply</li>
+      <li>Nine2Five</li>
+      <li>Papayadash</li>
+      <li>K Street VC</li>
+      <li>peiGo</li>
+      <li>Aquicore</li>
+      <li>Complif</li>
+      <li>Bonum</li>
+      <li>Waterplan</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Select Projects</h2>
+    <div class="grid" id="work"></div>
   </section>
 </main>
 
-<nav class="dock" aria-label="Main">
-  <a class="pill glass" href="#intro">About</a>
-  <a class="pill solid" href="mailto:hello@internetguild.co">Contact</a>
+<p class="corner tr mono" id="xy" aria-hidden="true">X:0000<br>Y:0000</p>
+<p class="corner bl mono"><span>Buenos Aires</span> <span id="t-ba"></span></p>
+<nav class="links mono" aria-label="Contact">
+  <a href="mailto:hello@internetguild.co">Contact</a>
+  <a href="/works">Works</a>
+  <a href="https://t.me/nico_teodoro" target="_blank" rel="noopener">Telegram</a>
 </nav>
+<p class="corner br mono"><span>New York</span> <span id="t-ny"></span></p>
 
 <div class="shade" id="shade">
   <div class="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
@@ -155,57 +198,45 @@
 
   function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var wall = document.getElementById("wall"), intro = document.getElementById("intro"), items = [];
-  function label(t) { return t === "ai" ? "AI" : t === "web" ? "Website" : t.charAt(0).toUpperCase() + t.slice(1); }
-
+  var grid = document.getElementById("work"), tiles = [];
   PROJECTS.forEach(function (p, i) {
-    var b = el("button", "piece"), box = el("div", "media"), cap = el("div", "cap"), m, name = el("b"), what = el("span");
+    var b = el("button", "tile"), m;
     b.type = "button"; b.setAttribute("aria-label", p.desc.replace(/\.$/, "")); b.dataset.i = i;
-    box.style.setProperty("--ar", (p.w / p.h).toFixed(4));
     if (p.type === "video") {
       m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
       m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); m.setAttribute("aria-hidden", "true"); if (p.poster) m.poster = p.poster;
     } else { m = el("img"); m.alt = ""; m.decoding = "async"; }
-    name.textContent = p.client; what.textContent = p.tags.map(label).join(", ");
-    cap.appendChild(name); cap.appendChild(what); box.appendChild(m); b.appendChild(box); b.appendChild(cap);
+    b.appendChild(m); grid.appendChild(b);
+    tiles.push({ el: b, p: p, m: m, requested: false, inView: false });
     b.addEventListener("click", function () { open(p, b); });
-    items.push({ el: b, p: p, m: m, requested: false, inView: false });
   });
-
-  // deal the pieces into columns, always onto the shortest one, so the wall stays level
-  var cols = 0;
-  function layout() {
-    var n = window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : window.innerWidth <= 1200 ? 3 : 4;
-    if (n === cols) return; cols = n;
-    wall.innerHTML = "";
-    var list = [], heights = [];
-    for (var c = 0; c < n; c++) { var col = el("div", "col"); wall.appendChild(col); list.push(col); heights.push(0); }
-    list[0].appendChild(intro); heights[0] = n === 1 ? 0.6 : 1.25 + 0.1;
-    items.forEach(function (it) {
-      var k = heights.indexOf(Math.min.apply(null, heights));
-      list[k].appendChild(it.el); heights[k] += it.p.h / it.p.w + 0.12;
-    });
+  function load(t) {
+    if (t.requested) return; t.requested = true;
+    var done = function () { t.m.classList.add("loaded"); if (t.p.type === "video" && t.inView && !reduced) t.m.play().catch(function () {}); };
+    if (t.p.type === "video") { t.m.addEventListener("loadeddata", done, { once: true }); t.m.src = t.p.src; t.m.load(); }
+    else { t.m.addEventListener("load", done, { once: true }); t.m.src = t.p.src; if (t.m.complete && t.m.naturalWidth) done(); }
   }
-
-  function load(c) {
-    if (c.requested) return; c.requested = true;
-    var done = function () { c.m.classList.add("loaded"); if (c.p.type === "video" && c.inView && !reduced) c.m.play().catch(function () {}); };
-    if (c.p.type === "video") { c.m.addEventListener("loadeddata", done, { once: true }); c.m.src = c.p.src; c.m.load(); }
-    else { c.m.addEventListener("load", done, { once: true }); c.m.src = c.p.src; if (c.m.complete && c.m.naturalWidth) done(); }
-  }
-  layout();
-  window.addEventListener("resize", layout);
-  // load ahead of the screen; play films only while they are on it
   if ("IntersectionObserver" in window) {
-    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) load(items[+e.target.dataset.i]); }); }, { rootMargin: "900px 0px" });
+    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) load(tiles[+e.target.dataset.i]); }); }, { rootMargin: "800px 0px" });
     var view = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        var c = items[+e.target.dataset.i]; c.inView = e.isIntersecting;
-        if (c.p.type === "video" && c.m.classList.contains("loaded") && !reduced) { if (c.inView) c.m.play().catch(function () {}); else c.m.pause(); }
+        var t = tiles[+e.target.dataset.i]; t.inView = e.isIntersecting;
+        if (t.p.type === "video" && t.m.classList.contains("loaded") && !reduced) { if (t.inView) t.m.play().catch(function () {}); else t.m.pause(); }
       });
     }, { threshold: 0.2 });
-    items.forEach(function (c) { near.observe(c.el); view.observe(c.el); });
-  } else items.forEach(load);
+    tiles.forEach(function (t) { near.observe(t.el); view.observe(t.el); });
+  } else tiles.forEach(load);
+
+  // two clocks: the studio's and New York's
+  var ba = document.getElementById("t-ba"), ny = document.getElementById("t-ny");
+  function at(zone) { return new Date().toLocaleTimeString("en-US", { timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+  function tick() { ba.textContent = at("America/Argentina/Buenos_Aires"); ny.textContent = at("America/New_York"); }
+  tick(); setInterval(tick, 1000);
+
+  // where the pointer is, top right
+  var xy = document.getElementById("xy");
+  function pad(n) { return String(Math.max(0, Math.round(n))).padStart(4, "0"); }
+  window.addEventListener("pointermove", function (e) { xy.innerHTML = "X:" + pad(e.clientX) + "<br>Y:" + pad(e.clientY); });
 
   var shade = document.getElementById("shade"), win = shade.querySelector(".win"), row = document.getElementById("row");
   var title = document.getElementById("win-title"), closeBtn = shade.querySelector(".close"), lastTile = null;
