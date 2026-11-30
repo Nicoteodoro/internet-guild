@@ -12,8 +12,8 @@
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
-  :root { --black: #000000; --grey: #8a8a8a; --line: #ececec; --tick: #000000; }
-  html, body { margin: 0; height: 100%; background: #ffffff; color: var(--black); }
+  :root { color-scheme: dark; --fg: #ffffff; --grey: #7c7c7c; --line: #1c1c1c; --tick: #ffffff; }
+  html, body { margin: 0; height: 100%; background: #000000; color: var(--fg); }
   body {
     font-family: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
@@ -25,9 +25,9 @@
   /* three columns: small notes in the corners, everything else in the middle */
   .page { display: grid; grid-template-columns: 1fr minmax(0, 910px) 1fr; min-height: 100vh; min-height: 100svh; }
   .side { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 48px;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; line-height: 14px; color: #9a9a9a; }
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; line-height: 14px; color: #6a6a6a; }
   .side.right { text-align: right; }
-  .side a:hover { color: var(--black); }
+  .side a:hover { color: var(--fg); }
 
   .center { position: relative; display: flex; flex-direction: column; align-items: center; padding: 48px 24px; text-align: center;
     border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
@@ -37,7 +37,7 @@
   .center::before { top: 0; }
   .center::after { bottom: 0; }
 
-  .logo img { display: block; width: 170px; height: auto; }
+  .logo img { display: block; width: 170px; height: auto; filter: invert(1); } /* the logo file is black */
 
   .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 0; }
   h1 { font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
@@ -46,16 +46,16 @@
 
   .actions { display: flex; gap: 6px; margin-top: 24px; }
   .btn { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; border-radius: 2px; transition: background .2s ease; }
-  .btn.light { background: #f2f2f2; }
-  .btn.light:hover { background: #e6e6e6; }
-  .btn.dark { background: var(--black); color: #ffffff; }
-  .btn.dark:hover { background: #262626; }
+  .btn.light { background: #1a1a1a; }
+  .btn.light:hover { background: #262626; }
+  .btn.dark { background: #ffffff; color: #000000; }
+  .btn.dark:hover { background: #e6e6e6; }
 
   .clients { margin-top: 80px; }
-  .clients p { font-size: 11px; line-height: 14px; color: #9a9a9a; }
+  .clients p { font-size: 11px; line-height: 14px; color: #6a6a6a; }
   /* client logos to come: grey placeholders for now */
   .logos { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 96px); gap: 18px 28px; justify-content: center; }
-  .logos li { height: 22px; background: #e9e9e9; border-radius: 2px; }
+  .logos li { height: 22px; background: #1a1a1a; border-radius: 2px; }
 
   @media (max-width: 1100px) {
     .page { grid-template-columns: 1fr; }
