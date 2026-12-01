@@ -6,15 +6,16 @@
 <title>Internet Guild</title>
 <meta name="description" content="A design and engineering studio. We design, build and ship websites, products and AI-powered experiences for founders who embrace simplicity.">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/fonts/HelveticaNowDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   :root { --ink: #111111; --grey: #8c8c88; --paper: #f5f4f0; }
   html, body { margin: 0; background: var(--paper); color: var(--ink); }
   body {
-    font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
-    font-size: 12px; line-height: 15px; letter-spacing: 0.01em; text-transform: uppercase;
+    font-family: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 12px; line-height: 15px; letter-spacing: 0.02em; text-transform: uppercase;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
@@ -36,7 +37,7 @@
 
   /* square buttons */
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; font-size: 13px; letter-spacing: 0.02em; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; font-size: 12px; font-weight: 500; letter-spacing: 0.03em; }
   .btn.solid { background: var(--ink); color: var(--paper); }
   .btn.solid:hover { background: #333333; }
   .btn.plain:hover { background: rgba(0, 0, 0, .07); }
