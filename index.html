@@ -6,24 +6,21 @@
 <title>Internet Guild</title>
 <meta name="description" content="A design and engineering studio. We design, build and ship websites, products and AI-powered experiences for founders who embrace simplicity.">
 <link rel="icon" href="data:,">
-<link rel="preload" href="/fonts/HelveticaNowDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-  :root { --ink: #111111; --grey: #8c8c88; --paper: #f5f4f0; }
+  :root { --ink: #000000; --grey: #8c8c88; --paper: #ffffff; }
   html, body { margin: 0; background: var(--paper); color: var(--ink); }
   body {
     font-family: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 12px; line-height: 15px; letter-spacing: 0.02em; text-transform: uppercase;
+    font-size: 12px; line-height: 15px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
   /* paper grain: fine noise over the whole page */
-  body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .32; mix-blend-mode: multiply;
+  body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .2; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: radial-gradient(120% 90% at 50% 40%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%); }
   p, h1, ul { margin: 0; }
   a { color: inherit; text-decoration: none; }
 
@@ -39,7 +36,7 @@
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
   .btn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; font-size: 12px; font-weight: 500; letter-spacing: 0.03em; }
   .btn.solid { background: var(--ink); color: var(--paper); }
-  .btn.solid:hover { background: #333333; }
+  .btn.solid:hover { background: #2a2a2a; }
   .btn.plain:hover { background: rgba(0, 0, 0, .07); }
   .btn svg { display: block; width: 14px; height: 14px; }
 
@@ -66,8 +63,6 @@
     <a class="btn solid" href="mailto:hello@internetguild.co">Hire the guild
       <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
     <a class="btn plain" href="/works">View works</a>
-    <a class="btn plain" href="https://t.me/nico_teodoro" target="_blank" rel="noopener">Telegram
-      <svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="currentColor"/><path d="M3.2 6.9 10.4 4.1 9.2 10.2 7 8.6 5.9 9.6 5.8 8 9 5.4 5.1 7.7Z" fill="#f5f4f0"/></svg></a>
   </nav>
 
   <ul class="clients" aria-label="Client logos coming soon">
