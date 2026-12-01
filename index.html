@@ -11,30 +11,28 @@
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   :root { --ink: #000000; --grey: #8c8c88; --paper: #ffffff; }
+  html { scroll-behavior: smooth; }
   html, body { margin: 0; background: var(--paper); color: var(--ink); }
   body {
     font-family: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 12px; line-height: 15px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;
+    font-size: 14px; line-height: 18px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  /* paper grain: fine noise over the whole page */
-  body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .2; mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   p, h1, ul { margin: 0; }
   a { color: inherit; text-decoration: none; }
 
-  main { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 64px 16px;
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 64px 16px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 
-  .kicker { margin-bottom: 34px; }
+  .kicker { margin-bottom: 34px; font-size: 12px; line-height: 15px; color: var(--grey); }
   h1 { margin: 0; }
   h1 img { display: block; width: 300px; height: auto; }
   .line { margin-top: 30px; }
 
   /* square buttons */
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; font-size: 12px; font-weight: 500; letter-spacing: 0.03em; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; font-size: 14px; font-weight: 500; letter-spacing: 0.03em; }
   .btn.solid { background: var(--ink); color: var(--paper); }
   .btn.solid:hover { background: #2a2a2a; }
   .btn.plain:hover { background: rgba(0, 0, 0, .07); }
@@ -44,6 +42,61 @@
   .clients { list-style: none; padding: 0; margin-top: 92px; display: grid; grid-template-columns: repeat(3, 100px); gap: 16px 28px; justify-content: center; }
   .clients li { height: 20px; background: rgba(0, 0, 0, .07); }
 
+  /* the work: two staggered columns, with what clients said in between */
+  body.locked { overflow: hidden; }
+  .wall { display: flex; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 40px 48px 160px; text-transform: none; letter-spacing: 0; }
+  .wall .col { flex: 0 0 37%; display: flex; flex-direction: column; gap: 120px; }
+  .wall .col.r { padding-top: 220px; }
+  .item.narrow { width: 78%; }
+  .item.push { align-self: flex-end; }
+
+  .piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .piece .media { position: relative; aspect-ratio: var(--ar); background: #f2f2f2; overflow: hidden; }
+  .piece img, .piece video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+  .piece .loaded { opacity: 1; }
+  .piece .cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 14px; line-height: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .piece:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  .quote { padding: 26px 26px 22px; border: 1px solid #ececec; background: #ffffff; }
+  .quote p { font-size: 14px; line-height: 20px; letter-spacing: 0; }
+  .quote footer { margin-top: 18px; font-size: 14px; line-height: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .quote footer span { display: block; }
+
+  /* the project window: one piece, a macOS window in liquid glass */
+  .shade { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 24px;
+    background: rgba(255, 255, 255, 0); transition: background .35s ease, backdrop-filter .35s ease, -webkit-backdrop-filter .35s ease; }
+  .shade.open { display: flex; }
+  .shade.shown { background: rgba(240, 240, 245, 0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .win { position: relative; display: flex; flex-direction: column; max-width: 100%; max-height: 100%; border-radius: 26px; overflow: hidden;
+    background: rgba(255, 255, 255, 0.42);
+    -webkit-backdrop-filter: blur(40px) saturate(1.8); backdrop-filter: blur(40px) saturate(1.8);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+      0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 30px 80px rgba(0, 0, 0, 0.22), 0 8px 24px rgba(0, 0, 0, 0.1);
+    opacity: 0; transform: scale(0.2); transition: transform .45s cubic-bezier(.2, .9, .25, 1), opacity .25s ease; }
+  .win::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.18)); }
+  .shown .win { opacity: 1; transform: none; }
+  .bar { position: relative; flex: none; display: flex; align-items: center; gap: 18px; height: 48px; padding: 0 18px; }
+  .lights { display: flex; gap: 8px; }
+  .lights span, .lights button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+  .lights .close { background: #ff5f57; cursor: pointer; }
+  .lights .min { background: #febc2e; }
+  .lights .max { background: #28c840; }
+  .lights .close:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+  .bar h2 { font-size: 13px; line-height: 16px; font-weight: 500; color: rgba(0, 0, 0, 0.75); white-space: nowrap; text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; }
+  .row { position: relative; padding: 0 12px 12px; }
+  .frame .media { border-radius: 16px; overflow: hidden; background: rgba(0, 0, 0, 0.06); }
+  .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  @media (max-width: 800px) {
+    .wall { flex-direction: column; gap: 72px; padding: 24px 16px 96px; }
+    .wall .col { flex: none; gap: 72px; }
+    .wall .col.r { padding-top: 0; }
+    .item.narrow { width: 100%; }
+    .shade { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .win, .shade, .piece img, .piece video { transition: none; } }
+
   @media (max-width: 420px) {
     h1 img { width: 250px; }
     .clients { grid-template-columns: repeat(3, 84px); gap: 14px 18px; }
@@ -52,7 +105,7 @@
 </head>
 <body>
 
-<main>
+<header class="hero">
   <p class="kicker">Available for work</p>
 
   <h1><img src="/logo-guild.svg" alt="Internet Guild" width="346" height="50"></h1>
@@ -62,14 +115,166 @@
   <nav class="actions" aria-label="Contact">
     <a class="btn solid" href="mailto:hello@internetguild.co">Hire the guild
       <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-    <a class="btn plain" href="/works">View works</a>
+    <a class="btn plain" href="#work">View works</a>
   </nav>
 
   <ul class="clients" aria-label="Client logos coming soon">
     <li></li><li></li><li></li>
     <li></li><li></li><li></li>
   </ul>
+</header>
+
+<main class="wall" id="work" aria-label="Work and what clients said">
+  <div class="col l"></div>
+  <div class="col r"></div>
 </main>
 
+<div class="shade" id="shade">
+  <div class="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="bar">
+      <div class="lights"><button class="close" type="button" aria-label="Close"></button><span class="min"></span><span class="max"></span></div>
+      <h2 id="win-title"></h2>
+    </div>
+    <div class="row" id="row"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var PROJECTS = [
+    {"client": "Towerbank", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/towerbank-poster.webp", "desc": "Towerbank credit card street poster."},
+    {"client": "Towerbank", "tags": ["brand"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/towerbank-cards.mp4", "desc": "Towerbank Visa cards.", "poster": "/projects/poster-towerbank-cards.webp"},
+    {"client": "Towerbank", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/towerbank-app.webp", "desc": "Towerbank investments app on iPhone."},
+    {"client": "Towerbank", "tags": ["web", "product"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/towerbank-website-ui.mp4", "desc": "Towerbank website interface.", "poster": "/projects/poster-towerbank-website-ui.webp"},
+    {"client": "Numia", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-icons.webp", "desc": "Numia icon system."},
+    {"client": "Numia", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-poster.webp", "desc": "Numia poster on a concrete wall."},
+    {"client": "Numia", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-website-laptop.webp", "desc": "Numia website on a MacBook."},
+    {"client": "Numia", "tags": ["web", "product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-website-mobile.webp", "desc": "Numia website on iPhone."},
+    {"client": "Numia", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-website-sections.webp", "desc": "Numia website sections."},
+    {"client": "Numia", "tags": ["web", "product"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/numia-customer-journey.mp4", "desc": "Numia customer journey website on a laptop.", "poster": "/projects/poster-numia-customer-journey.webp"},
+    {"client": "Numia", "tags": ["product", "ai"], "w": 630, "h": 880, "type": "video", "src": "/projects/numia-virtual-assistance.mp4", "desc": "Numia virtual assistance interface.", "poster": "/projects/poster-numia-virtual-assistance.webp"},
+    {"client": "Emi", "tags": ["brand"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/emi-brand.mp4", "desc": "Emi brand identity.", "poster": "/projects/poster-emi-brand.webp"},
+    {"client": "Emi", "tags": ["web"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/emi-website.mp4", "desc": "Emi website.", "poster": "/projects/poster-emi-website.webp"},
+    {"client": "Emi", "tags": ["web"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/emi-website-es.mp4", "desc": "Emi website in Spanish on laptops.", "poster": "/projects/poster-emi-website-es.webp"},
+    {"client": "Emi", "tags": ["web", "product"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/emi-onboarding.mp4", "desc": "Emi onboarding website on a laptop.", "poster": "/projects/poster-emi-onboarding.webp"},
+    {"client": "Emi", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/emilabs-report.webp", "desc": "Emi report on an iPad."},
+    {"client": "Great Sky Solar", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-website.webp", "desc": "Great Sky Solar homepage and savings calculator."},
+    {"client": "Great Sky Solar", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-products.webp", "desc": "Great Sky Solar product cards."},
+    {"client": "Great Sky Solar", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-team.webp", "desc": "Great Sky Solar team page."},
+    {"client": "Studio", "tags": ["product", "ai"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/agent-activity-panel.webp", "desc": "Agent activity panel on a studio display."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/token-statement.webp", "desc": "Token statement dashboard on a studio display."},
+    {"client": "xrank", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/xrank.webp", "desc": "xrank.tech leaderboard on a MacBook."},
+    {"client": "China.Supply", "tags": ["web"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/china-supply.webp", "desc": "China.Supply landing page on a MacBook."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/journal-app.webp", "desc": "Journal app on iPhone resting on concrete blocks."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/journal-app-closeup.webp", "desc": "Journal app on iPhone, close-up."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/calm-app-login.webp", "desc": "Calm app login screen on iPhone."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/music-player.webp", "desc": "Music player interface."},
+    {"client": "Studio", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/writing-app.webp", "desc": "Writing app on a MacBook."},
+    {"client": "Godzilla Minus One", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/godzilla-minus-one-poster.webp", "desc": "Godzilla Minus One poster."},
+    {"client": "Godzilla Minus One", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/godzilla-minus-one-bus-stop.webp", "desc": "Godzilla Minus One poster at a bus stop."},
+    {"client": "Nine2Five", "tags": ["product", "brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/nine2five.webp", "desc": "Nine2Five work glasses spec sheet and stage screen."},
+    {"client": "Internet Guild", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/ids-shopping-bag.webp", "desc": "Internet Guild shopping bag."},
+    {"client": "Towerbank", "tags": ["brand"], "w": 1920, "h": 1080, "type": "video", "src": "/projects/towerbank-campaign.mp4", "desc": "Towerbank campaign.", "poster": "/projects/poster-towerbank-campaign.webp"},
+    {"client": "Numia", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/numia-stationery.webp", "desc": "Numia stationery."},
+    {"client": "Great Sky Solar", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-calculator.webp", "desc": "Great Sky Solar savings calculator."},
+    {"client": "Great Sky Solar", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-monitoring.webp", "desc": "Great Sky Solar monitoring app."}
+  ];
+  var QUOTES = [{"q": "I worked with Nico on the full development of our new website, and from day one he clearly understood our vision. He delivered at the level of every reference we shared and also took the time to teach us how to maintain the site ourselves. Nico is both highly professional and great to work with.", "n": "Karen Brendel", "r": "Growth Manager, Eureka Labs"}, {"q": "Working with Nico was a great experience. He’s really good at turning Figma designs into solid Webflow sites, always keeping the design exactly how it should be. He also helped a lot with setting up the CMS, making it easy for us to manage the content of our website. Nico is fast and easy to work with.", "n": "Roddy Garcia", "r": "Product Design Manager, White Prompt"}, {"q": "Nico went far and beyond. He not only implemented the Zeplin we had in Webflow, he also improved it in many UI aspects. Nico has great technical and communicational skills, and more important than that, he is always available and willing to help. I am happy to have him in my network of partners.", "n": "Juan Ignacio Cidre", "r": "CEO, White Prompt"}, {"q": "Nico helped us throughout the entire process, from brand creation to website design. His willingness to help and his constant communication made the entire process quick and efficient. We would definitely choose him again!", "n": "Guido Sasson", "r": "CEO, Remmy"}, {"q": "Working with Nico was a great experience. He quickly understood Tintte’s vision and translated it into a clean, functional, and well-structured website. He’s proactive, reliable, and easy to work with, a true partner.", "n": "Magalí Mendez", "r": "Co-founder & CPO, Tintte"}, {"q": "Nico was an amazing asset in launching my NFT project and site. He is a Webflow wizard and his communication is second to none!", "n": "Jacob J.", "r": "jacobtheape.xyz"}];
+
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cols = document.querySelectorAll(".wall .col"), items = [], flow = [];
+  function label(t) { return t === "ai" ? "AI" : t === "web" ? "Website" : t.charAt(0).toUpperCase() + t.slice(1); }
+
+  // the order on the page: pieces, with a quote after every sixth
+  PROJECTS.forEach(function (p, i) { flow.push({ p: p }); if (i % 6 === 2 && QUOTES[(i - 2) / 6]) flow.push({ q: QUOTES[(i - 2) / 6] }); });
+
+  flow.forEach(function (f, k) {
+    var wrap = el("div", "item");
+    // a little irregular: some narrower, some pushed to the far side of their column
+    if (k % 4 === 1) wrap.classList.add("narrow");
+    if (k % 4 === 1 && k % 8 === 5) wrap.classList.add("push");
+    if (f.q) {
+      var bq = el("blockquote", "quote"), p = el("p"), ft = el("footer"), n = el("b"), r = el("span");
+      bq.style.margin = "0"; p.textContent = "\u201C" + f.q.q + "\u201D"; n.textContent = f.q.n; r.textContent = f.q.r;
+      n.style.fontWeight = "500"; ft.appendChild(n); ft.appendChild(r); bq.appendChild(p); bq.appendChild(ft); wrap.appendChild(bq);
+    } else {
+      var pr = f.p, b = el("button", "piece"), box = el("div", "media"), cap = el("div", "cap"), m, name = el("b"), what = el("span");
+      b.type = "button"; b.setAttribute("aria-label", pr.desc.replace(/\.$/, "")); b.dataset.i = items.length;
+      box.style.setProperty("--ar", (pr.w / pr.h).toFixed(4));
+      if (pr.type === "video") {
+        m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
+        m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); m.setAttribute("aria-hidden", "true"); if (pr.poster) m.poster = pr.poster;
+      } else { m = el("img"); m.alt = ""; m.decoding = "async"; }
+      name.textContent = pr.client; name.style.fontWeight = "500"; what.textContent = pr.tags.map(label).join(", ");
+      cap.appendChild(name); cap.appendChild(what); box.appendChild(m); b.appendChild(box); b.appendChild(cap); wrap.appendChild(b);
+      b.addEventListener("click", function () { open(pr, b); });
+      items.push({ el: b, p: pr, m: m, requested: false, inView: false });
+    }
+    cols[k % 2].appendChild(wrap);
+  });
+
+  function load(c) {
+    if (c.requested) return; c.requested = true;
+    var done = function () { c.m.classList.add("loaded"); if (c.p.type === "video" && c.inView && !reduced) c.m.play().catch(function () {}); };
+    if (c.p.type === "video") { c.m.addEventListener("loadeddata", done, { once: true }); c.m.src = c.p.src; c.m.load(); }
+    else { c.m.addEventListener("load", done, { once: true }); c.m.src = c.p.src; if (c.m.complete && c.m.naturalWidth) done(); }
+  }
+  if ("IntersectionObserver" in window) {
+    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) load(items[+e.target.dataset.i]); }); }, { rootMargin: "900px 0px" });
+    var view = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var c = items[+e.target.dataset.i]; c.inView = e.isIntersecting;
+        if (c.p.type === "video" && c.m.classList.contains("loaded") && !reduced) { if (c.inView) c.m.play().catch(function () {}); else c.m.pause(); }
+      });
+    }, { threshold: 0.2 });
+    items.forEach(function (c) { near.observe(c.el); view.observe(c.el); });
+  } else items.forEach(load);
+
+  var shade = document.getElementById("shade"), win = shade.querySelector(".win"), row = document.getElementById("row");
+  var title = document.getElementById("win-title"), closeBtn = shade.querySelector(".close"), lastTile = null;
+  var current = null;
+
+  function open(p, tile) {
+    lastTile = tile; current = p; title.textContent = p.desc.replace(/\.$/, ""); row.innerHTML = "";
+    var f = el("figure", "frame"), box = el("div", "media"), m;
+    if (p.type === "video") {
+      m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.autoplay = !reduced; m.preload = "auto";
+      m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); if (p.poster) m.poster = p.poster; m.src = p.src;
+    } else { m = el("img"); m.alt = p.desc; m.decoding = "async"; m.src = p.src; }
+    box.appendChild(m); f.appendChild(box); row.appendChild(f);
+    // grow out of the tile that was clicked
+    var r = tile.getBoundingClientRect();
+    shade.classList.add("open");
+    fit();
+    var w = win.getBoundingClientRect();
+    win.style.transformOrigin = (r.left + r.width / 2 - w.left) + "px " + (r.top + r.height / 2 - w.top) + "px";
+    document.body.classList.add("locked");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { shade.classList.add("shown"); closeBtn.focus(); }); });
+  }
+  function close() {
+    if (!shade.classList.contains("open")) return;
+    shade.classList.remove("shown");
+    row.querySelectorAll("video").forEach(function (v) { v.pause(); });
+    setTimeout(function () { shade.classList.remove("open"); row.innerHTML = ""; }, reduced ? 0 : 380);
+    document.body.classList.remove("locked");
+    if (lastTile) lastTile.focus();
+  }
+  // the window wraps the piece: as large as the screen allows, never cropped
+  function fit() {
+    var box = row.querySelector(".media"); if (!box || !current) return;
+    var sc = getComputedStyle(shade), rc = getComputedStyle(row), bar = shade.querySelector(".bar").offsetHeight;
+    var maxW = Math.min(1180, window.innerWidth - parseFloat(sc.paddingLeft) - parseFloat(sc.paddingRight)) - parseFloat(rc.paddingLeft) - parseFloat(rc.paddingRight);
+    var maxH = Math.min(860, window.innerHeight - parseFloat(sc.paddingTop) - parseFloat(sc.paddingBottom)) - bar - parseFloat(rc.paddingBottom);
+    var ar = current.w / current.h, bw = Math.floor(Math.min(maxW, maxH * ar));
+    box.style.width = bw + "px"; box.style.height = Math.floor(bw / ar) + "px";
+  }
+  window.addEventListener("resize", function () { if (shade.classList.contains("open")) fit(); });
+  closeBtn.addEventListener("click", close);
+  shade.addEventListener("click", function (e) { if (e.target === shade) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+</script>
 </body>
 </html>
