@@ -4,109 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internet Guild</title>
-<meta name="description" content="Design and engineering for the new web. We design, build and ship websites, products and AI-powered experiences for founders who embrace simplicity.">
+<meta name="description" content="A design and engineering studio. We design, build and ship websites, products and AI-powered experiences for founders who embrace simplicity.">
 <link rel="icon" href="data:,">
-<link rel="preload" href="/fonts/HelveticaNowDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
 <style>
-  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-
-  :root { color-scheme: dark; --fg: #ffffff; --grey: #7c7c7c; }
-  html, body { margin: 0; height: 100%; background: #000000; color: var(--fg); }
+  :root { --ink: #111111; --grey: #8c8c88; --paper: #f5f4f0; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
   body {
-    font-family: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 15px; letter-spacing: 0.01em; text-transform: uppercase;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  p, h1 { margin: 0; }
+  /* paper grain: fine noise over the whole page */
+  body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .32; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 40%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%); }
+  p, h1, ul { margin: 0; }
   a { color: inherit; text-decoration: none; }
 
-  /* three columns: small notes in the corners, everything else in the middle */
-  .page { display: grid; grid-template-columns: 1fr minmax(0, 910px) 1fr; min-height: 100vh; min-height: 100svh; }
-  .side { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 48px;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; line-height: 14px; color: #6a6a6a; }
-  .side.right { text-align: right; }
-  .side a:hover { color: var(--fg); }
+  main { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 64px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 
-  .center { position: relative; display: flex; flex-direction: column; align-items: center; padding: 48px 24px; text-align: center;
-}
+  .kicker { margin-bottom: 34px; }
+  h1 { margin: 0; }
+  h1 img { display: block; width: 300px; height: auto; }
+  .line { margin-top: 30px; }
 
-  .logo img { display: block; width: 250px; height: auto; filter: invert(1); } /* the logo file is black */
+  /* square buttons */
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; font-size: 13px; letter-spacing: 0.02em; }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: #333333; }
+  .btn.plain:hover { background: rgba(0, 0, 0, .07); }
+  .btn svg { display: block; width: 14px; height: 14px; }
 
-  .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 0; }
-  h1 { font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
-  .lede { margin-top: 16px; max-width: 420px; font-size: 15px; line-height: 21px; letter-spacing: -0.01em; text-wrap: balance; }
-  .lede .g { color: var(--grey); }
+  /* client logos to come: soft grey placeholders */
+  .clients { list-style: none; padding: 0; margin-top: 92px; display: grid; grid-template-columns: repeat(3, 100px); gap: 16px 28px; justify-content: center; }
+  .clients li { height: 20px; background: rgba(0, 0, 0, .07); }
 
-  .actions { display: flex; gap: 6px; margin-top: 24px; }
-  .btn { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; border-radius: 2px; transition: background .2s ease; }
-  .btn.light { background: #1a1a1a; }
-  .btn.light:hover { background: #262626; }
-  .btn.dark { background: #ffffff; color: #000000; }
-  .btn.dark:hover { background: #e6e6e6; }
-
-  .clients { margin-top: 80px; }
-  .clients p { font-size: 11px; line-height: 14px; color: #6a6a6a; }
-  /* client logos to come: grey placeholders for now */
-  .logos { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 96px); gap: 18px 28px; justify-content: center; }
-  .logos li { height: 22px; background: #1a1a1a; border-radius: 2px; }
-
-  @media (max-width: 1100px) {
-    .page { grid-template-columns: 1fr; }
-    .side { display: none; }
-    .center { padding-top: 32px; }
-  }
-  @media (max-width: 600px) {
-    h1 { font-size: 30px; line-height: 34px; }
-    .logos { grid-template-columns: repeat(3, 88px); gap: 16px 20px; }
-    .clients { margin-top: 56px; }
+  @media (max-width: 420px) {
+    h1 img { width: 250px; }
+    .clients { grid-template-columns: repeat(3, 84px); gap: 14px 18px; }
   }
 </style>
 </head>
 <body>
 
-<div class="page">
-  <aside class="side left">
-    <a href="/">internetguild.co</a>
-    <span>© 2026 Internet Guild</span>
-  </aside>
+<main>
+  <p class="kicker">A design &amp;<br>engineering studio</p>
 
-  <main class="center">
-    <a class="logo" href="/" aria-label="Internet Guild"><img src="/logo.svg?v=4" alt="Internet Guild" width="1516" height="120"></a>
+  <h1><img src="/logo-guild.svg" alt="Internet Guild" width="346" height="50"></h1>
 
-    <section class="hero">
-      <h1>Design and engineering<br>for the new web</h1>
-      <p class="lede">We design, build and ship websites, products and AI&#8209;powered experiences <span class="g">for founders who embrace simplicity.</span></p>
-      <div class="actions">
-        <a class="btn light" href="/works">View works</a>
-        <a class="btn dark" href="mailto:hello@internetguild.co">Hire the guild</a>
-      </div>
+  <p class="line">Design and engineering for the new web.<br>For founders who embrace simplicity.</p>
 
-      <div class="clients">
-        <p>Our clients</p>
-        <ul class="logos" aria-label="Client logos coming soon">
-          <li></li><li></li><li></li><li></li><li></li><li></li>
-          <li></li><li></li><li></li><li></li><li></li><li></li>
-          <li></li><li></li><li></li><li></li><li></li><li></li>
-        </ul>
-      </div>
-    </section>
-  </main>
+  <nav class="actions" aria-label="Contact">
+    <a class="btn solid" href="mailto:hello@internetguild.co">Hire the guild
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <a class="btn plain" href="/works">View works</a>
+    <a class="btn plain" href="https://t.me/nico_teodoro" target="_blank" rel="noopener">Telegram
+      <svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="currentColor"/><path d="M3.2 6.9 10.4 4.1 9.2 10.2 7 8.6 5.9 9.6 5.8 8 9 5.4 5.1 7.7Z" fill="#f5f4f0"/></svg></a>
+  </nav>
 
-  <aside class="side right">
-    <span id="clock" aria-label="Local time">&nbsp;</span>
-    <a href="mailto:hello@internetguild.co">hello@internetguild.co</a>
-  </aside>
-</div>
+  <ul class="clients" aria-label="Client logos coming soon">
+    <li></li><li></li><li></li>
+    <li></li><li></li><li></li>
+  </ul>
+</main>
 
-<script>
-(function () {
-  // the time where the visitor is, like the clock in the corner of a desktop
-  var c = document.getElementById("clock");
-  function tick() { c.textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }); }
-  tick(); setInterval(tick, 15000);
-})();
-</script>
 </body>
 </html>
