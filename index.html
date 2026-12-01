@@ -10,7 +10,7 @@
 <style>
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-  :root { --ink: #000000; --grey: #8c8c88; --paper: #ffffff; }
+  :root { --ink: #000000; --grey: #8c8c88; --paper: #ffffff; --line: #e6e6e6; }
   html { scroll-behavior: smooth; }
   html, body { margin: 0; background: var(--paper); color: var(--ink); }
   body {
@@ -42,25 +42,28 @@
   .clients { list-style: none; padding: 0; margin-top: 92px; display: grid; grid-template-columns: repeat(3, 100px); gap: 16px 28px; justify-content: center; }
   .clients li { height: 20px; background: rgba(0, 0, 0, .07); }
 
-  /* the work: two staggered columns, with what clients said in between */
+  /* what clients said: one at a time, centred, with dots to move between them */
   body.locked { overflow: hidden; }
-  .wall { display: flex; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 40px 48px 160px; text-transform: none; letter-spacing: 0; }
-  .wall .col { flex: 0 0 37%; display: flex; flex-direction: column; gap: 120px; }
-  .wall .col.r { padding-top: 220px; }
-  .item.narrow { width: 78%; }
-  .item.push { align-self: flex-end; }
+  .voices { width: min(460px, 100%); margin: 56px auto 0; text-align: center; text-transform: none; letter-spacing: 0; }
+  .voices .slides { display: grid; }
+  .voices blockquote { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+  .voices blockquote.on { opacity: 1; visibility: visible; }
+  .voices p { font-size: 14px; line-height: 20px; }
+  .voices footer { margin-top: 14px; font-size: 12px; line-height: 15px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--grey); }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+  .dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: #d4d4d4; cursor: pointer; }
+  .dots button.on { background: var(--ink); }
 
-  .piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .piece .media { position: relative; aspect-ratio: var(--ar); background: #f2f2f2; overflow: hidden; }
-  .piece img, .piece video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+  /* the work: two even columns, every piece in the same landscape frame */
+  .wall { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); text-transform: none; letter-spacing: 0; }
+  .wall > .piece { padding: 64px 9% 40px; border-bottom: 1px solid var(--line); }
+  .wall > .piece:nth-child(odd) { border-right: 1px solid var(--line); }
+  .piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .piece .media { position: relative; aspect-ratio: 16 / 10; }
+  .piece img, .piece video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s ease; }
   .piece .loaded { opacity: 1; }
-  .piece .cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 14px; line-height: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .piece .cap { margin-top: 18px; text-align: center; font-size: 12px; line-height: 15px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--grey); }
   .piece:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-
-  .quote { padding: 26px 26px 22px; border: 1px solid #ececec; background: #ffffff; }
-  .quote p { font-size: 14px; line-height: 20px; letter-spacing: 0; }
-  .quote footer { margin-top: 18px; font-size: 14px; line-height: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
-  .quote footer span { display: block; }
 
   /* the project window: one piece, a macOS window in liquid glass */
   .shade { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 24px;
@@ -89,10 +92,9 @@
   .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
   @media (max-width: 800px) {
-    .wall { flex-direction: column; gap: 72px; padding: 24px 16px 96px; }
-    .wall .col { flex: none; gap: 72px; }
-    .wall .col.r { padding-top: 0; }
-    .item.narrow { width: 100%; }
+    .wall { grid-template-columns: 1fr; }
+    .wall > .piece { padding: 40px 16px 28px; }
+    .wall > .piece:nth-child(odd) { border-right: 0; }
     .shade { padding: 12px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .win, .shade, .piece img, .piece video { transition: none; } }
@@ -122,12 +124,14 @@
     <li></li><li></li><li></li>
     <li></li><li></li><li></li>
   </ul>
+
+  <section class="voices" aria-label="What clients said" aria-roledescription="carousel">
+    <div class="slides" id="slides"></div>
+    <div class="dots" id="dots"></div>
+  </section>
 </header>
 
-<main class="wall" id="work" aria-label="Work and what clients said">
-  <div class="col l"></div>
-  <div class="col r"></div>
-</main>
+<main class="wall" id="work" aria-label="Work"></main>
 
 <div class="shade" id="shade">
   <div class="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
@@ -184,35 +188,37 @@
 
   function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var cols = document.querySelectorAll(".wall .col"), items = [], flow = [];
+  var wall = document.getElementById("work"), items = [];
   function label(t) { return t === "ai" ? "AI" : t === "web" ? "Website" : t.charAt(0).toUpperCase() + t.slice(1); }
 
-  // the order on the page: pieces, with a quote after every sixth
-  PROJECTS.forEach(function (p, i) { flow.push({ p: p }); if (i % 6 === 2 && QUOTES[(i - 2) / 6]) flow.push({ q: QUOTES[(i - 2) / 6] }); });
+  // testimonials: one shown at a time, the dots switch them, and they move on by themselves
+  var slides = document.getElementById("slides"), dots = document.getElementById("dots"), cur = 0, timer;
+  QUOTES.forEach(function (q, k) {
+    var bq = el("blockquote"), p = el("p"), ft = el("footer"), d = el("button");
+    p.textContent = "\u201C" + q.q + "\u201D"; ft.textContent = q.n + " \u2014 " + q.r;
+    bq.appendChild(p); bq.appendChild(ft); slides.appendChild(bq);
+    d.type = "button"; d.setAttribute("aria-label", "Testimonial " + (k + 1)); dots.appendChild(d);
+    d.addEventListener("click", function () { show(k); restart(); });
+  });
+  function show(k) {
+    cur = k;
+    [].forEach.call(slides.children, function (b, i) { b.classList.toggle("on", i === k); b.setAttribute("aria-hidden", i === k ? "false" : "true"); });
+    [].forEach.call(dots.children, function (b, i) { b.classList.toggle("on", i === k); });
+  }
+  function restart() { clearInterval(timer); if (!reduced) timer = setInterval(function () { show((cur + 1) % QUOTES.length); }, 7000); }
+  show(0); restart();
 
-  flow.forEach(function (f, k) {
-    var wrap = el("div", "item");
-    // a little irregular: some narrower, some pushed to the far side of their column
-    if (k % 4 === 1) wrap.classList.add("narrow");
-    if (k % 4 === 1 && k % 8 === 5) wrap.classList.add("push");
-    if (f.q) {
-      var bq = el("blockquote", "quote"), p = el("p"), ft = el("footer"), n = el("b"), r = el("span");
-      bq.style.margin = "0"; p.textContent = "\u201C" + f.q.q + "\u201D"; n.textContent = f.q.n; r.textContent = f.q.r;
-      n.style.fontWeight = "500"; ft.appendChild(n); ft.appendChild(r); bq.appendChild(p); bq.appendChild(ft); wrap.appendChild(bq);
-    } else {
-      var pr = f.p, b = el("button", "piece"), box = el("div", "media"), cap = el("div", "cap"), m, name = el("b"), what = el("span");
-      b.type = "button"; b.setAttribute("aria-label", pr.desc.replace(/\.$/, "")); b.dataset.i = items.length;
-      box.style.setProperty("--ar", (pr.w / pr.h).toFixed(4));
-      if (pr.type === "video") {
-        m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
-        m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); m.setAttribute("aria-hidden", "true"); if (pr.poster) m.poster = pr.poster;
-      } else { m = el("img"); m.alt = ""; m.decoding = "async"; }
-      name.textContent = pr.client; name.style.fontWeight = "500"; what.textContent = pr.tags.map(label).join(", ");
-      cap.appendChild(name); cap.appendChild(what); box.appendChild(m); b.appendChild(box); b.appendChild(cap); wrap.appendChild(b);
-      b.addEventListener("click", function () { open(pr, b); });
-      items.push({ el: b, p: pr, m: m, requested: false, inView: false });
-    }
-    cols[k % 2].appendChild(wrap);
+  PROJECTS.forEach(function (pr) {
+    var b = el("button", "piece"), box = el("div", "media"), cap = el("div", "cap"), m;
+    b.type = "button"; b.setAttribute("aria-label", pr.desc.replace(/\.$/, "")); b.dataset.i = items.length;
+    if (pr.type === "video") {
+      m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
+      m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); m.setAttribute("aria-hidden", "true"); if (pr.poster) m.poster = pr.poster;
+    } else { m = el("img"); m.alt = ""; m.decoding = "async"; }
+    cap.textContent = pr.client + " \u2014 " + pr.tags.map(label).join(", ");
+    box.appendChild(m); b.appendChild(box); b.appendChild(cap); wall.appendChild(b);
+    b.addEventListener("click", function () { open(pr, b); });
+    items.push({ el: b, p: pr, m: m, requested: false, inView: false });
   });
 
   function load(c) {
