@@ -22,8 +22,10 @@
   p, h1, ul { margin: 0; }
   a { color: inherit; text-decoration: none; }
 
-  .hero { position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 64px 16px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  /* the hero is exactly one screen: the studio in the middle, testimonials resting 24px above the bottom */
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; box-sizing: border-box; padding: 24px 16px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
   .kicker { margin-bottom: 34px; font-size: 12px; line-height: 15px; color: var(--grey); }
   h1 { margin: 0; }
@@ -45,7 +47,7 @@
 
   /* what clients said: one at a time, centred, with dots to move between them */
   body.locked { overflow: hidden; }
-  .voices { width: min(460px, 100%); margin: 56px auto 0; text-align: center; text-transform: none; letter-spacing: 0; }
+  .voices { flex: none; width: min(460px, 100%); margin: 24px auto 0; text-align: center; text-transform: none; letter-spacing: 0; }
   .voices .slides { display: grid; }
   .voices blockquote { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
   .voices blockquote.on { opacity: 1; visibility: visible; }
@@ -109,6 +111,7 @@
 <body>
 
 <header class="hero">
+  <div class="center">
   <p class="kicker">Available for work</p>
 
   <h1><img src="/logo-guild.svg" alt="Internet Guild" width="346" height="50"></h1>
@@ -124,6 +127,7 @@
     <li></li><li></li><li></li>
     <li></li><li></li><li></li>
   </ul>
+  </div>
 
   <section class="voices" aria-label="What clients said" aria-roledescription="carousel">
     <div class="slides" id="slides"></div>
