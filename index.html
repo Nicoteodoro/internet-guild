@@ -52,10 +52,10 @@
   .clients ul.on { opacity: 1; }
   .clients li { display: flex; align-items: center; justify-content: center; }
   .clients li span { display: block; width: 100%; height: 20px; background: rgba(255, 255, 255, .18); }
-  .clients img { display: block; max-width: 100%; max-height: 24px; filter: brightness(0) invert(1); }
+  .clients img { display: block; max-width: 100%; max-height: 22px; filter: brightness(0) invert(1); }
 
   /* the work: two even columns, every piece in the same landscape frame */
-  .wall { display: grid; grid-template-columns: 1fr 1fr; margin-top: 96px; border-top: 1px solid var(--line); text-transform: none; letter-spacing: 0; }
+  .wall { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); text-transform: none; letter-spacing: 0; }
   .wall > .piece { padding: 64px 9% 40px; border-bottom: 1px solid var(--line); }
   .wall > .piece:nth-child(odd) { border-right: 1px solid var(--line); }
   .piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
@@ -92,7 +92,7 @@
   .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
   @media (max-width: 800px) {
-    .wall { grid-template-columns: 1fr; margin-top: 56px; }
+    .wall { grid-template-columns: 1fr; }
     .clients { bottom: 24px; }
     .wall > .piece { padding: 40px 16px 28px; }
     .wall > .piece:nth-child(odd) { border-right: 0; }
@@ -187,8 +187,15 @@
   function label(t) { return t === "ai" ? "AI" : t === "web" ? "Website" : t.charAt(0).toUpperCase() + t.slice(1); }
 
   // client logos: add each file here as {name, src}; until then grey placeholders hold the places
-  var CLIENT_LOGOS = [];
-  var SLOTS = 18;
+  var CLIENT_LOGOS = [
+    { name: "Towerbank", src: "/clients/towerbank.svg" },
+    { name: "Buenbit", src: "/clients/buenbit.svg" },
+    { name: "Emi", src: "/clients/emi.png" },
+    { name: "Cary Health", src: "/clients/cary-health.svg" },
+    { name: "peiGo", src: "/clients/peigo.svg" },
+    { name: "ikigii by Towerbank", src: "/clients/ikigii.svg" }
+  ];
+  var SLOTS = Math.max(6, Math.ceil(CLIENT_LOGOS.length / 6) * 6);
   var box = document.getElementById("clients"), sets = [], cur = 0;
   for (var g = 0; g < SLOTS / 6; g++) {
     var ul = el("ul");
@@ -201,7 +208,7 @@
   }
   function showSet(k) { cur = k; sets.forEach(function (u, i) { u.classList.toggle("on", i === k); u.setAttribute("aria-hidden", i === k ? "false" : "true"); }); }
   showSet(0);
-  setInterval(function () { showSet((cur + 1) % sets.length); }, 4000);
+  if (sets.length > 1) setInterval(function () { showSet((cur + 1) % sets.length); }, 4000);
 
   PROJECTS.forEach(function (pr) {
     var b = el("button", "piece"), box = el("div", "media"), cap = el("div", "cap"), m;
