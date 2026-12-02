@@ -27,8 +27,6 @@
     display: flex; flex-direction: column; align-items: center; text-align: center;
     background: #0000FE; color: #ffffff; }
   .hero .kicker { color: rgba(255, 255, 255, 0.7); }
-  /* a soft fade from the bottom of the hero into the white page */
-  .fade { height: 100px; background: linear-gradient(180deg, #0000FE 0%, #ffffff 100%); }
   /* the studio block sits in the exact middle of the hero; the logos below do not count */
   .hero .center { position: absolute; inset: 0; padding: 0 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
@@ -39,11 +37,11 @@
 
   /* square buttons */
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 28px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; font-size: 14px; line-height: 18px; font-weight: 500; letter-spacing: 0.03em; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1px solid #ffffff; font-size: 14px; line-height: 18px; font-weight: 500; letter-spacing: 0.03em; }
   .btn.solid { background: #ffffff; color: #000000; }
   .btn.solid:hover { background: #e6e6e6; }
-  .btn.plain { background: rgba(255, 255, 255, 0.5); color: #000000; }
-  .btn.plain:hover { background: rgba(255, 255, 255, 0.62); }
+  .btn.plain { background: transparent; color: #ffffff; }
+  .btn.plain:hover { background: rgba(255, 255, 255, 0.12); }
   .btn svg { display: block; width: 14px; height: 14px; }
 
   /* client logos to come: soft grey placeholders */
@@ -128,7 +126,6 @@
 
   <div class="clients" id="clients" aria-label="Clients"></div>
 </header>
-<div class="fade" aria-hidden="true"></div>
 
 <main class="wall" id="work" aria-label="Work"></main>
 
