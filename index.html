@@ -26,7 +26,7 @@
   .hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; box-sizing: border-box; padding: 24px 16px;
     display: flex; flex-direction: column; align-items: center; text-align: center;
     background: #0000FE; color: #ffffff; }
-  .hero .soft, .hero .kicker, .hero .voices footer { color: rgba(255, 255, 255, 0.7); }
+  .hero .kicker { color: rgba(255, 255, 255, 0.7); }
   /* a soft fade from the bottom of the hero into the white page */
   .fade { height: 100px; background: linear-gradient(180deg, #0000FE 0%, #ffffff 100%); }
   .hero .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -46,20 +46,17 @@
   .btn svg { display: block; width: 14px; height: 14px; }
 
   /* client logos to come: soft grey placeholders */
-  .clients { list-style: none; padding: 0; margin-top: 92px; display: grid; grid-template-columns: repeat(3, 100px); gap: 16px 28px; justify-content: center; }
-  .clients li { height: 20px; background: rgba(255, 255, 255, .18); }
-
-  /* what clients said: one at a time, centred, moving on by themselves */
-  body.locked { overflow: hidden; }
-  .voices { flex: none; width: min(460px, 100%); margin: 24px auto 0; text-align: center; text-transform: none; letter-spacing: 0; }
-  .voices .slides { display: grid; }
-  .voices blockquote { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
-  .voices blockquote.on { opacity: 1; visibility: visible; }
-  .voices p { font-size: 12px; line-height: 17px; }
-  .voices footer { margin-top: 14px; font-size: 12px; line-height: 15px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--grey); }
+  /* client logos at the foot of the hero: six at a time, fading to the next six */
+  .clients { flex: none; position: relative; width: min(744px, 100%); height: 24px; margin: 24px auto 0; }
+  .clients ul { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px;
+    opacity: 0; transition: opacity .8s ease; }
+  .clients ul.on { opacity: 1; }
+  .clients li { display: flex; align-items: center; justify-content: center; }
+  .clients li span { display: block; width: 100%; height: 20px; background: rgba(255, 255, 255, .18); }
+  .clients img { display: block; max-width: 100%; max-height: 24px; filter: brightness(0) invert(1); }
 
   /* the work: two even columns, every piece in the same landscape frame */
-  .wall { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); text-transform: none; letter-spacing: 0; }
+  .wall { display: grid; grid-template-columns: 1fr 1fr; margin-top: 96px; border-top: 1px solid var(--line); text-transform: none; letter-spacing: 0; }
   .wall > .piece { padding: 64px 9% 40px; border-bottom: 1px solid var(--line); }
   .wall > .piece:nth-child(odd) { border-right: 1px solid var(--line); }
   .piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
@@ -96,7 +93,7 @@
   .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
   @media (max-width: 800px) {
-    .wall { grid-template-columns: 1fr; }
+    .wall { grid-template-columns: 1fr; margin-top: 56px; }
     .wall > .piece { padding: 40px 16px 28px; }
     .wall > .piece:nth-child(odd) { border-right: 0; }
     .shade { padding: 12px; }
@@ -105,7 +102,8 @@
 
   @media (max-width: 420px) {
     h1 img { width: 250px; }
-    .clients { grid-template-columns: repeat(3, 84px); gap: 14px 18px; }
+    .clients { height: 56px; }
+    .clients ul { grid-template-columns: repeat(3, 1fr); gap: 12px 18px; }
   }
 </style>
 </head>
@@ -124,15 +122,9 @@
     <a class="btn plain" href="#work">View works</a>
   </nav>
 
-  <ul class="clients" aria-label="Client logos coming soon">
-    <li></li><li></li><li></li>
-    <li></li><li></li><li></li>
-  </ul>
   </div>
 
-  <section class="voices" aria-label="What clients said" aria-roledescription="carousel">
-    <div class="slides" id="slides"></div>
-  </section>
+  <div class="clients" id="clients" aria-label="Clients"></div>
 </header>
 <div class="fade" aria-hidden="true"></div>
 
@@ -189,26 +181,28 @@
     {"client": "Great Sky Solar", "tags": ["brand"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-calculator.webp", "desc": "Great Sky Solar savings calculator."},
     {"client": "Great Sky Solar", "tags": ["product"], "w": 1500, "h": 1500, "type": "image", "src": "/projects/great-sky-solar-monitoring.webp", "desc": "Great Sky Solar monitoring app."}
   ];
-  var QUOTES = [{"q": "I worked with Nico on the full development of our new website, and from day one he clearly understood our vision. He delivered at the level of every reference we shared and also took the time to teach us how to maintain the site ourselves. Nico is both highly professional and great to work with.", "n": "Karen Brendel", "r": "Growth Manager, Eureka Labs"}, {"q": "Working with Nico was a great experience. He’s really good at turning Figma designs into solid Webflow sites, always keeping the design exactly how it should be. He also helped a lot with setting up the CMS, making it easy for us to manage the content of our website. Nico is fast and easy to work with.", "n": "Roddy Garcia", "r": "Product Design Manager, White Prompt"}, {"q": "Nico went far and beyond. He not only implemented the Zeplin we had in Webflow, he also improved it in many UI aspects. Nico has great technical and communicational skills, and more important than that, he is always available and willing to help. I am happy to have him in my network of partners.", "n": "Juan Ignacio Cidre", "r": "CEO, White Prompt"}, {"q": "Nico helped us throughout the entire process, from brand creation to website design. His willingness to help and his constant communication made the entire process quick and efficient. We would definitely choose him again!", "n": "Guido Sasson", "r": "CEO, Remmy"}, {"q": "Working with Nico was a great experience. He quickly understood Tintte’s vision and translated it into a clean, functional, and well-structured website. He’s proactive, reliable, and easy to work with, a true partner.", "n": "Magalí Mendez", "r": "Co-founder & CPO, Tintte"}, {"q": "Nico was an amazing asset in launching my NFT project and site. He is a Webflow wizard and his communication is second to none!", "n": "Jacob J.", "r": "jacobtheape.xyz"}];
 
   function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var wall = document.getElementById("work"), items = [];
   function label(t) { return t === "ai" ? "AI" : t === "web" ? "Website" : t.charAt(0).toUpperCase() + t.slice(1); }
 
-  // testimonials: one shown at a time, each moving on to the next by itself
-  var slides = document.getElementById("slides"), cur = 0;
-  QUOTES.forEach(function (q, k) {
-    var bq = el("blockquote"), p = el("p"), ft = el("footer");
-    p.textContent = "\u201C" + q.q + "\u201D"; ft.textContent = q.n + " \u2014 " + q.r;
-    bq.appendChild(p); bq.appendChild(ft); slides.appendChild(bq);
-  });
-  function show(k) {
-    cur = k;
-    [].forEach.call(slides.children, function (b, i) { b.classList.toggle("on", i === k); b.setAttribute("aria-hidden", i === k ? "false" : "true"); });
+  // client logos: add each file here as {name, src}; until then grey placeholders hold the places
+  var CLIENT_LOGOS = [];
+  var SLOTS = 18;
+  var box = document.getElementById("clients"), sets = [], cur = 0;
+  for (var g = 0; g < SLOTS / 6; g++) {
+    var ul = el("ul");
+    for (var k = 0; k < 6; k++) {
+      var li = el("li"), c = CLIENT_LOGOS[g * 6 + k];
+      if (c) { var im = el("img"); im.src = c.src; im.alt = c.name; li.appendChild(im); } else li.appendChild(el("span"));
+      ul.appendChild(li);
+    }
+    box.appendChild(ul); sets.push(ul);
   }
-  show(0);
-  setInterval(function () { show((cur + 1) % QUOTES.length); }, 7000);
+  function showSet(k) { cur = k; sets.forEach(function (u, i) { u.classList.toggle("on", i === k); u.setAttribute("aria-hidden", i === k ? "false" : "true"); }); }
+  showSet(0);
+  setInterval(function () { showSet((cur + 1) % sets.length); }, 4000);
 
   PROJECTS.forEach(function (pr) {
     var b = el("button", "piece"), box = el("div", "media"), cap = el("div", "cap"), m;
