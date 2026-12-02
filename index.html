@@ -45,6 +45,12 @@
   .btn svg { display: block; width: 14px; height: 14px; }
 
   /* client logos to come: soft grey placeholders */
+  /* menu: floating, fixed 24px from the top */
+  .menu { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; gap: 6px; }
+  .menu a { display: inline-flex; align-items: center; padding: 4px 10px; font-size: 14px; line-height: 18px; text-transform: none; letter-spacing: 0;
+    color: #ffffff; background: rgba(0, 0, 0, 0.1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .menu a:hover { background: rgba(0, 0, 0, 0.2); }
+
   /* client logos at the foot of the hero: six at a time, fading to the next six */
   .clients { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(744px, 100% - 32px); height: 24px; }
   .clients ul { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px;
@@ -108,7 +114,13 @@
 </head>
 <body>
 
-<header class="hero">
+<nav class="menu" aria-label="Main">
+  <a href="#work">Works</a>
+  <a href="#top">About</a>
+  <a href="mailto:hello@internetguild.co">Project Inquiry</a>
+</nav>
+
+<header class="hero" id="top">
   <div class="center">
   <p class="kicker">Available for work</p>
 
