@@ -69,6 +69,12 @@
   .clients li { display: flex; align-items: center; justify-content: center; }
   .clients li span { display: block; width: 100%; height: 20px; background: rgba(255, 255, 255, .18); }
   .clients img { display: block; max-width: 100%; max-height: 22px; filter: brightness(0) invert(1); }
+  /* phones: the logos run as an endless strip moving left, three in view, fading at the edges */
+  .clients .reel { display: none; }
+  .clients .reel ul { position: static; opacity: 1; display: flex; gap: 0; transition: none; }
+  .clients .reel li { flex: none; width: calc((100vw - 32px) / 3); padding: 0 12px; box-sizing: border-box; }
+  .clients .reel img { max-height: 16px; }
+  @keyframes logos-left { to { transform: translateX(-50%); } }
 
   /* the work: two even columns, every piece in the same landscape frame */
   .wall { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); text-transform: none; letter-spacing: 0; }
@@ -109,6 +115,10 @@
   @media (max-width: 800px) {
     .wall { grid-template-columns: 1fr; }
     .clients { bottom: 24px; }
+    .clients { height: 20px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+    .clients > ul { display: none; }
+    .clients .reel { display: flex; width: max-content; height: 100%; align-items: center; animation: logos-left 18s linear infinite; }
     .dock nav { gap: 20px; }
     .dock nav a { font-size: 12px; }
     /* phones: no top menu, and every text at 12px */
@@ -118,12 +128,10 @@
     .wall > .piece:nth-child(odd) { border-right: 0; }
     .shade { padding: 12px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .win, .shade, .piece img, .piece video { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .clients .reel { animation: none; } html { scroll-behavior: auto; } .win, .shade, .piece img, .piece video { transition: none; } }
 
   @media (max-width: 420px) {
     h1 img { width: 250px; }
-    .clients { height: 56px; }
-    .clients ul { grid-template-columns: repeat(3, 1fr); gap: 12px 18px; }
   }
 </style>
 </head>
@@ -252,6 +260,14 @@
   function showSet(k) { cur = k; sets.forEach(function (u, i) { u.classList.toggle("on", i === k); u.setAttribute("aria-hidden", i === k ? "false" : "true"); }); }
   showSet(0);
   if (sets.length > 1) setInterval(function () { showSet((cur + 1) % sets.length); }, 4000);
+  // the phone strip: every logo twice in a row, so the loop has no seam
+  var reel = el("div", "reel"); reel.setAttribute("aria-hidden", "true");
+  for (var r = 0; r < 2; r++) {
+    var ru = el("ul");
+    CLIENT_LOGOS.forEach(function (c) { var li = el("li"), im = el("img"); im.src = c.src; im.alt = ""; li.appendChild(im); ru.appendChild(li); });
+    reel.appendChild(ru);
+  }
+  box.appendChild(reel);
 
   // the bottom menu shows up once the hero has scrolled away
   var dock = document.getElementById("dock"), heroEl = document.querySelector(".hero");
