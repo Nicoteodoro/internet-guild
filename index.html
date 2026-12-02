@@ -27,6 +27,8 @@
     display: flex; flex-direction: column; align-items: center; text-align: center;
     background: linear-gradient(180deg, #0E54BB 0%, #5C9FE5 100%); color: #ffffff; }
   .hero .soft, .hero .kicker, .hero .voices footer { color: rgba(255, 255, 255, 0.7); }
+  /* a soft fade from the bottom of the hero into the white page */
+  .fade { height: 100px; background: linear-gradient(180deg, #5C9FE5 0%, #ffffff 100%); }
   .hero .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
   .kicker { margin-bottom: 34px; font-size: 12px; line-height: 15px; color: var(--grey); }
@@ -132,6 +134,7 @@
     <div class="slides" id="slides"></div>
   </section>
 </header>
+<div class="fade" aria-hidden="true"></div>
 
 <main class="wall" id="work" aria-label="Work"></main>
 
