@@ -51,6 +51,16 @@
     color: #ffffff; background: rgba(0, 0, 0, 0.1); border-radius: 6px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   .menu a:hover { background: rgba(0, 0, 0, 0.2); }
 
+  /* second menu: floats 24px above the bottom, only once the projects are on screen */
+  .dock { position: fixed; left: 50%; bottom: 24px; z-index: 6; display: flex; align-items: center;
+    transform: translate(-50%, 16px); opacity: 0; visibility: hidden; transition: opacity .35s ease, transform .35s ease, visibility .35s; }
+  .dock.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+  .dock .globe { position: relative; z-index: 1; display: block; width: 48px; height: 48px; flex: none; }
+  .dock .globe img { display: block; width: 100%; height: 100%; }
+  .dock nav { display: flex; align-items: center; gap: 40px; height: 48px; margin-left: -6px; padding: 0 24px 0 30px; border-radius: 12px; background: #0000FE; }
+  .dock nav a { font-size: 15px; line-height: 18px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #ffffff; white-space: nowrap; }
+  .dock nav a:hover { opacity: .75; }
+
   /* client logos at the foot of the hero: six at a time, fading to the next six */
   .clients { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(744px, 100% - 32px); height: 24px; }
   .clients ul { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px;
@@ -99,6 +109,8 @@
   @media (max-width: 800px) {
     .wall { grid-template-columns: 1fr; }
     .clients { bottom: 24px; }
+    .dock nav { gap: 20px; padding: 0 16px 0 22px; }
+    .dock nav a { font-size: 14px; }
     .wall > .piece { padding: 40px 16px; }
     .wall > .piece:nth-child(odd) { border-right: 0; }
     .shade { padding: 12px; }
@@ -139,6 +151,15 @@
 </header>
 
 <main class="wall" id="work" aria-label="Work"></main>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="globe" href="#top" aria-label="Back to the top" tabindex="-1"><img src="/globe.svg" alt="" width="82" height="82"></a>
+  <nav aria-label="Main">
+    <a href="#work" tabindex="-1">Works</a>
+    <a href="#top" tabindex="-1">About</a>
+    <a href="mailto:hello@internetguild.co" tabindex="-1">Project Inquiry</a>
+  </nav>
+</div>
 
 <div class="shade" id="shade">
   <div class="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
@@ -220,6 +241,16 @@
   function showSet(k) { cur = k; sets.forEach(function (u, i) { u.classList.toggle("on", i === k); u.setAttribute("aria-hidden", i === k ? "false" : "true"); }); }
   showSet(0);
   if (sets.length > 1) setInterval(function () { showSet((cur + 1) % sets.length); }, 4000);
+
+  // the bottom menu shows up once the hero has scrolled away
+  var dock = document.getElementById("dock"), heroEl = document.querySelector(".hero");
+  function setDock(on) {
+    dock.classList.toggle("on", on); dock.setAttribute("aria-hidden", on ? "false" : "true");
+    [].forEach.call(dock.querySelectorAll("a"), function (a) { a.tabIndex = on ? 0 : -1; });
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { setDock(!es[0].isIntersecting); }, { threshold: 0, rootMargin: "0px 0px -40% 0px" }).observe(heroEl);
+  } else setDock(true);
 
   PROJECTS.forEach(function (pr) {
     var b = el("button", "piece"), box = el("div", "media"), m;
