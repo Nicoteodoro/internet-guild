@@ -34,6 +34,7 @@
   h1 { margin: 0; }
   h1 img { display: block; width: 400px; max-width: 100%; height: auto; }
   .line { margin-top: 30px; letter-spacing: 0.03em; }
+  .line br.m { display: none; }
 
   /* square buttons */
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 28px; }
@@ -123,6 +124,7 @@
     .dock nav a { font-size: 12px; }
     /* phones: no top menu, and every text at 12px */
     .menu { display: none; }
+    .line br.m { display: inline; }
     body, .line, .btn { font-size: 12px; line-height: 16px; }
     .wall > .piece { padding: 40px 16px; }
     .wall > .piece:nth-child(odd) { border-right: 0; }
@@ -149,7 +151,7 @@
 
   <h1><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></h1>
 
-  <p class="line">Design and engineering for the new web.<br>Websites, products and AI for founders who embrace simplicity.</p>
+  <p class="line">Design and engineering for the new web.<br>Websites, products and AI for founders<br class="m"> who embrace simplicity.</p>
 
   <nav class="actions" aria-label="Contact">
     <a class="btn solid" href="#work">View works</a>
