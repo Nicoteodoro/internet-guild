@@ -145,7 +145,8 @@
   .corners .menu.tr { top: 32px; right: 32px; left: auto; transform: none; }
   .corners .bl { left: 32px; bottom: 32px; text-align: left; }
   .corners .bl .kicker { margin: 0 0 12px; }
-  .corners .bl .line { margin-top: 0; }
+  .corners .bl { max-width: calc(100% - 64px - min(360px, 40%) - 48px); }
+  .corners .bl .line { margin-top: 0; font-size: 24px; line-height: 28px; letter-spacing: -0.01em; }
   .corners .bl .actions { justify-content: flex-start; margin-top: 24px; }
   .corners .br { right: 32px; bottom: 32px; width: min(360px, 40%); text-align: left; }
   .corners .clients { display: none; }
@@ -157,7 +158,8 @@
   @media (max-width: 800px) {
     .corners .tl { top: 24px; left: 16px; }
     .corners .tl img { width: 200px; }
-    .corners .bl { left: 16px; right: 16px; bottom: auto; top: 38%; }
+    .corners .bl { left: 16px; right: 16px; bottom: auto; top: 38%; max-width: none; }
+    .corners .bl .line { font-size: 24px; line-height: 28px; }
     .corners .br { left: 16px; right: 16px; bottom: 24px; width: auto; }
   }
 </style>
@@ -175,7 +177,7 @@
 
   <div class="bl">
     <p class="kicker">Available for work</p>
-    <p class="line">Design and engineering for the new web.<br><span style="white-space: nowrap">Websites, products and AI for founders who embrace simplicity.</span></p>
+    <p class="line">Design and engineering for the new web.<br>Websites, products and AI for founders who embrace simplicity.</p>
     <nav class="actions" aria-label="Contact">
       <a class="btn solid" href="#work">View works</a>
       <a class="btn plain" href="mailto:hello@internetguild.co">Hire the guild</a>
