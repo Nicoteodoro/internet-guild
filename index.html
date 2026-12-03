@@ -61,6 +61,8 @@
   .dock nav { display: flex; align-items: center; gap: 20px; height: 48px; margin-left: -6px; padding: 0 13px; border-radius: 14px; background: #0000FE; }
   .dock nav a { font-size: 15px; line-height: 18px; text-transform: none; letter-spacing: 0; font-weight: 500; color: #ffffff; white-space: nowrap; }
   .dock nav a:hover { opacity: .75; }
+  /* phones only: a white copy of the dock sits at the top of the hero and stays there */
+  .dock.top { display: none; }
 
   /* client logos at the foot of the hero: six at a time, fading to the next six */
   .clients { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(744px, 100% - 32px); height: 24px; }
@@ -135,6 +137,9 @@
     .dock nav a { font-size: 12px; }
     /* phones: no top menu, and every text at 12px */
     .menu { display: none; }
+    .dock.top { display: flex; position: absolute; top: 24px; bottom: auto; transform: translateX(-50%); opacity: 1; visibility: visible; transition: none; }
+    .dock.top nav { background: #ffffff; }
+    .dock.top nav a { color: #0000FE; }
     .line br.m { display: inline; }
     body, .line, .btn { font-size: 12px; line-height: 16px; }
     .wall > .piece { padding: 40px 16px; }
@@ -300,6 +305,10 @@
 
   // the bottom menu shows up once the hero has scrolled away
   var dock = document.getElementById("dock"), heroEl = document.querySelector(".hero");
+  var topDock = dock.cloneNode(true);
+  topDock.removeAttribute("id"); topDock.removeAttribute("aria-hidden"); topDock.className = "dock top";
+  [].forEach.call(topDock.querySelectorAll("a"), function (a) { a.removeAttribute("tabindex"); });
+  heroEl.insertBefore(topDock, heroEl.firstChild);
   function setDock(on) {
     dock.classList.toggle("on", on); dock.setAttribute("aria-hidden", on ? "false" : "true");
     [].forEach.call(dock.querySelectorAll("a"), function (a) { a.tabIndex = on ? 0 : -1; });
