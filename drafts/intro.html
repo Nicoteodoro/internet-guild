@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Guild</title>
+<style>
+  /* ------------------------------------------------------------------
+     Internet Guild — terminal boot hero
+     Fuente completa de JetBrains Mono (incluye los caracteres de bloque
+     y box-drawing que usa el banner; los subsets de Google Fonts no).
+     ------------------------------------------------------------------ */
+  @font-face {
+    font-family: "IG Mono";
+    src: url("https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  .ig-hero {
+    --ig-bg: #0000fe;
+    --ig-green: #ffffff; /* color de acento (antes verde) */
+    --ig-text: #ffffff;
+    --ig-dim: rgba(255, 255, 255, 0.45);
+    --ig-font: "IG Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+    position: relative;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(24px, 6vw, 96px) clamp(20px, 6vw, 96px);
+    background: var(--ig-bg);
+    color: var(--ig-text);
+    font-family: var(--ig-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+  .ig-hero *, .ig-hero *::before, .ig-hero *::after { box-sizing: border-box; }
+
+  .ig-inner {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ig-pre {
+    margin: 0;
+    font-family: inherit;
+    font-weight: 400;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+    white-space: pre-wrap;
+  }
+
+  /* Boot log */
+  /* Log y tagline: bloques centrados, texto alineado a la izquierda adentro
+     (el ancho lo fija el JS en ch, así el tipeo no mueve nada) */
+  .ig-log, .ig-tagline {
+    display: inline-block;
+    max-width: 100%;
+    text-align: left;
+    vertical-align: top;
+  }
+  .ig-log {
+    font-size: clamp(12px, 0.55vw + 10px, 15px);
+    line-height: 1.8;
+    color: var(--ig-text);
+  }
+  .ig-line { display: block; min-height: 1.8em; }
+  .ig-prompt { color: var(--ig-green); opacity: 0.7; }
+  .ig-dots { color: var(--ig-dim); }
+  .ig-value { color: var(--ig-green); }
+
+  /* ASCII banner */
+  .ig-banner {
+    display: block;
+    text-align: center;
+    white-space: pre;
+    line-height: 1;
+    color: var(--ig-green);
+    margin: clamp(32px, 6vw, 72px) 0 clamp(18px, 3vw, 32px);
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.14);
+    font-size: 12px; /* lo ajusta el JS para que entre en el ancho */
+  }
+
+  /* Tagline */
+  .ig-tagline {
+    font-size: clamp(13px, 0.7vw + 10px, 18px);
+    line-height: 1.6;
+    min-height: 1.6em;
+    color: var(--ig-text);
+    letter-spacing: 0.01em;
+  }
+
+  /* Cursor */
+  .ig-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.15em;
+    margin-left: 0.08em;
+    vertical-align: -0.2em;
+    background: var(--ig-green);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+    animation: ig-blink 1.1s ease-in-out infinite;
+  }
+  .ig-cursor.is-typing { animation: none; opacity: 1; }
+  .ig-cursor.is-final { animation-duration: 1.6s; }
+
+  @keyframes ig-blink {
+    0%, 42%   { opacity: 1; }
+    58%, 100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ig-cursor { animation: none !important; opacity: 1; }
+  }
+
+  .ig-sr {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+  }
+
+  /* Solo para esta página de demo; sacalo al pegarlo en tu sitio */
+  html, body { margin: 0; background: #0000fe; }
+</style>
+</head>
+<body>
+
+<section class="ig-hero" data-ig-hero>
+  <h1 class="ig-sr">Internet Guild — design and engineering for the new web</h1>
+  <div class="ig-inner" aria-hidden="true">
+    <pre class="ig-pre ig-log"></pre>
+    <pre class="ig-pre ig-banner"></pre>
+    <pre class="ig-pre ig-tagline"></pre>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.querySelector('[data-ig-hero]');
+  if (!root) return;
+
+  const innerEl  = root.querySelector('.ig-inner');
+  const logEl    = root.querySelector('.ig-log');
+  const bannerEl = root.querySelector('.ig-banner');
+  const tagEl    = root.querySelector('.ig-tagline');
+
+  /* ---------------- Contenido ---------------- */
+  const LINES = [
+    { text: 'initializing internet guild...' },
+    { text: 'loading human practice',   value: '11 years' },
+    { text: 'loading ai modules',       value: 'ready' },
+    { text: 'assembling design system', value: 'done' },
+  ];
+  const TAGLINE = 'design and engineering for the new web';
+  const DOT_COL = 32; // columna donde terminan los puntos, para alinear los valores
+
+  /* ---------------- Ritmo (ms) ---------------- */
+  const T = {
+    firstBlink: 1000,                       // cursor solo, parpadeando
+    text:   { base: 18, jitter: 26, punct: 100 },
+    dots:   { base: 20, jitter: 24, punct: 0 },
+    beforeValue: [220, 200],                // [mínimo, variación]
+    betweenLines: 280,
+    afterLog: 600,
+    bannerSweep: 1400,
+    afterBanner: 550,
+    tagline: { base: 48, jitter: 44, punct: 0 },
+  };
+
+  /* ---------------- Fuente ASCII (estilo ANSI Shadow) ---------------- */
+  const FONT = {
+    I: ['██╗', '██║', '██║', '██║', '██║', '╚═╝'],
+    N: ['███╗   ██╗', '████╗  ██║', '██╔██╗ ██║', '██║╚██╗██║', '██║ ╚████║', '╚═╝  ╚═══╝'],
+    T: ['████████╗', '╚══██╔══╝', '   ██║   ', '   ██║   ', '   ██║   ', '   ╚═╝   '],
+    E: ['███████╗', '██╔════╝', '█████╗  ', '██╔══╝  ', '███████╗', '╚══════╝'],
+    R: ['██████╗ ', '██╔══██╗', '██████╔╝', '██╔══██╗', '██║  ██║', '╚═╝  ╚═╝'],
+    G: [' ██████╗ ', '██╔════╝ ', '██║  ███╗', '██║   ██║', '╚██████╔╝', ' ╚═════╝ '],
+    U: ['██╗   ██╗', '██║   ██║', '██║   ██║', '██║   ██║', '╚██████╔╝', ' ╚═════╝ '],
+    L: ['██╗     ', '██║     ', '██║     ', '██║     ', '███████╗', '╚══════╝'],
+    D: ['██████╗ ', '██╔══██╗', '██║  ██║', '██║  ██║', '██████╔╝', '╚═════╝ '],
+  };
+  // Versión 100% ASCII por si el dispositivo no tiene glifos de bloque con el mismo ancho
+  const ASCII_MAP = { '█': '#', '╗': '+', '╔': '+', '╝': '+', '╚': '+', '║': '|', '═': '=' };
+
+  const buildWord = (word) => {
+    const rows = ['', '', '', '', '', ''];
+    for (const ch of word) {
+      const g = FONT[ch];
+      const w = Math.max(...g.map(r => r.length));
+      g.forEach((r, i) => { rows[i] += r.padEnd(w, ' '); });
+    }
+    return rows;
+  };
+  const normalize = (rows) => {
+    const w = Math.max(...rows.map(r => r.length));
+    return rows.map(r => r.padEnd(w, ' '));
+  };
+  const W1 = buildWord('INTERNET');
+  const W2 = buildWord('GUILD');
+  let LAYOUTS = {
+    wide:    normalize(W1.map((r, i) => r + '   ' + W2[i])),
+    stacked: normalize([...W1, '', ...W2.map(r => ' '.repeat(Math.floor((W1[0].length - r.length) / 2)) + r)]),
+  };
+
+  /* ---------------- Estado ---------------- */
+  let done = false;
+  let layout = 'wide';
+  let bannerProgress = 0;
+  let charRatio = 0.6; // ancho de un carácter / font-size
+  const MAX_FONT = 20;   // px, tamaño máximo del banner
+  const MIN_WIDE = 9.5;  // px, debajo de esto pasa a dos líneas (INTERNET / GUILD)
+
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+  /* ---------------- Cursor ---------------- */
+  const cursor = document.createElement('span');
+  cursor.className = 'ig-cursor';
+  const setTyping = (on) => cursor.classList.toggle('is-typing', on);
+
+  const seg = (parent, cls, text = '') => {
+    const s = document.createElement('span');
+    if (cls) s.className = cls;
+    s.textContent = text;
+    parent.insertBefore(s, cursor.parentNode === parent ? cursor : null);
+    return s;
+  };
+
+  const lineEls = LINES.map(() => {
+    const el = document.createElement('span');
+    el.className = 'ig-line';
+    logEl.appendChild(el);
+    return el;
+  });
+
+  const dotsFor = (text) => ' ' + '.'.repeat(Math.max(3, DOT_COL - text.length - 2)) + ' ';
+
+  // Reserva el ancho final de log y tagline (+2ch para el cursor) para que queden centrados sin saltos
+  const logCols = Math.max(...LINES.map(l => 2 + l.text.length + (l.value ? dotsFor(l.text).length + l.value.length : 0)));
+  logEl.style.width = (logCols + 2) + 'ch';
+  tagEl.style.width = (TAGLINE.length + 2) + 'ch';
+
+  async function type(span, str, { base, jitter, punct }) {
+    setTyping(true);
+    for (const ch of str) {
+      if (done) return;
+      span.textContent += ch;
+      let d = base + Math.random() * jitter;
+      if (ch === '.' && punct) d += punct;
+      if (ch === ' ') d += base * 0.4;
+      await wait(d);
+    }
+    setTyping(false);
+  }
+
+  /* ---------------- Banner: medir, ajustar, dibujar ---------------- */
+  function measure(str, family) {
+    const p = document.createElement('span');
+    p.textContent = str.repeat(40);
+    p.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;font-size:100px;line-height:1;font-family:' + family;
+    document.body.appendChild(p);
+    const w = p.getBoundingClientRect().width / 40 / 100;
+    p.remove();
+    return w;
+  }
+
+  // Verifica que bloques, líneas y espacios midan lo mismo; si no, usa otra fuente o ASCII puro.
+  function pickBannerFont() {
+    const stacks = [
+      getComputedStyle(bannerEl).fontFamily,
+      'ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace',
+    ];
+    for (const fam of stacks) {
+      const ws = ['█', '═', '║', ' '].map(c => measure(c, fam));
+      const ok = ws.every(w => Math.abs(w - ws[3]) < 0.005);
+      if (ok && ws[3] > 0) {
+        bannerEl.style.fontFamily = fam;
+        charRatio = ws[3];
+        return;
+      }
+    }
+    // Fallback ASCII puro
+    const toAscii = rows => rows.map(r => r.replace(/[█╗╔╝╚║═]/g, c => ASCII_MAP[c]));
+    LAYOUTS = { wide: toAscii(LAYOUTS.wide), stacked: toAscii(LAYOUTS.stacked) };
+    charRatio = measure(' ', getComputedStyle(bannerEl).fontFamily) || 0.6;
+  }
+
+  // Achica log y tagline en pantallas muy angostas para que nunca corten línea
+  function fitText(el, cols) {
+    el.style.fontSize = '';
+    const css = parseFloat(getComputedStyle(el).fontSize);
+    const ratio = measure('0', getComputedStyle(el).fontFamily) || 0.6;
+    const max = innerEl.clientWidth / (cols * ratio);
+    if (max < css) el.style.fontSize = Math.floor(max * 10) / 10 + 'px';
+  }
+
+  function fit() {
+    const avail = innerEl.clientWidth;
+    if (!avail) return;
+    fitText(logEl, logCols + 2);
+    fitText(tagEl, TAGLINE.length + 2);
+    const cols = (k) => LAYOUTS[k][0].length;
+    let next = 'wide';
+    let size = avail / (cols('wide') * charRatio);
+    if (size < MIN_WIDE) {
+      next = 'stacked';
+      size = avail / (cols('stacked') * charRatio);
+    }
+    size = Math.min(MAX_FONT, Math.floor(size * 0.97 * 10) / 10);
+    layout = next;
+    bannerEl.style.fontSize = size + 'px';
+    renderBanner(bannerProgress);
+  }
+
+  // Barrido de izquierda a derecha con un borde suave (▒ ░) delante
+  function renderBanner(p) {
+    const rows = LAYOUTS[layout];
+    const total = rows[0].length;
+    const EDGE = 4;
+    const head = p >= 1 ? total + EDGE : Math.floor(p * (total + EDGE));
+    const soft = rows[0].includes('#') ? ['=', '-'] : ['▒', '░'];
+    bannerEl.textContent = rows.map(row => {
+      let out = '';
+      for (let c = 0; c < row.length; c++) {
+        const ch = row[c];
+        if (ch === ' ' || c >= head) out += ' ';
+        else if (c >= head - 2) out += soft[1];
+        else if (c >= head - EDGE) out += soft[0];
+        else out += ch;
+      }
+      return out;
+    }).join('\n');
+  }
+
+  function sweep(duration) {
+    return new Promise(resolve => {
+      const t0 = performance.now();
+      const step = (now) => {
+        if (done) return resolve();
+        const t = Math.min(1, (now - t0) / duration);
+        bannerProgress = ease(t);
+        renderBanner(bannerProgress);
+        if (t < 1) requestAnimationFrame(step);
+        else resolve();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------------- Secuencia ---------------- */
+  async function run() {
+    for (let i = 0; i < LINES.length; i++) {
+      const line = lineEls[i];
+      const def = LINES[i];
+      line.appendChild(cursor);
+      seg(line, 'ig-prompt', '> ');
+      await wait(i === 0 ? T.firstBlink : 220);
+      if (done) return;
+
+      await type(seg(line, 'ig-text'), def.text, T.text);
+      if (done) return;
+
+      if (def.value) {
+        await type(seg(line, 'ig-dots'), dotsFor(def.text), T.dots);
+        if (done) return;
+        await wait(T.beforeValue[0] + Math.random() * T.beforeValue[1]);
+        if (done) return;
+        seg(line, 'ig-value', def.value);
+      }
+      await wait(i === 0 ? T.betweenLines + 200 : T.betweenLines);
+      if (done) return;
+    }
+
+    await wait(T.afterLog);
+    if (done) return;
+    cursor.remove();
+
+    await sweep(T.bannerSweep);
+    if (done) return;
+    await wait(T.afterBanner);
+    if (done) return;
+
+    tagEl.appendChild(cursor);
+    await wait(450);
+    if (done) return;
+    await type(seg(tagEl, 'ig-tag-text'), TAGLINE, T.tagline);
+    if (done) return;
+
+    done = true;
+    setTyping(false);
+    cursor.classList.add('is-final');
+  }
+
+  // Estado final directo (reduced motion, o si se activa a mitad de camino)
+  function finalize() {
+    if (done) return;
+    done = true;
+    cursor.remove();
+    cursor.className = 'ig-cursor is-final';
+    lineEls.forEach((line, i) => {
+      const def = LINES[i];
+      line.textContent = '';
+      seg(line, 'ig-prompt', '> ');
+      seg(line, 'ig-text', def.text);
+      if (def.value) {
+        seg(line, 'ig-dots', dotsFor(def.text));
+        seg(line, 'ig-value', def.value);
+      }
+    });
+    bannerProgress = 1;
+    renderBanner(1);
+    tagEl.textContent = '';
+    seg(tagEl, 'ig-tag-text', TAGLINE);
+    tagEl.appendChild(cursor);
+  }
+
+  /* ---------------- Init ---------------- */
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fontsReady = document.fonts
+    ? Promise.race([
+        Promise.all([
+          document.fonts.load('16px "IG Mono"', '█═║ a'),
+          document.fonts.ready,
+        ]).catch(() => {}),
+        wait(2500),
+      ])
+    : Promise.resolve();
+
+  renderBanner(0); // reserva el espacio desde el principio
+
+  fontsReady.then(() => {
+    pickBannerFont();
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(innerEl);
+    else window.addEventListener('resize', fit);
+
+    if (mq.matches) finalize();
+    else run();
+  });
+
+  const onMotionChange = (e) => { if (e.matches) finalize(); };
+  if (mq.addEventListener) mq.addEventListener('change', onMotionChange);
+  else if (mq.addListener) mq.addListener(onMotionChange);
+})();
+</script>
+</body>
+</html>
