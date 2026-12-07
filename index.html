@@ -332,7 +332,7 @@
   function load(c) {
     if (c.requested) return; c.requested = true;
     var done = function () { c.m.classList.add("loaded"); if (c.p.type === "video" && c.inView && !reduced) c.m.play().catch(function () {}); };
-    if (c.p.type === "video") { c.m.addEventListener("loadeddata", done, { once: true }); c.m.src = c.p.src; c.m.load(); }
+    if (c.p.type === "video") { c.m.addEventListener("loadeddata", done, { once: true }); c.m.src = c.p.src.replace(/\.mp4$/, "-sm.mp4"); c.m.load(); }
     else { c.m.addEventListener("load", done, { once: true }); c.m.src = c.p.src; if (c.m.complete && c.m.naturalWidth) done(); }
   }
   if ("IntersectionObserver" in window) {
