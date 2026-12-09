@@ -29,8 +29,16 @@
     display: flex; flex-direction: column; align-items: center; text-align: center;
     background: #0000FE; color: #ffffff; }
   .hero .kicker { color: #ffffff; }
-  /* as the hero scrolls away, a white veil fades in over it, so the blue melts into the white page */
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: 7; background: #ffffff; opacity: var(--fade, 0); pointer-events: none; }
+  /* as the hero scrolls away (--fade 0 → 1, set by the script) the blue turns white and the content turns black */
+  .hero { --f: calc(var(--fade, 0) * 100%); --hi: color-mix(in srgb, #000000 var(--f), #ffffff); --lo: color-mix(in srgb, #ffffff var(--f), #000000);
+    background: color-mix(in srgb, #ffffff var(--f), #0000FE); color: var(--hi); }
+  .hero .kicker { color: var(--hi); }
+  .hero h1 img, .hero .dock.top { filter: grayscale(var(--fade, 0)); }
+  .hero .btn { border-color: var(--hi); }
+  .hero .btn.solid { background: var(--hi); color: var(--lo); }
+  .hero .btn.plain { color: var(--hi); }
+  .hero .menu a { color: var(--hi); }
+  .hero .clients img { filter: brightness(0) invert(calc(1 - var(--fade, 0))); }
   /* the studio block sits in the exact middle of the hero; the logos below do not count */
   .hero .center { position: absolute; inset: 0; padding: 0 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
