@@ -20,24 +20,31 @@
   .top { display: flex; justify-content: space-between; align-items: center; padding: 24px 16px; }
   .top img { display: block; width: 160px; height: auto; }
   .top a.back { color: var(--grey); }
-  .intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px 9%; padding: 96px 9% 72px; }
-  .intro h1 { margin: 0 0 24px; font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: 0; }
-  .intro p { margin: 0; max-width: 560px; font-size: 16px; line-height: 24px; color: #3a3a3a; }
-  .intro dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 12px 24px; align-content: start; }
-  .intro dt { color: var(--grey); }
-  .intro dd { margin: 0; }
+  .cover { height: min(64vh, 620px); background: #f4f4f4; overflow: hidden; }
+  .cover video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+  .head { padding: 56px 0 72px; }
+  .head h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: 0; }
+  .head h1 span { display: block; color: var(--grey); }
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 10%; padding-bottom: 96px; }
+  .story p { margin: 0; font-size: 13px; line-height: 17px; }
   .ph { color: var(--grey); }
-  .pieces { display: grid; gap: 24px; padding: 0 9% 96px; }
+  .story dl { margin: 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 16px; }
+  .story dl div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .story dt { color: var(--grey); }
+  .story dd { margin: 0; }
+  .pieces { display: grid; gap: 24px; padding-bottom: 96px; }
   .pieces video, .pieces img { display: block; width: 100%; height: auto; background: #f4f4f4; }
-  .next { display: flex; justify-content: space-between; align-items: baseline; padding: 48px 9%; border-top: 1px solid var(--line); }
+  .next { display: flex; justify-content: space-between; align-items: baseline; padding: 40px 0; border-top: 1px solid var(--line); }
   .next span { color: var(--grey); }
-  .next b { font-size: 24px; line-height: 28px; font-weight: 500; }
+  .next b { font-size: 28px; line-height: 34px; font-weight: 500; }
+  .next b i { font-style: normal; color: var(--grey); }
   @media (max-width: 800px) {
-    .intro { grid-template-columns: 1fr; padding: 48px 16px; gap: 40px; }
-    .intro h1 { font-size: 28px; line-height: 32px; }
-    .pieces { padding: 0 16px 64px; gap: 16px; }
-    .next { padding: 32px 16px; }
-    .next b { font-size: 18px; line-height: 22px; }
+    .cover { height: 48vh; }
+    .head { padding: 40px 0 48px; }
+    .head h1, .next b { font-size: 22px; line-height: 27px; }
+    .story { grid-template-columns: 1fr; gap: 32px; padding-bottom: 64px; }
+    .pieces { gap: 16px; padding-bottom: 64px; }
   }
 </style>
 </head>
@@ -48,29 +55,33 @@
   <a class="back" href="/lab/home3#work">← All work</a>
 </header>
 
-<section class="intro">
-  <div>
-    <h1>[Headline with the result, e.g. “Hiring at scale with an AI recruiter”]</h1>
-    <p><span class="ph">[Two or three lines: what Emi does, what they needed, what we did, and what changed after launch.]</span></p>
-  </div>
-  <dl>
-    <dt>Client</dt><dd>Emi</dd>
-    <dt>Year</dt><dd class="ph">[Year]</dd>
-    <dt>Services</dt><dd>Brand, Website, Product</dd>
-    <dt>URL</dt><dd class="ph">[emilabs.ai]</dd>
-    <dt>Team</dt><dd class="ph">[Names]</dd>
-  </dl>
-</section>
+<div class="cover"><video src="/projects/emi-brand-sm.mp4" poster="/projects/poster-emi-brand.webp" muted loop playsinline autoplay></video></div>
 
-<section class="pieces" aria-label="The work">
-  <video src="/projects/emi-brand-sm.mp4" poster="/projects/poster-emi-brand.webp" muted loop playsinline autoplay preload="metadata"></video>
-  <video src="/projects/emi-website-es-sm.mp4" poster="/projects/poster-emi-website-es.webp" muted loop playsinline autoplay preload="metadata"></video>
-  <video src="/projects/emi-onboarding-sm.mp4" poster="/projects/poster-emi-onboarding.webp" muted loop playsinline autoplay preload="metadata"></video>
-  <video src="/projects/emi-website-sm.mp4" poster="/projects/poster-emi-website.webp" muted loop playsinline autoplay preload="metadata"></video>
-  <img src="/projects/emilabs-report.webp" alt="Emi report on an iPad." loading="lazy" width="1500" height="1500">
-</section>
+<main class="wrap">
+  <header class="head">
+    <h1>Emi <span>[One line about Emi, e.g. “An AI recruiter for frontline hiring”]</span></h1>
+  </header>
 
-<a class="next" href="/lab/home3#work"><span>Next case</span><b>Towerbank →</b></a>
+  <section class="story">
+    <p class="ph">[A short paragraph: what Emi does, what they needed, what we did and what happened after launch.]</p>
+    <dl>
+      <div><dt>Client</dt><dd>Emi</dd></div>
+      <div><dt>Round</dt><dd class="ph">[Round]</dd></div>
+      <div><dt>Year</dt><dd class="ph">[Year]</dd></div>
+      <div><dt>Services</dt><dd>Brand, Website, Product</dd></div>
+      <div><dt>URL</dt><dd class="ph">[emilabs.ai]</dd></div>
+    </dl>
+  </section>
+
+  <section class="pieces" aria-label="The work">
+    <video src="/projects/emi-website-es-sm.mp4" poster="/projects/poster-emi-website-es.webp" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="/projects/emi-onboarding-sm.mp4" poster="/projects/poster-emi-onboarding.webp" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="/projects/emi-website-sm.mp4" poster="/projects/poster-emi-website.webp" muted loop playsinline autoplay preload="metadata"></video>
+    <img src="/projects/emilabs-report.webp" alt="Emi report on an iPad." loading="lazy" width="1500" height="1500">
+  </section>
+
+  <a class="next" href="/lab/home3#work"><span>Next case</span><b>Towerbank <i>→</i></b></a>
+</main>
 
 </body>
 </html>
