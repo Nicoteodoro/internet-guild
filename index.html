@@ -309,16 +309,16 @@
 
   // the bottom menu shows up once the hero has scrolled away
   var dock = document.getElementById("dock"), heroEl = document.querySelector(".hero");
-  // hero card: scale 1 → 0.94 and corners 0 → 28px (clip-path, so the logo reel is clipped too) over the first screen of scroll
+  // hero card: scale 1 → 0.90 and corners 0 → 28px (clip-path, so the logo reel is clipped too) over the first screen of scroll
   (function () {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var ticking = false, last = -1;
     function paint() {
       ticking = false;
-      var h = heroEl.offsetHeight, t = Math.min(1, Math.max(0, window.scrollY / (h * 0.8)));
+      var h = heroEl.offsetHeight, t = Math.min(1, Math.max(0, window.scrollY / (h * 0.6)));
       t = t * t * (3 - 2 * t);
       if (t === last) return; last = t;
-      heroEl.style.transform = t ? "scale(" + (1 - 0.06 * t).toFixed(4) + ")" : "";
+      heroEl.style.transform = t ? "scale(" + (1 - 0.1 * t).toFixed(4) + ")" : "";
       heroEl.style.clipPath = t ? "inset(0 round " + (28 * t).toFixed(1) + "px)" : "";
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
