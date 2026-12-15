@@ -155,6 +155,39 @@
   @media (max-width: 420px) {
     h1 img { width: 250px; }
   }
+
+  /* project inquiry: a small form in a white card over the page */
+  .ask { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(0, 0, 0, 0); transition: background .3s ease; }
+  .ask.open { display: flex; }
+  .ask.shown { background: rgba(0, 0, 0, 0.35); }
+  .ask .card { position: relative; width: min(480px, 100%); max-height: 100%; overflow: auto; padding: 32px; background: #ffffff; color: #000000; border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .3s ease, transform .3s ease; }
+  .ask.shown .card { opacity: 1; transform: none; }
+  .ask .x { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 0; background: none; font: inherit; font-size: 20px; line-height: 32px; color: #8c8c88; cursor: pointer; }
+  .ask h2 { margin: 0 0 24px; font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: 0; }
+  .ask form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .ask label { display: grid; gap: 6px; font-size: 12px; line-height: 15px; color: #8c8c88; }
+  .ask label.full { grid-column: 1 / -1; }
+  .ask input, .ask textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; background: #f2f2f2;
+    font: inherit; font-size: 14px; line-height: 18px; color: #000000; letter-spacing: 0.02em; outline: none; }
+  .ask textarea { min-height: 96px; resize: vertical; }
+  .ask input:focus, .ask textarea:focus { border-color: #0000FE; background: #ffffff; }
+  .ask .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ask .send { grid-column: 1 / -1; justify-self: end; padding: 8px 16px; border: 0; border-radius: 6px; background: #0000FE; color: #ffffff; font: inherit; font-size: 14px; line-height: 18px; cursor: pointer; }
+  .ask .send:disabled { opacity: .5; cursor: default; }
+  .ask .msg { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 17px; color: #c0392b; }
+  .ask .done { display: none; }
+  .ask.sent form, .ask.sent h2.q { display: none; }
+  .ask.sent .done { display: block; }
+  .ask .done p { margin: 0; color: #3a3a3a; }
+  .ask .alt { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #e6e6e6; font-size: 13px; line-height: 17px; color: #8c8c88; text-align: center; }
+  .ask .alt a { color: #000000; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 800px) {
+    .ask .card { padding: 24px 16px; }
+    .ask form { grid-template-columns: 1fr; }
+    .ask input, .ask textarea { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -162,7 +195,7 @@
 <nav class="menu" aria-label="Main">
   <a href="#work">Works</a>
   <a href="#top">About</a>
-  <a href="mailto:hello@internetguild.co">Project Inquiry</a>
+  <a href="mailto:webmaster@internetguild.co" data-contact>Project Inquiry</a>
 </nav>
 
 <header class="hero" id="top">
@@ -175,7 +208,7 @@
 
   <nav class="actions" aria-label="Contact">
     <a class="btn solid" href="#work">View works</a>
-    <a class="btn plain" href="mailto:hello@internetguild.co">Hire the guild</a>
+    <a class="btn plain" href="mailto:webmaster@internetguild.co" data-contact>Hire the guild</a>
   </nav>
 
   </div>
@@ -202,8 +235,30 @@
   <nav aria-label="Main">
     <a href="#work" tabindex="-1">Works</a>
     <a href="#top" tabindex="-1">About</a>
-    <a href="mailto:hello@internetguild.co" tabindex="-1">Project Inquiry</a>
+    <a href="mailto:webmaster@internetguild.co" tabindex="-1" data-contact>Project Inquiry</a>
   </nav>
+</div>
+
+<div class="ask" id="ask" aria-hidden="true">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <h2 class="q" id="ask-title">Tell us about your project</h2>
+    <form novalidate>
+      <label>Your name<input name="name" autocomplete="name" placeholder="Jane Doe" required></label>
+      <label>Company<input name="company" autocomplete="organization" placeholder="Acme Inc."></label>
+      <label class="full">Email<input name="email" type="email" autocomplete="email" placeholder="jane@acme.com" required></label>
+      <label class="full">Website or product link (optional)<input name="link" placeholder="acme.com"></label>
+      <label class="full">What are you building?<textarea name="message" placeholder="A few lines about the project and the timing." required></textarea></label>
+      <div class="trap" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off"></div>
+      <p class="msg" role="alert" hidden></p>
+      <button class="send" type="submit">Send</button>
+    </form>
+    <div class="done" role="status">
+      <h2>Thanks, we got it.</h2>
+      <p>We'll get back to you soon.</p>
+    </div>
+    <p class="alt">Prefer email? <a href="mailto:webmaster@internetguild.co">webmaster@internetguild.co</a></p>
+  </div>
 </div>
 
 <div class="shade" id="shade">
@@ -408,6 +463,40 @@
   closeBtn.addEventListener("click", close);
   shade.addEventListener("click", function (e) { if (e.target === shade) close(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+  // project inquiry: every link marked data-contact opens the form; it posts to /api/contact, which sends it to Slack
+  var ask = document.getElementById("ask"), askForm = ask.querySelector("form"), askMsg = ask.querySelector(".msg"), askSend = ask.querySelector(".send"), askFrom = null;
+  function askOpen(from) {
+    askFrom = from; ask.classList.remove("sent"); askMsg.hidden = true;
+    ask.classList.add("open"); ask.setAttribute("aria-hidden", "false"); document.body.classList.add("locked");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ask.classList.add("shown"); askForm.elements.name.focus(); }); });
+  }
+  function askClose() {
+    if (!ask.classList.contains("open")) return;
+    ask.classList.remove("shown"); ask.setAttribute("aria-hidden", "true"); document.body.classList.remove("locked");
+    setTimeout(function () { ask.classList.remove("open"); }, 300);
+    if (askFrom) askFrom.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-contact]");
+    if (a) { e.preventDefault(); askOpen(a); }
+  });
+  ask.querySelector(".x").addEventListener("click", askClose);
+  ask.addEventListener("click", function (e) { if (e.target === ask) askClose(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") askClose(); });
+  function askError(t) { askMsg.textContent = t; askMsg.hidden = false; }
+  askForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = askForm.elements, data = { name: el.name.value, company: el.company.value, email: el.email.value, link: el.link.value, message: el.message.value, website_url: el.website_url.value };
+    if (!data.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) || !data.message.trim()) {
+      askError("Please add your name, a valid email and a few lines about the project."); return;
+    }
+    askMsg.hidden = true; askSend.disabled = true; askSend.textContent = "Sending…";
+    fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); ask.classList.add("sent"); askForm.reset(); })
+      .catch(function () { askError("Something went wrong. Please write to webmaster@internetguild.co."); })
+      .then(function () { askSend.disabled = false; askSend.textContent = "Send"; });
+  });
 })();
 </script>
 </body>
