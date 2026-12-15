@@ -156,6 +156,9 @@
     h1 img { width: 250px; }
   }
 
+  /* while the project window or the form is open, the page behind does not scroll */
+  html.locked, html.locked body { overflow: hidden; }
+  .shade, .ask, .ask .card { overscroll-behavior: contain; }
   /* project inquiry: a small form in a white card over the page */
   .ask { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 16px;
     background: rgba(0, 0, 0, 0); transition: background .3s ease; }
@@ -439,7 +442,7 @@
     fit();
     var w = win.getBoundingClientRect();
     win.style.transformOrigin = (r.left + r.width / 2 - w.left) + "px " + (r.top + r.height / 2 - w.top) + "px";
-    document.body.classList.add("locked");
+    document.documentElement.classList.add("locked");
     requestAnimationFrame(function () { requestAnimationFrame(function () { shade.classList.add("shown"); closeBtn.focus(); }); });
   }
   function close() {
@@ -447,7 +450,7 @@
     shade.classList.remove("shown");
     row.querySelectorAll("video").forEach(function (v) { v.pause(); });
     setTimeout(function () { shade.classList.remove("open"); row.innerHTML = ""; }, reduced ? 0 : 380);
-    document.body.classList.remove("locked");
+    document.documentElement.classList.remove("locked");
     if (lastTile) lastTile.focus();
   }
   // the window wraps the piece: as large as the screen allows, never cropped
@@ -468,12 +471,12 @@
   var ask = document.getElementById("ask"), askForm = ask.querySelector("form"), askMsg = ask.querySelector(".msg"), askSend = ask.querySelector(".send"), askFrom = null;
   function askOpen(from) {
     askFrom = from; ask.classList.remove("sent"); askMsg.hidden = true;
-    ask.classList.add("open"); ask.setAttribute("aria-hidden", "false"); document.body.classList.add("locked");
+    ask.classList.add("open"); ask.setAttribute("aria-hidden", "false"); document.documentElement.classList.add("locked");
     requestAnimationFrame(function () { requestAnimationFrame(function () { ask.classList.add("shown"); askForm.elements.name.focus(); }); });
   }
   function askClose() {
     if (!ask.classList.contains("open")) return;
-    ask.classList.remove("shown"); ask.setAttribute("aria-hidden", "true"); document.body.classList.remove("locked");
+    ask.classList.remove("shown"); ask.setAttribute("aria-hidden", "true"); document.documentElement.classList.remove("locked");
     setTimeout(function () { ask.classList.remove("open"); }, 300);
     if (askFrom) askFrom.focus();
   }
