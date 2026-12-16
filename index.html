@@ -177,6 +177,18 @@
     font: inherit; font-size: 14px; line-height: 18px; color: #000000; letter-spacing: 0.02em; outline: none; }
   .ask textarea { min-height: 96px; resize: vertical; }
   .ask input:focus, .ask textarea:focus { border-color: #0000FE; background: #ffffff; }
+  .ask .pick { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ask .pick legend { grid-column: 1 / -1; padding: 0; margin-bottom: 6px; font-size: 12px; line-height: 15px; color: #8c8c88; }
+  .ask .pick label { display: block; position: relative; cursor: pointer; }
+  .ask .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ask .pick span { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; background: #f2f2f2;
+    font-size: 14px; line-height: 18px; color: #000000; transition: border-color .15s ease, background .15s ease; }
+  .ask .pick span::before { content: ""; flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #b5b5b0; border-radius: 3px; background: #ffffff; }
+  .ask .pick input[type=radio] + span::before { border-radius: 50%; }
+  .ask .pick label:hover span { background: #ebebeb; }
+  .ask .pick input:checked + span { border-color: #0000FE; background: #ffffff; }
+  .ask .pick input:checked + span::before { border-color: #0000FE; background: #0000FE; box-shadow: inset 0 0 0 3px #ffffff; }
+  .ask .pick input:focus-visible + span { outline: 2px solid #0000FE; outline-offset: 2px; }
   .ask .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .ask .send { grid-column: 1 / -1; justify-self: end; padding: 8px 16px; border: 0; border-radius: 6px; background: #0000FE; color: #ffffff; font: inherit; font-size: 14px; line-height: 18px; cursor: pointer; }
   .ask .send:disabled { opacity: .5; cursor: default; }
@@ -252,6 +264,20 @@
       <label>Company<input name="company" autocomplete="organization" placeholder="Acme Inc."></label>
       <label class="full">Email<input name="email" type="email" autocomplete="email" placeholder="jane@acme.com" required></label>
       <label class="full">Website or product link (optional)<input name="link" placeholder="acme.com"></label>
+      <fieldset class="pick">
+        <legend>What do you need?</legend>
+        <label><input type="checkbox" name="services" value="Brand identity"><span>Brand identity</span></label>
+        <label><input type="checkbox" name="services" value="Website"><span>Website</span></label>
+        <label><input type="checkbox" name="services" value="Product design"><span>Product design</span></label>
+        <label><input type="checkbox" name="services" value="AI"><span>AI</span></label>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>Budget</legend>
+        <label><input type="radio" name="budget" value="Under $10k"><span>Under $10k</span></label>
+        <label><input type="radio" name="budget" value="$10k–$25k"><span>$10k–$25k</span></label>
+        <label><input type="radio" name="budget" value="$25k–$50k"><span>$25k–$50k</span></label>
+        <label><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+      </fieldset>
       <label class="full">What are you building?<textarea name="message" placeholder="A few lines about the project and the timing." required></textarea></label>
       <div class="trap" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off"></div>
       <p class="msg" role="alert" hidden></p>
@@ -501,7 +527,9 @@
   function askError(t) { askMsg.textContent = t; askMsg.hidden = false; }
   askForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var el = askForm.elements, data = { name: el.name.value, company: el.company.value, email: el.email.value, link: el.link.value, message: el.message.value, website_url: el.website_url.value };
+    var el = askForm.elements, data = { name: el.name.value, company: el.company.value, email: el.email.value, link: el.link.value, message: el.message.value, website_url: el.website_url.value,
+      services: [].filter.call(askForm.querySelectorAll("[name=services]"), function (c) { return c.checked; }).map(function (c) { return c.value; }),
+      budget: (askForm.querySelector("[name=budget]:checked") || {}).value || "" };
     if (!data.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) || !data.message.trim()) {
       askError("Please add your name, a valid email and a few lines about the project."); return;
     }

@@ -2,6 +2,8 @@
 // Sends each inquiry to Slack through an Incoming Webhook.
 // Set SLACK_WEBHOOK_URL in Cloudflare Pages → Settings → Variables and Secrets (as a secret).
 
+const SERVICES = ["Brand identity", "Website", "Product design", "AI"];
+const BUDGETS = ["Under $10k", "$10k–$25k", "$25k–$50k", "Not sure yet"];
 const LIMITS = { name: 120, company: 120, email: 200, link: 300, message: 3000 };
 
 function clean(v, max) {
@@ -32,13 +34,18 @@ export async function onRequestPost({ request, env }) {
   if (!f.name || !/^[^\s@<>|]+@[^\s@<>|]+\.[^\s@<>|]+$/.test(f.email) || !f.message) {
     return reply(422, { ok: false, error: "missing_fields" });
   }
+  // choices: only the values the form offers are kept
+  const services = (Array.isArray(data.services) ? data.services : String(data.services || "").split(",")).map(function (v) { return clean(v, 40); }).filter(function (v) { return SERVICES.indexOf(v) > -1; });
+  const budget = BUDGETS.indexOf(clean(data.budget, 40)) > -1 ? clean(data.budget, 40) : "";
   if (!env.SLACK_WEBHOOK_URL) return reply(503, { ok: false, error: "not_configured" });
 
   const rows = [
     ["Name", f.name],
     ["Company", f.company || "—"],
     ["Email", "<mailto:" + f.email + "|" + esc(f.email) + ">"],
-    ["Link", f.link ? esc(f.link) : "—"]
+    ["Link", f.link ? esc(f.link) : "—"],
+    ["Needs", services.length ? services.join(", ") : "—"],
+    ["Budget", budget || "—"]
   ];
   const payload = {
     text: "New project inquiry from " + f.name + (f.company ? " (" + f.company + ")" : ""),
