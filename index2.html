@@ -25,9 +25,9 @@
   .rail { position: fixed; top: 0; left: 0; bottom: 0; z-index: 5; width: 200px; padding: 40px 32px; display: flex; flex-direction: column; justify-content: space-between; }
   .rail .logo { display: none; }
   .rail .logo img { display: block; height: auto; }
-  /* the big logo sits at the top of the page and scrolls away; the rail keeps only the menu */
-  .mark { position: absolute; top: 40px; left: 32px; z-index: 6; }
-  .mark img { display: block; width: 408px; height: auto; }
+  /* the big logo opens the hero, above the headline; the rail keeps only the menu */
+  .mark { display: block; width: fit-content; margin: 0 auto 40px; }
+  .mark img { display: block; width: 408px; max-width: 100%; height: auto; }
   .rail { justify-content: flex-end; }
   .rail nav { display: grid; gap: 4px; justify-items: start; font-size: 11px; line-height: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
   .rail nav a { padding: 2px 4px; color: var(--ink); }
@@ -39,7 +39,7 @@
   h2.kicker { margin: 0 0 16px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--dim); }
 
   /* hero */
-  .hero { padding: 160px 0 56px; text-align: center; }
+  .hero { padding: 96px 0 56px; text-align: center; }
   .hero h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.01em; }
   .hero h1 span { display: block; margin-top: 16px; color: var(--dim); font-weight: 400; }
   .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 28px; }
@@ -99,7 +99,7 @@
 
   @media (max-width: 1100px) {
     .rail { position: sticky; top: 0; bottom: auto; width: auto; height: auto; padding: 14px 16px; flex-direction: row; align-items: center; background: rgba(0, 0, 254, .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-    .rail .logo { display: block; } .rail .logo img { width: 220px; } .mark { display: none; } .rail { justify-content: space-between; }
+    .rail { justify-content: flex-end; }
     .rail nav { display: none; }
     .work { width: calc(100% - 32px); }
   }
@@ -165,7 +165,6 @@
 </head>
 <body>
 
-<a class="mark" href="#top"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></a>
 <aside class="rail">
   <a class="logo" href="#top"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></a>
   <nav aria-label="Main">
@@ -182,6 +181,7 @@
 </aside>
 
 <header class="hero col" id="top">
+  <a class="mark" href="#top"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></a>
   <h1>Design and engineering for the new web. <span>Websites, products and AI for founders who embrace simplicity.</span></h1>
   <div class="btns">
     <a class="b main" href="mailto:webmaster@internetguild.co" data-contact>Start a project</a>
