@@ -264,13 +264,7 @@
       <label>Company<input name="company" autocomplete="organization" placeholder="Acme Inc."></label>
       <label class="full">Email<input name="email" type="email" autocomplete="email" placeholder="jane@acme.com" required></label>
       <label class="full">Website or product link (optional)<input name="link" placeholder="acme.com"></label>
-      <fieldset class="pick">
-        <legend>What do you need?</legend>
-        <label><input type="checkbox" name="services" value="Brand identity"><span>Brand identity</span></label>
-        <label><input type="checkbox" name="services" value="Website"><span>Website</span></label>
-        <label><input type="checkbox" name="services" value="Product design"><span>Product design</span></label>
-        <label><input type="checkbox" name="services" value="AI"><span>AI</span></label>
-      </fieldset>
+      <label class="full">What do you need?<input name="services" placeholder="Brand, website, product, AI…"></label>
       <fieldset class="pick">
         <legend>Budget</legend>
         <label><input type="radio" name="budget" value="Under $10k"><span>Under $10k</span></label>
@@ -528,7 +522,7 @@
   askForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var el = askForm.elements, data = { name: el.name.value, company: el.company.value, email: el.email.value, link: el.link.value, message: el.message.value, website_url: el.website_url.value,
-      services: [].filter.call(askForm.querySelectorAll("[name=services]"), function (c) { return c.checked; }).map(function (c) { return c.value; }),
+      services: el.services.value,
       budget: (askForm.querySelector("[name=budget]:checked") || {}).value || "" };
     if (!data.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) || !data.message.trim()) {
       askError("Please add your name, a valid email and a few lines about the project."); return;
