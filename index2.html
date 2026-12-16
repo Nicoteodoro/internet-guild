@@ -14,7 +14,7 @@
   /* index 2: dark, one narrow reading column, a side rail with the menu */
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-  :root { --bg: #11100f; --card: #1a1918; --ink: #f2efe8; --dim: #8f8b84; --line: rgba(242, 239, 232, 0.1); --blue: #0000FE; }
+  :root { --bg: #0000FE; --card: rgba(0, 0, 0, 0.14); --ink: #ffffff; --dim: rgba(255, 255, 255, 0.62); --line: rgba(255, 255, 255, 0.16); --blue: #0000FE; }
   html { scroll-behavior: smooth; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Helvetica Now Display", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; -webkit-font-smoothing: antialiased; }
@@ -23,10 +23,15 @@
 
   /* side rail */
   .rail { position: fixed; top: 0; left: 0; bottom: 0; z-index: 5; width: 200px; padding: 40px 32px; display: flex; flex-direction: column; justify-content: space-between; }
-  .rail .logo img { display: block; width: 136px; height: auto; }
+  .rail .logo { display: none; }
+  .rail .logo img { display: block; height: auto; }
+  /* the big logo sits at the top of the page and scrolls away; the rail keeps only the menu */
+  .mark { position: absolute; top: 40px; left: 32px; z-index: 6; }
+  .mark img { display: block; width: 408px; height: auto; }
+  .rail { justify-content: flex-end; }
   .rail nav { display: grid; gap: 4px; justify-items: start; font-size: 11px; line-height: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
   .rail nav a { padding: 2px 4px; color: var(--ink); }
-  .rail nav a.on { background: var(--ink); color: var(--bg); }
+  .rail nav a.on { background: #ffffff; color: #0000FE; }
   .rail nav .gap { height: 14px; }
 
   .col { width: min(600px, 100% - 32px); margin: 0 auto; }
@@ -34,16 +39,16 @@
   h2.kicker { margin: 0 0 16px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--dim); }
 
   /* hero */
-  .hero { padding: 72px 0 56px; text-align: center; }
+  .hero { padding: 160px 0 56px; text-align: center; }
   .hero h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.01em; }
   .hero h1 span { display: block; margin-top: 16px; color: var(--dim); font-weight: 400; }
   .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 28px; }
-  .b { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 4px; font-size: 13px; line-height: 16px; font-weight: 500; background: #2a2827; color: var(--ink); border: 0; font-family: inherit; cursor: pointer; }
-  .b.main { background: var(--ink); color: var(--bg); }
+  .b { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 4px; font-size: 13px; line-height: 16px; font-weight: 500; background: rgba(255, 255, 255, 0.16); color: var(--ink); border: 0; font-family: inherit; cursor: pointer; }
+  .b.main { background: #ffffff; color: #0000FE; }
   .b.blue { background: var(--blue); color: #fff; }
   .b:hover { opacity: .85; }
   .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 40px; max-width: 640px; margin: 48px auto 0; list-style: none; padding: 0; }
-  .logos img { display: block; height: 20px; width: auto; max-width: 120px; filter: brightness(0) invert(1); opacity: .7; }
+  .logos img { display: block; height: 20px; width: auto; max-width: 120px; filter: brightness(0) invert(1); }
 
   /* work: a bento of pieces with captions */
   .work { width: min(1240px, 100% - 400px); margin: 40px auto 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 16px; }
@@ -64,7 +69,7 @@
   .quotes .quote:last-child { border-radius: 0 0 6px 6px; border-bottom: 1px solid var(--line); }
   .quote p { margin: 0 0 12px; }
   .quote footer { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; }
-  .quote footer i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; font-style: normal; font-size: 9px; }
+  .quote footer i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; color: #0000FE; font-style: normal; font-size: 9px; }
   .quote footer span { color: var(--dim); }
   .lead { margin: 0 0 16px; }
   .lead b { display: block; }
@@ -76,9 +81,9 @@
   .plan ul { list-style: none; margin: 12px 0 16px; padding: 0; display: grid; gap: 4px; }
   .plan li::before { content: "✓"; margin-right: 8px; color: var(--dim); }
   .plan .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; color: var(--dim); }
-  .gantt { display: grid; grid-template-columns: 60px repeat(5, 1fr); gap: 6px 4px; padding: 12px; border-radius: 4px; background: #121110; font-size: 10px; line-height: 14px; color: var(--dim); }
-  .gantt .bar { height: 14px; border: 1px solid var(--line); border-radius: 2px; background: #1f1e1c; }
-  .gantt .bar.hot { border-color: var(--blue); background: rgba(0, 0, 254, .35); }
+  .gantt { display: grid; grid-template-columns: 60px repeat(5, 1fr); gap: 6px 4px; padding: 12px; border-radius: 4px; background: rgba(0, 0, 0, 0.16); font-size: 10px; line-height: 14px; color: var(--dim); }
+  .gantt .bar { height: 14px; border: 1px solid var(--line); border-radius: 2px; background: rgba(255, 255, 255, 0.08); }
+  .gantt .bar.hot { border-color: #ffffff; background: rgba(255, 255, 255, 0.55); }
   .custom { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .custom p { margin: 0; color: var(--dim); }
   .faq details { border-bottom: 1px solid var(--line); }
@@ -93,8 +98,8 @@
   .foot { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-top: 120px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
 
   @media (max-width: 1100px) {
-    .rail { position: sticky; top: 0; bottom: auto; width: auto; height: auto; padding: 14px 16px; flex-direction: row; align-items: center; background: rgba(17, 16, 15, .85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-    .rail .logo img { width: 120px; }
+    .rail { position: sticky; top: 0; bottom: auto; width: auto; height: auto; padding: 14px 16px; flex-direction: row; align-items: center; background: rgba(0, 0, 254, .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .rail .logo { display: block; } .rail .logo img { width: 220px; } .mark { display: none; } .rail { justify-content: space-between; }
     .rail nav { display: none; }
     .work { width: calc(100% - 32px); }
   }
@@ -160,6 +165,7 @@
 </head>
 <body>
 
+<a class="mark" href="#top"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></a>
 <aside class="rail">
   <a class="logo" href="#top"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></a>
   <nav aria-label="Main">
