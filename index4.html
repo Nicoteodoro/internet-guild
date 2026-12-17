@@ -25,10 +25,10 @@
   .cols > div > p { max-width: 360px; }
 
   /* hero */
-  .hero { position: relative; min-height: 572px; padding: 16px; display: flex; flex-direction: column; }
+  .hero { position: relative; height: 70vh; height: 70svh; min-height: 420px; padding: 16px; display: flex; flex-direction: column; }
   .bar { display: flex; justify-content: space-between; align-items: flex-start; }
   .bar img { display: block; width: 140px; height: auto; }
-  .hero .cols { margin-top: auto; padding-bottom: 72px; padding-top: 140px; }
+  .hero .cols { margin-top: auto; padding-bottom: 72px; }
   .hero p { margin: 0; }
   .mail { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
   .hero .sel { margin-top: 72px; color: var(--dim); }
@@ -62,8 +62,8 @@
 
   @media (max-width: 800px) {
     .cols, .foot { grid-template-columns: 1fr; }
-    .hero { min-height: 0; }
-    .hero .cols { padding-top: 120px; padding-bottom: 40px; gap: 32px; }
+    .hero { height: auto; min-height: 70svh; }
+    .hero .cols { padding-top: 96px; padding-bottom: 40px; gap: 32px; }
     .hero .sel { margin-top: 32px; }
     .row { flex-wrap: wrap; }
     .row .pc { flex-basis: 100% !important; }
