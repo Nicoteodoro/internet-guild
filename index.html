@@ -94,12 +94,18 @@
   .voices blockquote footer span { color: #8c8c88; }
 
   /* the work: two even columns, every piece in the same landscape frame */
-  .wall { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); text-transform: none; letter-spacing: 0; }
-  .wall > .piece { padding: 64px 9%; border-bottom: 1px solid var(--line); }
-  .wall > .piece:nth-child(odd) { border-right: 1px solid var(--line); }
-  .piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-  .piece .media { position: relative; aspect-ratio: 16 / 10; }
-  .piece img, .piece video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s ease; }
+  /* the work: a centered bento of tiles in mixed widths (12-column grid, a pattern of 9 that repeats), each with a caption */
+  .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 16px; width: min(1240px, 100% - 32px); margin: 0 auto; padding: 32px 0 120px; text-transform: none; letter-spacing: 0; }
+  .wall > .piece { grid-column: span 4; }
+  .wall > .piece:nth-child(9n+1), .wall > .piece:nth-child(9n+7) { grid-column: span 8; }
+  .wall > .piece:nth-child(9n+8), .wall > .piece:nth-child(9n) { grid-column: span 6; }
+  .piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .piece .media { position: relative; height: 360px; overflow: hidden; background: #f2f2f2; }
+  .piece img, .piece video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease, transform .6s ease; }
+  .piece:hover img, .piece:hover video { transform: scale(1.02); }
+  .piece .cap { display: block; margin-top: 10px; font-size: 12px; line-height: 16px; color: var(--grey); }
+  .piece .cap b { color: var(--ink); font-weight: 500; }
+  .piece .cap span { display: block; }
   .piece .loaded { opacity: 1; }
   .piece:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
@@ -130,7 +136,9 @@
   .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
   @media (max-width: 800px) {
-    .wall { grid-template-columns: 1fr; }
+    .wall { grid-template-columns: 1fr; gap: 28px; padding: 16px 0 80px; }
+    .wall > .piece, .wall > .piece:nth-child(n) { grid-column: auto; }
+    .piece .media { height: auto; aspect-ratio: 4 / 3; }
     .voices { padding: 64px 16px; }
     .clients { bottom: 24px; }
     .clients { height: 20px; overflow: hidden;
@@ -146,8 +154,6 @@
     .dock.top nav a { color: #0000FE; }
     .line br.m { display: inline; }
     body, .line, .btn { font-size: 12px; line-height: 16px; }
-    .wall > .piece { padding: 40px 16px; }
-    .wall > .piece:nth-child(odd) { border-right: 0; }
     .shade { padding: 12px; }
   }
   @media (prefers-reduced-motion: reduce) { .clients .reel { animation: none; } html { scroll-behavior: auto; } .win, .shade, .piece img, .piece video { transition: none; } }
@@ -433,7 +439,12 @@
       m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
       m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); m.setAttribute("aria-hidden", "true"); if (pr.poster) m.poster = pr.poster;
     } else { m = el("img"); m.alt = ""; m.decoding = "async"; }
-    box.appendChild(m); b.appendChild(box); wall.appendChild(b);
+    box.appendChild(m); b.appendChild(box);
+    var cap = el("span", "cap"), nm = el("b"), sv = el("span");
+    nm.textContent = pr.client; sv.textContent = pr.tags.map(label).join(", ");
+    cap.appendChild(nm); var line = pr.desc.replace(/\.$/, ""); if (line.indexOf(pr.client + " ") === 0) line = line.slice(pr.client.length + 1); line = line.charAt(0).toUpperCase() + line.slice(1);
+    cap.appendChild(document.createTextNode(" " + line)); cap.appendChild(sv); b.appendChild(cap);
+    wall.appendChild(b);
     b.addEventListener("click", function () { open(pr, b); });
     items.push({ el: b, p: pr, m: m, requested: false, inView: false });
   });
