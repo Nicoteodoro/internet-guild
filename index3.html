@@ -39,11 +39,11 @@
   }
 
   /* hero: all blue, two quiet columns below the middle */
-  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--blue); color: #ffffff; }
-  .hero .cols { position: absolute; left: 24px; right: 24px; top: 54%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .hero { position: relative; height: 50vh; height: 50svh; min-height: 420px; background: var(--blue); color: #ffffff; }
+  .hero .cols { position: absolute; left: 24px; right: 24px; bottom: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .hero p { margin: 0; max-width: 360px; font-weight: 500; }
   .hero .mail { display: inline-block; margin-top: 12px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-  .hero .sel { margin-top: 88px; max-width: 360px; color: rgba(255, 255, 255, .62); }
+  .hero .sel { margin-top: 40px; max-width: 360px; color: rgba(255, 255, 255, .62); }
   .hero .sel b { display: block; margin-bottom: 10px; font-weight: 400; }
 
   /* work: an endless row; drag, swipe or scroll sideways */
@@ -84,7 +84,8 @@
   .foot a { color: var(--ink); }
 
   @media (max-width: 800px) {
-    .hero .cols { top: auto; bottom: 32px; left: 16px; right: 16px; grid-template-columns: 1fr; gap: 28px; }
+    .hero { height: auto; min-height: 50svh; display: flex; align-items: flex-end; padding: 88px 16px 32px; }
+    .hero .cols { position: static; width: 100%; grid-template-columns: 1fr; gap: 28px; }
     .hero .sel { margin-top: 28px; }
     .work { padding-top: 64px; }
     .tile { --h: 320px; }
