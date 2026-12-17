@@ -24,17 +24,14 @@
   .top a { pointer-events: auto; }
   .top::before { content: ""; position: absolute; inset: 0 0 -32px; z-index: -1; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent); }
-  .top .logo { position: relative; display: block; width: 180px; height: 15px; }
-  .top .logo img { position: absolute; inset: 0; width: 100%; height: auto; transition: opacity .3s ease; }
-  .top .logo .dark { opacity: 0; }
+  .top .logo { display: block; }
+  .top .logo img { display: block; width: 160px; height: auto; }
   .top nav { display: flex; gap: 24px; font-size: 14px; line-height: 18px; font-weight: 500; }
   .top nav a:hover { opacity: .6; }
   .top.dark { color: var(--ink); }
-  .top.dark .logo .light { opacity: 0; }
-  .top.dark .logo .dark { opacity: 1; }
   @media (max-width: 800px) {
     .top { padding: 16px; }
-    .top .logo { width: 140px; height: 12px; }
+    .top .logo img { width: 128px; }
     .top nav { gap: 16px; font-size: 13px; }
   }
 
@@ -149,7 +146,7 @@
 <body>
 
 <header class="top" id="top-bar">
-  <a class="logo" href="/index3" aria-label="Internet Guild"><img class="light" src="/logo-white.svg" alt="" width="1516" height="120"><img class="dark" src="/logo.svg" alt="" width="1516" height="120"></a>
+  <a class="logo" href="/index3"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></a>
   <nav aria-label="Main">
     <a href="/index3#work">Work</a>
     <a href="/index3#studio">Studio</a>

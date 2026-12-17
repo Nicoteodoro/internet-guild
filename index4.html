@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Internet Guild</title>
+<meta name="description" content="Design and engineering for the new web. Websites, products and AI for founders who embrace simplicity.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* index 4: hero and about/footer in blue, the work in between on white */
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  :root { --blue: #0000FE; --ink: #000000; --grey: #8c8c88; --dim: rgba(255, 255, 255, .62); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #ffffff; color: var(--ink); font-family: "Helvetica Now Display", Helvetica, Arial, sans-serif; font-size: 13px; line-height: 17px; font-weight: 400; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  b { font-weight: 500; }
+  .blue { background: var(--blue); color: #ffffff; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .cols > div > p { max-width: 360px; }
+
+  /* hero */
+  .hero { position: relative; min-height: 572px; padding: 16px; display: flex; flex-direction: column; }
+  .bar { display: flex; justify-content: space-between; align-items: flex-start; }
+  .bar img { display: block; width: 140px; height: auto; }
+  .hero .cols { margin-top: auto; padding-bottom: 72px; padding-top: 140px; }
+  .hero p { margin: 0; }
+  .mail { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
+  .hero .sel { margin-top: 72px; color: var(--dim); }
+  .hero .sel b { display: block; margin-bottom: 10px; font-weight: 400; }
+
+  /* filters + the wall of work */
+  .wall { padding: 24px 16px 96px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 32px; }
+  .filters button { padding: 3px 10px; border: 1px solid #d6d6d6; border-radius: 999px; background: none; font: inherit; font-size: 11px; line-height: 15px; color: var(--ink); cursor: pointer; }
+  .filters button.on { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  .work { margin-bottom: 72px; }
+  .work[hidden] { display: none; }
+  .media { display: block; }
+  .row { display: flex; gap: 0; }
+  .pc { position: relative; min-width: 0; overflow: hidden; background: #f2f2f2; }
+  .pc img, .pc video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cap { margin: 10px 0 0; font-size: 11px; line-height: 15px; color: var(--grey); }
+  .cap b { color: var(--ink); font-weight: 500; }
+  .cap span { display: block; }
+  .badge { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--blue); border-radius: 999px; color: var(--blue); font-style: normal; font-size: 10px; line-height: 13px; }
+  .empty { display: none; color: var(--grey); }
+  .more { display: flex; justify-content: center; }
+  .more button { padding: 4px 14px; border: 0; border-radius: 999px; background: var(--blue); color: #ffffff; font: inherit; font-size: 11px; cursor: pointer; }
+  .more[hidden] { display: none; }
+
+  /* about + footer */
+  .about { padding: 120px 16px 0; scroll-margin-top: 0; }
+  .about .label { color: var(--dim); }
+  .about p { margin: 0 0 16px; }
+  .about .dim { color: var(--dim); }
+  .about .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 360px; margin: 40px 0; }
+  .about ul { list-style: none; margin: 0; padding: 0; }
+  .about li:first-child { color: var(--dim); margin-bottom: 4px; }
+  .about .mail { margin-top: 0; }
+  .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 160px; padding: 16px 0; font-size: 12px; line-height: 16px; }
+  .foot .links { display: flex; justify-content: space-between; }
+  .foot .links span { display: flex; gap: 16px; }
+
+  @media (max-width: 800px) {
+    .cols, .foot { grid-template-columns: 1fr; }
+    .hero { min-height: 0; }
+    .hero .cols { padding-top: 120px; padding-bottom: 40px; gap: 32px; }
+    .hero .sel { margin-top: 32px; }
+    .row { flex-wrap: wrap; }
+    .row .pc { flex-basis: 100% !important; }
+    .about { padding-top: 88px; }
+    .foot { margin-top: 96px; }
+  }
+
+  /* contact form (same as the home) */
+  html.locked, html.locked body { overflow: hidden; }
+  html.locked .dock { left: calc(50% - var(--sb, 0px) / 2); }
+  .shade, .ask, .ask .card { overscroll-behavior: contain; }
+  /* project inquiry: a small form in a white card over the page */
+  .ask { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(0, 0, 0, 0); transition: background .3s ease; }
+  .ask.open { display: flex; }
+  .ask.shown { background: rgba(0, 0, 0, 0.35); }
+  .ask .card { position: relative; width: min(480px, 100%); max-height: 100%; overflow: auto; padding: 32px; background: #ffffff; color: #000000; border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .3s ease, transform .3s ease; }
+  .ask.shown .card { opacity: 1; transform: none; }
+  .ask .x { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 0; background: none; font: inherit; font-size: 20px; line-height: 32px; color: #8c8c88; cursor: pointer; }
+  .ask h2 { margin: 0 0 24px; font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: 0; }
+  .ask form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .ask label { display: grid; gap: 6px; font-size: 12px; line-height: 15px; color: #8c8c88; }
+  .ask label.full { grid-column: 1 / -1; }
+  .ask input, .ask textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; background: #f2f2f2;
+    font: inherit; font-size: 14px; line-height: 18px; color: #000000; letter-spacing: 0.02em; outline: none; }
+  .ask textarea { min-height: 96px; resize: vertical; }
+  .ask input:focus, .ask textarea:focus { border-color: #0000FE; background: #ffffff; }
+  .ask .pick { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ask .pick legend { grid-column: 1 / -1; padding: 0; margin-bottom: 6px; font-size: 12px; line-height: 15px; color: #8c8c88; }
+  .ask .pick label { display: block; position: relative; cursor: pointer; }
+  .ask .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ask .pick span { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; background: #f2f2f2;
+    font-size: 14px; line-height: 18px; color: #000000; transition: border-color .15s ease, background .15s ease; }
+  .ask .pick span::before { content: ""; flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #b5b5b0; border-radius: 3px; background: #ffffff; }
+  .ask .pick input[type=radio] + span::before { border-radius: 50%; }
+  .ask .pick label:hover span { background: #ebebeb; }
+  .ask .pick input:checked + span { border-color: #0000FE; background: #ffffff; }
+  .ask .pick input:checked + span::before { border-color: #0000FE; background: #0000FE; box-shadow: inset 0 0 0 3px #ffffff; }
+  .ask .pick input:focus-visible + span { outline: 2px solid #0000FE; outline-offset: 2px; }
+  .ask .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ask .send { grid-column: 1 / -1; justify-self: end; padding: 8px 16px; border: 0; border-radius: 6px; background: #0000FE; color: #ffffff; font: inherit; font-size: 14px; line-height: 18px; cursor: pointer; }
+  .ask .send:disabled { opacity: .5; cursor: default; }
+  .ask .msg { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 17px; color: #c0392b; }
+  .ask .done { display: none; }
+  .ask.sent form, .ask.sent h2.q { display: none; }
+  .ask.sent .done { display: block; }
+  .ask .done p { margin: 0; color: #3a3a3a; }
+  .ask .alt { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #e6e6e6; font-size: 13px; line-height: 17px; color: #8c8c88; text-align: center; }
+  .ask .alt a { color: #000000; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 800px) {
+    .ask .card { padding: 24px 16px; }
+    .ask form { grid-template-columns: 1fr; }
+    .ask input, .ask textarea { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero blue" id="top">
+  <div class="bar">
+    <a href="#top"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></a>
+    <a href="#about">About</a>
+  </div>
+  <div class="cols">
+    <div>
+      <p>Design and engineering for the new web. Websites, products and AI for founders who embrace simplicity.</p>
+      <a class="mail" href="mailto:webmaster@internetguild.co" data-contact>webmaster@internetguild.co</a>
+    </div>
+    <div>
+      <p>A design and engineering studio. We design, build and ship websites, products and AI&#8209;powered experiences.</p>
+      <p class="sel"><b>( Selected and Unselected )</b>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wall" id="work">
+  <nav class="filters" aria-label="Filter the work">
+    <button type="button" class="on" data-f="all">All</button>
+    <button type="button" data-f="web">Web</button>
+    <button type="button" data-f="brand">Brand</button>
+    <button type="button" data-f="product">Product</button>
+    <button type="button" data-f="ai">AI</button>
+  </nav>
+    <article class="work" data-tags="brand product web">
+      <a class="media" href="/case?c=towerbank">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/towerbank-poster.webp" alt="Towerbank credit card street poster." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-cards-sm.mp4" poster="/projects/poster-towerbank-cards.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/towerbank-app.webp" alt="Towerbank investments app on iPhone." loading="lazy" decoding="async"></div></div>
+        <div class="row"><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-website-ui-sm.mp4" poster="/projects/poster-towerbank-website-ui.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-campaign-sm.mp4" poster="/projects/poster-towerbank-campaign.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+      </a>
+      <p class="cap"><b>TOWERBANK // brand, product, web</b> <i class="badge">New</i><span>brand concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="brand web product ai">
+      <a class="media" href="/case?c=numia">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-icons.webp" alt="Numia icon system." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-poster.webp" alt="Numia poster on a concrete wall." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-laptop.webp" alt="Numia website on a MacBook." loading="lazy" decoding="async"></div></div>
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-mobile.webp" alt="Numia website on iPhone." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-sections.webp" alt="Numia website sections." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/numia-customer-journey-sm.mp4" poster="/projects/poster-numia-customer-journey.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+      </a>
+      <p class="cap"><b>NUMIA // brand, web, product, ai</b> <i class="badge">New</i><span>web concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="brand web product">
+      <a class="media" href="/case?c=emi">
+        <div class="row"><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-brand-sm.mp4" poster="/projects/poster-emi-brand.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-website-sm.mp4" poster="/projects/poster-emi-website.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-website-es-sm.mp4" poster="/projects/poster-emi-website-es.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+        <div class="row"><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-onboarding-sm.mp4" poster="/projects/poster-emi-onboarding.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/emilabs-report.webp" alt="Emi report on an iPad." loading="lazy" decoding="async"></div></div>
+      </a>
+      <p class="cap"><b>EMI // brand, web, product</b><span>product concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="web brand product">
+      <a class="media" href="/case?c=great-sky-solar">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-website.webp" alt="Great Sky Solar homepage and savings calculator." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-products.webp" alt="Great Sky Solar product cards." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-team.webp" alt="Great Sky Solar team page." loading="lazy" decoding="async"></div></div>
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-calculator.webp" alt="Great Sky Solar savings calculator." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-monitoring.webp" alt="Great Sky Solar monitoring app." loading="lazy" decoding="async"></div></div>
+      </a>
+      <p class="cap"><b>GREAT SKY SOLAR // web, brand, product</b><span>editorial concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="product ai">
+      <div class="media">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/agent-activity-panel.webp" alt="Agent activity panel on a studio display." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/token-statement.webp" alt="Token statement dashboard on a studio display." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/journal-app.webp" alt="Journal app on iPhone resting on concrete blocks." loading="lazy" decoding="async"></div></div>
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/journal-app-closeup.webp" alt="Journal app on iPhone, close-up." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/calm-app-login.webp" alt="Calm app login screen on iPhone." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/music-player.webp" alt="Music player interface." loading="lazy" decoding="async"></div></div>
+      </div>
+      <p class="cap"><b>STUDIO // product, ai</b><span>brand concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="product">
+      <a class="media" href="/case?c=xrank">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/xrank.webp" alt="xrank.tech leaderboard on a MacBook." loading="lazy" decoding="async"></div></div>
+      </a>
+      <p class="cap"><b>XRANK // product</b><span>web concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="web">
+      <a class="media" href="/case?c=china-supply">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/china-supply.webp" alt="China.Supply landing page on a MacBook." loading="lazy" decoding="async"></div></div>
+      </a>
+      <p class="cap"><b>CHINA.SUPPLY // web</b><span>product concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="brand">
+      <a class="media" href="/case?c=godzilla-minus-one">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/godzilla-minus-one-poster.webp" alt="Godzilla Minus One poster." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/godzilla-minus-one-bus-stop.webp" alt="Godzilla Minus One poster at a bus stop." loading="lazy" decoding="async"></div></div>
+      </a>
+      <p class="cap"><b>GODZILLA MINUS ONE // brand</b><span>editorial concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="product brand">
+      <a class="media" href="/case?c=nine2five">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/nine2five.webp" alt="Nine2Five work glasses spec sheet and stage screen." loading="lazy" decoding="async"></div></div>
+      </a>
+      <p class="cap"><b>NINE2FIVE // product, brand</b><span>brand concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+    <article class="work" data-tags="brand">
+      <div class="media">
+        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/ids-shopping-bag.webp" alt="Internet Guild shopping bag." loading="lazy" decoding="async"></div></div>
+      </div>
+      <p class="cap"><b>INTERNET GUILD // brand</b><span>web concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
+    </article>
+  <p class="empty" id="empty">Nothing here yet — lorem ipsum dolor sit amet.</p>
+  <div class="more" id="more"><button type="button">Load more</button></div>
+</main>
+
+<section class="about blue" id="about">
+  <div class="cols">
+    <div class="label">About</div>
+    <div>
+      <p><b>Internet Guild</b> ( lorem ipsum ).</p>
+      <p>We design websites, products and AI&#8209;powered experiences, then build them ourselves, so nothing is lost between the two.</p>
+      <p class="dim">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+      <div class="lists">
+        <ul><li>Services</li><li>Brand identity</li><li>Websites</li><li>Product design</li><li>AI</li><li>Development</li></ul>
+        <ul><li>Interests</li><li>Lorem ipsum</li><li>Dolor sit</li><li>Amet consectetur</li><li>Adipiscing elit</li></ul>
+      </div>
+      <p>For new projects, or a second look at an existing one — <a class="mail" href="mailto:webmaster@internetguild.co" data-contact>webmaster@internetguild.co</a></p>
+    </div>
+  </div>
+  <footer class="foot">
+    <span>© 2026 Internet Guild</span>
+    <div class="links"><span><a href="#">LinkedIn</a><a href="#">X</a></span><a href="#top">↑ back to top</a></div>
+  </footer>
+</section>
+
+<div class="ask" id="ask" aria-hidden="true">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <h2 class="q" id="ask-title">Tell us about your project</h2>
+    <form novalidate>
+      <label>Your name<input name="name" autocomplete="name" placeholder="Jane Doe" required></label>
+      <label>Company<input name="company" autocomplete="organization" placeholder="Acme Inc."></label>
+      <label class="full">Email<input name="email" type="email" autocomplete="email" placeholder="jane@acme.com" required></label>
+      <label class="full">Website or product link (optional)<input name="link" placeholder="acme.com"></label>
+      <label class="full">What do you need?<input name="services" placeholder="Brand, website, product, AI…"></label>
+      <fieldset class="pick">
+        <legend>Budget</legend>
+        <label><input type="radio" name="budget" value="Under $10k"><span>Under $10k</span></label>
+        <label><input type="radio" name="budget" value="$10k–$25k"><span>$10k–$25k</span></label>
+        <label><input type="radio" name="budget" value="$25k–$50k"><span>$25k–$50k</span></label>
+        <label><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+      </fieldset>
+      <label class="full">What are you building?<textarea name="message" placeholder="A few lines about the project and the timing." required></textarea></label>
+      <div class="trap" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off"></div>
+      <p class="msg" role="alert" hidden></p>
+      <button class="send" type="submit">Send</button>
+    </form>
+    <div class="done" role="status">
+      <h2>Thanks, we got it.</h2>
+      <p>We'll get back to you soon.</p>
+    </div>
+    <p class="alt">Prefer email? <a href="mailto:webmaster@internetguild.co">webmaster@internetguild.co</a></p>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  "use strict";
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+  // scroll lock for the window and the form; the space of the vanished scrollbar is kept so nothing shifts
+  function lockScroll() {
+    var root = document.documentElement, sb = window.innerWidth - root.clientWidth;
+    root.style.setProperty("--sb", sb + "px"); root.style.paddingRight = sb ? sb + "px" : "";
+    root.classList.add("locked");
+  }
+  function unlockScroll() {
+    var root = document.documentElement;
+    root.classList.remove("locked"); root.style.paddingRight = ""; root.style.removeProperty("--sb");
+  }
+
+  // the wall shows five pieces of work at a time; Load more adds the rest
+  var works = [].slice.call(document.querySelectorAll(".work")), shown = 5, filter = "all";
+  var more = document.getElementById("more"), empty = document.getElementById("empty");
+  function render() {
+    var match = works.filter(function (w) { return filter === "all" || (" " + w.dataset.tags + " ").indexOf(" " + filter + " ") > -1; });
+    works.forEach(function (w) { w.hidden = true; });
+    match.slice(0, shown).forEach(function (w) { w.hidden = false; });
+    more.hidden = match.length <= shown;
+    empty.style.display = match.length ? "none" : "block";
+  }
+  [].forEach.call(document.querySelectorAll(".filters button"), function (b) {
+    b.addEventListener("click", function () {
+      filter = b.dataset.f; shown = 5;
+      [].forEach.call(document.querySelectorAll(".filters button"), function (x) { x.classList.toggle("on", x === b); });
+      render();
+    });
+  });
+  more.querySelector("button").addEventListener("click", function () { shown += 5; render(); });
+  render();
+  // videos load when close and play only while on screen
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); } else if (v.src) v.pause(); });
+    }, { rootMargin: "300px 0px" });
+    [].forEach.call(document.querySelectorAll(".pc video"), function (v) { io.observe(v); });
+  }
+
+  // project inquiry: every link marked data-contact opens the form; it posts to /api/contact, which sends it to Slack
+  var ask = document.getElementById("ask"), askForm = ask.querySelector("form"), askMsg = ask.querySelector(".msg"), askSend = ask.querySelector(".send"), askFrom = null;
+  function askOpen(from) {
+    askFrom = from; ask.classList.remove("sent"); askMsg.hidden = true;
+    ask.classList.add("open"); ask.setAttribute("aria-hidden", "false"); lockScroll();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ask.classList.add("shown"); askForm.elements.name.focus(); }); });
+  }
+  function askClose() {
+    if (!ask.classList.contains("open")) return;
+    ask.classList.remove("shown"); ask.setAttribute("aria-hidden", "true"); unlockScroll();
+    setTimeout(function () { ask.classList.remove("open"); }, 300);
+    if (askFrom) askFrom.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-contact]");
+    if (a) { e.preventDefault(); askOpen(a); }
+  });
+  ask.querySelector(".x").addEventListener("click", askClose);
+  ask.addEventListener("click", function (e) { if (e.target === ask) askClose(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") askClose(); });
+  function askError(t) { askMsg.textContent = t; askMsg.hidden = false; }
+  askForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = askForm.elements, data = { name: el.name.value, company: el.company.value, email: el.email.value, link: el.link.value, message: el.message.value, website_url: el.website_url.value,
+      services: el.services.value,
+      budget: (askForm.querySelector("[name=budget]:checked") || {}).value || "" };
+    if (!data.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) || !data.message.trim()) {
+      askError("Please add your name, a valid email and a few lines about the project."); return;
+    }
+    askMsg.hidden = true; askSend.disabled = true; askSend.textContent = "Sending…";
+    fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); ask.classList.add("sent"); askForm.reset(); })
+      .catch(function () { askError("Something went wrong. Please write to webmaster@internetguild.co."); })
+      .then(function () { askSend.disabled = false; askSend.textContent = "Send"; });
+  });
+})();
+</script>
+</body>
+</html>
