@@ -34,18 +34,10 @@
   .hero .sel { margin-top: 72px; color: var(--dim); }
   .hero .sel b { display: block; margin-bottom: 10px; font-weight: 400; }
 
-  /* the wall of work: every client, one after another */
-  .wall { padding: 72px 16px 96px; }
-  .work { margin-bottom: 72px; }
-  /* 8px between the pieces, across and down */
-  .media { display: grid; gap: 8px; }
-  .row { display: flex; gap: 8px; }
-  .pc { position: relative; min-width: 0; overflow: hidden; background: #f2f2f2; }
+  /* the work: one masonry of every piece, three columns, 8px apart */
+  .wall { padding: 72px 16px 96px; columns: 3; column-gap: 8px; }
+  .pc { break-inside: avoid; margin: 0 0 8px; overflow: hidden; background: #f2f2f2; }
   .pc img, .pc video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .cap { margin: 10px 0 0; font-size: 11px; line-height: 15px; color: var(--grey); }
-  .cap b { color: var(--ink); font-weight: 500; }
-  .cap span { display: block; }
-  .badge { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--blue); border-radius: 999px; color: var(--blue); font-style: normal; font-size: 10px; line-height: 13px; }
 
   /* about + footer */
   .about { padding: 120px 16px 0; scroll-margin-top: 0; }
@@ -65,8 +57,7 @@
     .hero { height: auto; min-height: 70svh; }
     .hero .cols { padding-top: 96px; padding-bottom: 40px; gap: 32px; }
     .hero .sel { margin-top: 32px; }
-    .row { flex-wrap: wrap; }
-    .row .pc { flex-basis: 100% !important; }
+    .wall { columns: 1; padding-top: 40px; }
     .about { padding-top: 88px; }
     .foot { margin-top: 96px; }
   }
@@ -141,71 +132,42 @@
 </header>
 
 <main class="wall" id="work">
-    <article class="work" data-tags="brand product web">
-      <a class="media" href="/case?c=towerbank">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/towerbank-poster.webp" alt="Towerbank credit card street poster." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-cards-sm.mp4" poster="/projects/poster-towerbank-cards.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/towerbank-app.webp" alt="Towerbank investments app on iPhone." loading="lazy" decoding="async"></div></div>
-        <div class="row"><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-website-ui-sm.mp4" poster="/projects/poster-towerbank-website-ui.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-campaign-sm.mp4" poster="/projects/poster-towerbank-campaign.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
-      </a>
-      <p class="cap"><b>TOWERBANK // brand, product, web</b> <i class="badge">New</i><span>brand concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="brand web product ai">
-      <a class="media" href="/case?c=numia">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-icons.webp" alt="Numia icon system." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-poster.webp" alt="Numia poster on a concrete wall." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-laptop.webp" alt="Numia website on a MacBook." loading="lazy" decoding="async"></div></div>
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-mobile.webp" alt="Numia website on iPhone." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-sections.webp" alt="Numia website sections." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/numia-customer-journey-sm.mp4" poster="/projects/poster-numia-customer-journey.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
-      </a>
-      <p class="cap"><b>NUMIA // brand, web, product, ai</b> <i class="badge">New</i><span>web concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="brand web product">
-      <a class="media" href="/case?c=emi">
-        <div class="row"><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-brand-sm.mp4" poster="/projects/poster-emi-brand.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-website-sm.mp4" poster="/projects/poster-emi-website.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-website-es-sm.mp4" poster="/projects/poster-emi-website-es.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
-        <div class="row"><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-onboarding-sm.mp4" poster="/projects/poster-emi-onboarding.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/emilabs-report.webp" alt="Emi report on an iPad." loading="lazy" decoding="async"></div></div>
-      </a>
-      <p class="cap"><b>EMI // brand, web, product</b><span>product concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="web brand product">
-      <a class="media" href="/case?c=great-sky-solar">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-website.webp" alt="Great Sky Solar homepage and savings calculator." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-products.webp" alt="Great Sky Solar product cards." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-team.webp" alt="Great Sky Solar team page." loading="lazy" decoding="async"></div></div>
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-calculator.webp" alt="Great Sky Solar savings calculator." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-monitoring.webp" alt="Great Sky Solar monitoring app." loading="lazy" decoding="async"></div></div>
-      </a>
-      <p class="cap"><b>GREAT SKY SOLAR // web, brand, product</b><span>editorial concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="product ai">
-      <div class="media">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/agent-activity-panel.webp" alt="Agent activity panel on a studio display." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/token-statement.webp" alt="Token statement dashboard on a studio display." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/journal-app.webp" alt="Journal app on iPhone resting on concrete blocks." loading="lazy" decoding="async"></div></div>
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/journal-app-closeup.webp" alt="Journal app on iPhone, close-up." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/calm-app-login.webp" alt="Calm app login screen on iPhone." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/music-player.webp" alt="Music player interface." loading="lazy" decoding="async"></div></div>
-      </div>
-      <p class="cap"><b>STUDIO // product, ai</b><span>brand concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="product">
-      <a class="media" href="/case?c=xrank">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/xrank.webp" alt="xrank.tech leaderboard on a MacBook." loading="lazy" decoding="async"></div></div>
-      </a>
-      <p class="cap"><b>XRANK // product</b><span>web concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="web">
-      <a class="media" href="/case?c=china-supply">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/china-supply.webp" alt="China.Supply landing page on a MacBook." loading="lazy" decoding="async"></div></div>
-      </a>
-      <p class="cap"><b>CHINA.SUPPLY // web</b><span>product concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="brand">
-      <a class="media" href="/case?c=godzilla-minus-one">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/godzilla-minus-one-poster.webp" alt="Godzilla Minus One poster." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/godzilla-minus-one-bus-stop.webp" alt="Godzilla Minus One poster at a bus stop." loading="lazy" decoding="async"></div></div>
-      </a>
-      <p class="cap"><b>GODZILLA MINUS ONE // brand</b><span>editorial concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="product brand">
-      <a class="media" href="/case?c=nine2five">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/nine2five.webp" alt="Nine2Five work glasses spec sheet and stage screen." loading="lazy" decoding="async"></div></div>
-      </a>
-      <p class="cap"><b>NINE2FIVE // product, brand</b><span>brand concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
-    <article class="work" data-tags="brand">
-      <div class="media">
-        <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/ids-shopping-bag.webp" alt="Internet Guild shopping bag." loading="lazy" decoding="async"></div></div>
-      </div>
-      <p class="cap"><b>INTERNET GUILD // brand</b><span>web concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
-    </article>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/towerbank-poster.webp" alt="Towerbank credit card street poster." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/numia-icons.webp" alt="Numia icon system." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-brand-sm.mp4" poster="/projects/poster-emi-brand.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-website.webp" alt="Great Sky Solar homepage and savings calculator." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/agent-activity-panel.webp" alt="Agent activity panel on a studio display." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/xrank.webp" alt="xrank.tech leaderboard on a MacBook." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/china-supply.webp" alt="China.Supply landing page on a MacBook." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/godzilla-minus-one-poster.webp" alt="Godzilla Minus One poster." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/nine2five.webp" alt="Nine2Five work glasses spec sheet and stage screen." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/ids-shopping-bag.webp" alt="Internet Guild shopping bag." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-cards-sm.mp4" poster="/projects/poster-towerbank-cards.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/numia-poster.webp" alt="Numia poster on a concrete wall." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-website-sm.mp4" poster="/projects/poster-emi-website.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-products.webp" alt="Great Sky Solar product cards." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/token-statement.webp" alt="Token statement dashboard on a studio display." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/godzilla-minus-one-bus-stop.webp" alt="Godzilla Minus One poster at a bus stop." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/towerbank-app.webp" alt="Towerbank investments app on iPhone." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-laptop.webp" alt="Numia website on a MacBook." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-website-es-sm.mp4" poster="/projects/poster-emi-website-es.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-team.webp" alt="Great Sky Solar team page." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/journal-app.webp" alt="Journal app on iPhone resting on concrete blocks." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-website-ui-sm.mp4" poster="/projects/poster-towerbank-website-ui.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-mobile.webp" alt="Numia website on iPhone." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1920 / 1080"><video data-src="/projects/emi-onboarding-sm.mp4" poster="/projects/poster-emi-onboarding.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-calculator.webp" alt="Great Sky Solar savings calculator." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/journal-app-closeup.webp" alt="Journal app on iPhone, close-up." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-campaign-sm.mp4" poster="/projects/poster-towerbank-campaign.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/numia-website-sections.webp" alt="Numia website sections." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/emilabs-report.webp" alt="Emi report on an iPad." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/great-sky-solar-monitoring.webp" alt="Great Sky Solar monitoring app." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/calm-app-login.webp" alt="Calm app login screen on iPhone." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1920 / 1080"><video data-src="/projects/numia-customer-journey-sm.mp4" poster="/projects/poster-numia-customer-journey.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/music-player.webp" alt="Music player interface." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 630 / 880"><video data-src="/projects/numia-virtual-assistance-sm.mp4" poster="/projects/poster-numia-virtual-assistance.webp" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/writing-app.webp" alt="Writing app on a MacBook." loading="lazy" decoding="async"></figure>
+    <figure class="pc" style="aspect-ratio: 1500 / 1500"><img src="/projects/numia-stationery.webp" alt="Numia stationery." loading="lazy" decoding="async"></figure>
 </main>
 
 <section class="about blue" id="about">
