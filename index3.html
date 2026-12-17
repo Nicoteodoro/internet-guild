@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<title>Internet Guild</title>
+<meta name="description" content="Design and engineering for the new web. Websites, products and AI for founders who embrace simplicity.">
+<style>
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  :root { --blue: #0000FE; --ink: #000000; --grey: #8c8c88; --line: #e8e8e8; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #ffffff; color: var(--ink); font-family: "Helvetica Now Display", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  b { font-weight: 500; }
+  /* header: logo left, menu right, on a blurred band that fades out downwards and follows the scroll */
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 8; display: flex; justify-content: space-between; align-items: flex-start; padding: 24px; color: #ffffff; transition: color .3s ease; pointer-events: none; }
+  .top a { pointer-events: auto; }
+  .top::before { content: ""; position: absolute; inset: 0 0 -32px; z-index: -1; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent); }
+  .top .logo { position: relative; display: block; width: 180px; height: 15px; }
+  .top .logo img { position: absolute; inset: 0; width: 100%; height: auto; transition: opacity .3s ease; }
+  .top .logo .dark { opacity: 0; }
+  .top nav { display: flex; gap: 24px; font-size: 14px; line-height: 18px; font-weight: 500; }
+  .top nav a:hover { opacity: .6; }
+  .top.dark { color: var(--ink); }
+  .top.dark .logo .light { opacity: 0; }
+  .top.dark .logo .dark { opacity: 1; }
+  @media (max-width: 800px) {
+    .top { padding: 16px; }
+    .top .logo { width: 140px; height: 12px; }
+    .top nav { gap: 16px; font-size: 13px; }
+  }
+
+  /* hero: all blue, two quiet columns below the middle */
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--blue); color: #ffffff; }
+  .hero .cols { position: absolute; left: 24px; right: 24px; top: 54%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .hero p { margin: 0; max-width: 360px; font-weight: 500; }
+  .hero .mail { display: inline-block; margin-top: 12px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  .hero .sel { margin-top: 88px; max-width: 360px; color: rgba(255, 255, 255, .62); }
+  .hero .sel b { display: block; margin-bottom: 10px; font-weight: 400; }
+
+  /* work: an endless row; drag, swipe or scroll sideways */
+  .work { padding: 96px 0 0; scroll-margin-top: 0; }
+  .strip { position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .strip.drag { cursor: grabbing; }
+  .track { display: flex; gap: 8px; width: max-content; will-change: transform; }
+  .tile { position: relative; flex: none; height: var(--h, 540px); overflow: hidden; background: #f3f3f3; display: block; }
+  .tile img, .tile video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+  .tile .tags { position: absolute; left: 50%; bottom: 20px; transform: translate(-50%, 6px); display: flex; gap: 4px; white-space: nowrap; opacity: 0; transition: opacity .2s ease, transform .2s ease; }
+  .tile .tags span { padding: 4px 10px; border-radius: 999px; background: #ffffff; color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 500; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  .tile .tags span:first-child { background: var(--ink); color: #ffffff; }
+  @media (hover: hover) { .tile:hover .tags { opacity: 1; transform: translate(-50%, 0); } }
+  .count { display: flex; justify-content: center; margin-top: 24px; }
+  .count span { padding: 8px 16px; border-radius: 999px; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, .1); font-size: 13px; line-height: 16px; }
+  .count sup { font-size: 9px; color: var(--grey); }
+
+  /* studio: a quote, then the clients, one centered column */
+  .studio { width: min(700px, 100% - 48px); margin: 0 auto; padding: 160px 0 0; scroll-margin-top: 40px; }
+  .label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 12px; line-height: 16px; color: var(--grey); }
+  .label .nav { display: flex; align-items: center; gap: 12px; }
+  .label button { border: 0; padding: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); cursor: pointer; }
+  .quotes { display: grid; }
+  .quotes blockquote { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
+  .quotes blockquote.on { opacity: 1; visibility: visible; }
+  .quotes p { margin: 0 0 20px; font-size: 22px; line-height: 29px; font-weight: 500; letter-spacing: -0.01em; }
+  .quotes footer { display: flex; align-items: center; gap: 12px; font-size: 13px; line-height: 17px; }
+  .quotes footer i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #f2f2f2; color: var(--grey); font-style: normal; font-size: 10px; }
+  .quotes footer span { display: block; color: var(--grey); }
+  .clients { margin-top: 120px; }
+  .clients ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .clients li > * { display: grid; grid-template-columns: 150px 1fr auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .clients li i { font-style: normal; color: var(--grey); font-size: 11px; }
+  .clients li span { color: var(--grey); }
+  .clients li em { font-style: normal; color: var(--grey); text-align: right; }
+  .clients li a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; margin-top: 160px; padding: 24px; font-size: 12px; line-height: 16px; color: var(--grey); }
+  .foot a { color: var(--ink); }
+
+  @media (max-width: 800px) {
+    .hero .cols { top: auto; bottom: 32px; left: 16px; right: 16px; grid-template-columns: 1fr; gap: 28px; }
+    .hero .sel { margin-top: 28px; }
+    .work { padding-top: 64px; }
+    .tile { --h: 320px; }
+    .studio { width: calc(100% - 32px); padding-top: 112px; }
+    .quotes p { font-size: 18px; line-height: 24px; }
+    .clients li > * { grid-template-columns: 1fr auto; }
+    .clients li span { display: none; }
+    .foot { justify-content: flex-start; padding: 16px; }
+  }
+
+  /* contact form (same as the home) */
+  html.locked, html.locked body { overflow: hidden; }
+  html.locked .dock { left: calc(50% - var(--sb, 0px) / 2); }
+  .shade, .ask, .ask .card { overscroll-behavior: contain; }
+  /* project inquiry: a small form in a white card over the page */
+  .ask { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(0, 0, 0, 0); transition: background .3s ease; }
+  .ask.open { display: flex; }
+  .ask.shown { background: rgba(0, 0, 0, 0.35); }
+  .ask .card { position: relative; width: min(480px, 100%); max-height: 100%; overflow: auto; padding: 32px; background: #ffffff; color: #000000; border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .3s ease, transform .3s ease; }
+  .ask.shown .card { opacity: 1; transform: none; }
+  .ask .x { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 0; background: none; font: inherit; font-size: 20px; line-height: 32px; color: #8c8c88; cursor: pointer; }
+  .ask h2 { margin: 0 0 24px; font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: 0; }
+  .ask form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .ask label { display: grid; gap: 6px; font-size: 12px; line-height: 15px; color: #8c8c88; }
+  .ask label.full { grid-column: 1 / -1; }
+  .ask input, .ask textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; background: #f2f2f2;
+    font: inherit; font-size: 14px; line-height: 18px; color: #000000; letter-spacing: 0.02em; outline: none; }
+  .ask textarea { min-height: 96px; resize: vertical; }
+  .ask input:focus, .ask textarea:focus { border-color: #0000FE; background: #ffffff; }
+  .ask .pick { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ask .pick legend { grid-column: 1 / -1; padding: 0; margin-bottom: 6px; font-size: 12px; line-height: 15px; color: #8c8c88; }
+  .ask .pick label { display: block; position: relative; cursor: pointer; }
+  .ask .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ask .pick span { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; background: #f2f2f2;
+    font-size: 14px; line-height: 18px; color: #000000; transition: border-color .15s ease, background .15s ease; }
+  .ask .pick span::before { content: ""; flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #b5b5b0; border-radius: 3px; background: #ffffff; }
+  .ask .pick input[type=radio] + span::before { border-radius: 50%; }
+  .ask .pick label:hover span { background: #ebebeb; }
+  .ask .pick input:checked + span { border-color: #0000FE; background: #ffffff; }
+  .ask .pick input:checked + span::before { border-color: #0000FE; background: #0000FE; box-shadow: inset 0 0 0 3px #ffffff; }
+  .ask .pick input:focus-visible + span { outline: 2px solid #0000FE; outline-offset: 2px; }
+  .ask .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ask .send { grid-column: 1 / -1; justify-self: end; padding: 8px 16px; border: 0; border-radius: 6px; background: #0000FE; color: #ffffff; font: inherit; font-size: 14px; line-height: 18px; cursor: pointer; }
+  .ask .send:disabled { opacity: .5; cursor: default; }
+  .ask .msg { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 17px; color: #c0392b; }
+  .ask .done { display: none; }
+  .ask.sent form, .ask.sent h2.q { display: none; }
+  .ask.sent .done { display: block; }
+  .ask .done p { margin: 0; color: #3a3a3a; }
+  .ask .alt { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #e6e6e6; font-size: 13px; line-height: 17px; color: #8c8c88; text-align: center; }
+  .ask .alt a { color: #000000; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 800px) {
+    .ask .card { padding: 24px 16px; }
+    .ask form { grid-template-columns: 1fr; }
+    .ask input, .ask textarea { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top-bar">
+  <a class="logo" href="/index3" aria-label="Internet Guild"><img class="light" src="/logo-white.svg" alt="" width="1516" height="120"><img class="dark" src="/logo.svg" alt="" width="1516" height="120"></a>
+  <nav aria-label="Main">
+    <a href="/index3#work">Work</a>
+    <a href="/index3#studio">Studio</a>
+    <a href="mailto:webmaster@internetguild.co" data-contact>Get in touch</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero" aria-label="Internet Guild">
+  <div class="cols">
+    <div>
+      <p>Design and engineering for the new web. Websites, products and AI for founders who embrace simplicity.</p>
+      <a class="mail" href="mailto:webmaster@internetguild.co">webmaster@internetguild.co</a>
+    </div>
+    <div>
+      <p>A design and engineering studio. We design, build and ship websites, products and AI&#8209;powered experiences.</p>
+      <p class="sel"><b>( Selected works )</b>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-label="Work">
+  <div class="strip" id="strip"><div class="track" id="track"></div></div>
+  <div class="count"><span>All <sup>36</sup></span></div>
+</section>
+
+<section class="studio" id="studio" aria-label="Studio">
+  <div class="label"><span>Kind words</span><span class="nav"><span id="qn">1 / 6</span><button type="button" id="qprev" aria-label="Previous">←</button><button type="button" id="qnext" aria-label="Next">→</button></span></div>
+  <div class="quotes" id="quotes"></div>
+  <div class="clients">
+    <div class="label"><span>Clients</span></div>
+    <ul>
+      <li><a href="/case?c=towerbank"><b>Towerbank <i>↗</i></b><span>Lorem ipsum dolor sit amet</span><em>Brand, Product, Web</em></a></li>
+      <li><a href="/case?c=numia"><b>Numia <i>↗</i></b><span>Lorem ipsum dolor sit amet</span><em>Brand, Web, Product, AI</em></a></li>
+      <li><a href="/case?c=emi"><b>Emi <i>↗</i></b><span>Lorem ipsum dolor sit amet</span><em>Brand, Web, Product</em></a></li>
+      <li><a href="/case?c=great-sky-solar"><b>Great Sky Solar <i>↗</i></b><span>Lorem ipsum dolor sit amet</span><em>Web, Brand, Product</em></a></li>
+      <li><a href="/case?c=xrank"><b>xrank <i>↗</i></b><span>Lorem ipsum dolor sit amet</span><em>Product</em></a></li>
+      <li><a href="/case?c=china-supply"><b>China.Supply <i>↗</i></b><span>Lorem ipsum dolor sit amet</span><em>Web</em></a></li>
+      <li><a href="/case?c=godzilla-minus-one"><b>Godzilla Minus One <i>↗</i></b><span>Lorem ipsum dolor sit amet</span><em>Brand</em></a></li>
+      <li><a href="/case?c=nine2five"><b>Nine2Five <i>↗</i></b><span>Lorem ipsum dolor sit amet</span><em>Product, Brand</em></a></li>
+      <li><span class="r"><b>Buenbit</b><span>Lorem ipsum dolor sit amet</span><em>Lorem ipsum</em></span></li>
+      <li><span class="r"><b>Cary Health</b><span>Lorem ipsum dolor sit amet</span><em>Lorem ipsum</em></span></li>
+      <li><span class="r"><b>peiGo</b><span>Lorem ipsum dolor sit amet</span><em>Lorem ipsum</em></span></li>
+      <li><span class="r"><b>ikigii</b><span>Lorem ipsum dolor sit amet</span><em>Lorem ipsum</em></span></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <a href="#">X</a><a href="#">LinkedIn</a><a href="mailto:webmaster@internetguild.co">webmaster@internetguild.co</a><span>© 2026 Internet Guild</span>
+</footer>
+
+<div class="ask" id="ask" aria-hidden="true">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <h2 class="q" id="ask-title">Tell us about your project</h2>
+    <form novalidate>
+      <label>Your name<input name="name" autocomplete="name" placeholder="Jane Doe" required></label>
+      <label>Company<input name="company" autocomplete="organization" placeholder="Acme Inc."></label>
+      <label class="full">Email<input name="email" type="email" autocomplete="email" placeholder="jane@acme.com" required></label>
+      <label class="full">Website or product link (optional)<input name="link" placeholder="acme.com"></label>
+      <label class="full">What do you need?<input name="services" placeholder="Brand, website, product, AI…"></label>
+      <fieldset class="pick">
+        <legend>Budget</legend>
+        <label><input type="radio" name="budget" value="Under $10k"><span>Under $10k</span></label>
+        <label><input type="radio" name="budget" value="$10k–$25k"><span>$10k–$25k</span></label>
+        <label><input type="radio" name="budget" value="$25k–$50k"><span>$25k–$50k</span></label>
+        <label><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+      </fieldset>
+      <label class="full">What are you building?<textarea name="message" placeholder="A few lines about the project and the timing." required></textarea></label>
+      <div class="trap" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off"></div>
+      <p class="msg" role="alert" hidden></p>
+      <button class="send" type="submit">Send</button>
+    </form>
+    <div class="done" role="status">
+      <h2>Thanks, we got it.</h2>
+      <p>We'll get back to you soon.</p>
+    </div>
+    <p class="alt">Prefer email? <a href="mailto:webmaster@internetguild.co">webmaster@internetguild.co</a></p>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  "use strict";
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+  // scroll lock for the window and the form; the space of the vanished scrollbar is kept so nothing shifts
+  function lockScroll() {
+    var root = document.documentElement, sb = window.innerWidth - root.clientWidth;
+    root.style.setProperty("--sb", sb + "px"); root.style.paddingRight = sb ? sb + "px" : "";
+    root.classList.add("locked");
+  }
+  function unlockScroll() {
+    var root = document.documentElement;
+    root.classList.remove("locked"); root.style.paddingRight = ""; root.style.removeProperty("--sb");
+  }
+
+  var CASES = {"towerbank": {"name": "Towerbank", "tags": ["Brand", "Product", "Web"]}, "numia": {"name": "Numia", "tags": ["Brand", "Web", "Product", "AI"]}, "emi": {"name": "Emi", "tags": ["Brand", "Web", "Product"]}, "great-sky-solar": {"name": "Great Sky Solar", "tags": ["Web", "Brand", "Product"]}, "studio": {"name": "Studio", "tags": ["Product", "AI"]}, "xrank": {"name": "xrank", "tags": ["Product"]}, "china-supply": {"name": "China.Supply", "tags": ["Web"]}, "godzilla-minus-one": {"name": "Godzilla Minus One", "tags": ["Brand"]}, "nine2five": {"name": "Nine2Five", "tags": ["Product", "Brand"]}, "internet-guild": {"name": "Internet Guild", "tags": ["Brand"]}};
+  var STRIP = [{"c": "towerbank", "type": "image", "src": "/projects/towerbank-poster.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Towerbank credit card street poster."}, {"c": "numia", "type": "image", "src": "/projects/numia-icons.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Numia icon system."}, {"c": "emi", "type": "video", "src": "/projects/emi-brand.mp4", "poster": "/projects/poster-emi-brand.webp", "w": 1920, "h": 1080, "alt": "Emi brand identity."}, {"c": "great-sky-solar", "type": "image", "src": "/projects/great-sky-solar-website.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Great Sky Solar homepage and savings calculator."}, {"c": "studio", "type": "image", "src": "/projects/agent-activity-panel.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Agent activity panel on a studio display."}, {"c": "xrank", "type": "image", "src": "/projects/xrank.webp", "poster": "", "w": 1500, "h": 1500, "alt": "xrank.tech leaderboard on a MacBook."}, {"c": "china-supply", "type": "image", "src": "/projects/china-supply.webp", "poster": "", "w": 1500, "h": 1500, "alt": "China.Supply landing page on a MacBook."}, {"c": "godzilla-minus-one", "type": "image", "src": "/projects/godzilla-minus-one-poster.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Godzilla Minus One poster."}, {"c": "nine2five", "type": "image", "src": "/projects/nine2five.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Nine2Five work glasses spec sheet and stage screen."}, {"c": "internet-guild", "type": "image", "src": "/projects/ids-shopping-bag.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Internet Guild shopping bag."}, {"c": "towerbank", "type": "video", "src": "/projects/towerbank-cards.mp4", "poster": "/projects/poster-towerbank-cards.webp", "w": 1920, "h": 1080, "alt": "Towerbank Visa cards."}, {"c": "numia", "type": "image", "src": "/projects/numia-poster.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Numia poster on a concrete wall."}, {"c": "emi", "type": "video", "src": "/projects/emi-website.mp4", "poster": "/projects/poster-emi-website.webp", "w": 1920, "h": 1080, "alt": "Emi website."}, {"c": "great-sky-solar", "type": "image", "src": "/projects/great-sky-solar-products.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Great Sky Solar product cards."}, {"c": "studio", "type": "image", "src": "/projects/token-statement.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Token statement dashboard on a studio display."}, {"c": "godzilla-minus-one", "type": "image", "src": "/projects/godzilla-minus-one-bus-stop.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Godzilla Minus One poster at a bus stop."}, {"c": "towerbank", "type": "image", "src": "/projects/towerbank-app.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Towerbank investments app on iPhone."}, {"c": "numia", "type": "image", "src": "/projects/numia-website-laptop.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Numia website on a MacBook."}, {"c": "emi", "type": "video", "src": "/projects/emi-website-es.mp4", "poster": "/projects/poster-emi-website-es.webp", "w": 1920, "h": 1080, "alt": "Emi website in Spanish on laptops."}, {"c": "great-sky-solar", "type": "image", "src": "/projects/great-sky-solar-team.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Great Sky Solar team page."}, {"c": "studio", "type": "image", "src": "/projects/journal-app.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Journal app on iPhone resting on concrete blocks."}, {"c": "towerbank", "type": "video", "src": "/projects/towerbank-website-ui.mp4", "poster": "/projects/poster-towerbank-website-ui.webp", "w": 1920, "h": 1080, "alt": "Towerbank website interface."}, {"c": "numia", "type": "image", "src": "/projects/numia-website-mobile.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Numia website on iPhone."}, {"c": "emi", "type": "video", "src": "/projects/emi-onboarding.mp4", "poster": "/projects/poster-emi-onboarding.webp", "w": 1920, "h": 1080, "alt": "Emi onboarding website on a laptop."}, {"c": "great-sky-solar", "type": "image", "src": "/projects/great-sky-solar-calculator.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Great Sky Solar savings calculator."}, {"c": "studio", "type": "image", "src": "/projects/journal-app-closeup.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Journal app on iPhone, close-up."}, {"c": "towerbank", "type": "video", "src": "/projects/towerbank-campaign.mp4", "poster": "/projects/poster-towerbank-campaign.webp", "w": 1920, "h": 1080, "alt": "Towerbank campaign."}, {"c": "numia", "type": "image", "src": "/projects/numia-website-sections.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Numia website sections."}, {"c": "emi", "type": "image", "src": "/projects/emilabs-report.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Emi report on an iPad."}, {"c": "great-sky-solar", "type": "image", "src": "/projects/great-sky-solar-monitoring.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Great Sky Solar monitoring app."}, {"c": "studio", "type": "image", "src": "/projects/calm-app-login.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Calm app login screen on iPhone."}, {"c": "numia", "type": "video", "src": "/projects/numia-customer-journey.mp4", "poster": "/projects/poster-numia-customer-journey.webp", "w": 1920, "h": 1080, "alt": "Numia customer journey website on a laptop."}, {"c": "studio", "type": "image", "src": "/projects/music-player.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Music player interface."}, {"c": "numia", "type": "video", "src": "/projects/numia-virtual-assistance.mp4", "poster": "/projects/poster-numia-virtual-assistance.webp", "w": 630, "h": 880, "alt": "Numia virtual assistance interface."}, {"c": "studio", "type": "image", "src": "/projects/writing-app.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Writing app on a MacBook."}, {"c": "numia", "type": "image", "src": "/projects/numia-stationery.webp", "poster": "", "w": 1500, "h": 1500, "alt": "Numia stationery."}];
+  var QUOTES = [{"q": "He clearly understood our vision, proposed solutions that truly aligned with our ideas, and took the time to teach us how to maintain the site ourselves.", "n": "Karen Brendel", "r": "Growth Manager, Eureka Labs"}, {"q": "Really good at turning Figma designs into solid Webflow sites, always keeping the design exactly how it should be. Fast and easy to work with.", "n": "Roddy Garcia", "r": "Product Design Manager, White Prompt"}, {"q": "Nico went far and beyond. He not only implemented the Zeplin we had in Webflow, he also improved it in many UI aspects.", "n": "Juan Ignacio Cidre", "r": "CEO, White Prompt"}, {"q": "Nico helped us throughout the entire process, from brand creation to website design. We would definitely choose him again!", "n": "Guido Sasson", "r": "CEO, Remmy"}, {"q": "He quickly understood Tintte\u2019s vision and translated it into a clean, functional, and well-structured website. He\u2019s proactive, reliable, and easy to work with, a true partner.", "n": "Magal\u00ed Mendez", "r": "Co-founder & CPO, Tintte"}, {"q": "Nico was an amazing asset in launching my NFT project and site. He is a Webflow wizard and his communication is second to none!", "n": "Jacob J.", "r": "jacobtheape.xyz"}];
+
+  // header: white over the blue hero, black after it
+  var bar = document.getElementById("top-bar"), hero = document.getElementById("hero");
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { bar.classList.toggle("dark", !es[0].isIntersecting); }, { rootMargin: "-40px 0px -100% 0px" }).observe(hero);
+
+  // the strip: two copies of every piece side by side, moved with a transform and wrapped around
+  var strip = document.getElementById("strip"), track = document.getElementById("track"), tiles = [];
+  for (var copy = 0; copy < 2; copy++) STRIP.forEach(function (p) {
+    var a = el("a", "tile"), m;
+    a.href = "/case?c=" + p.c; a.style.aspectRatio = p.w + " / " + p.h; a.draggable = false;
+    if (p.type === "video") { m = el("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none"; m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); if (p.poster) m.poster = p.poster; m.dataset.src = p.src.replace(/\.mp4$/, "-sm.mp4"); }
+    else { m = el("img"); m.alt = p.alt; m.loading = "lazy"; m.decoding = "async"; m.src = p.src; m.draggable = false; }
+    var tags = el("div", "tags"), c = CASES[p.c];
+    [c.name].concat(c.tags).forEach(function (t) { var s = el("span"); s.textContent = t; tags.appendChild(s); });
+    a.appendChild(m); a.appendChild(tags); track.appendChild(a); tiles.push(a);
+    if (copy) a.setAttribute("aria-hidden", "true"), a.tabIndex = -1;
+  });
+  var offset = 0, vel = 0, setW = 0, hover = false, drag = null, moved = 0;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function measure() { setW = track.scrollWidth / 2; }
+  function tick() {
+    if (!drag) { offset += vel; vel *= 0.94; if (Math.abs(vel) < 0.05) vel = 0; if (!hover && !reduced && !vel) offset += 0.35; }
+    if (setW) { offset = ((offset % setW) + setW) % setW; track.style.transform = "translate3d(" + (-offset) + "px,0,0)"; }
+    requestAnimationFrame(tick);
+  }
+  measure(); window.addEventListener("resize", measure); window.addEventListener("load", measure);
+  requestAnimationFrame(tick);
+  strip.addEventListener("mouseenter", function () { hover = true; });
+  strip.addEventListener("mouseleave", function () { hover = false; });
+  // sideways wheel or trackpad moves the row; up and down still scroll the page
+  strip.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); offset += e.deltaX; vel = 0; }
+  }, { passive: false });
+  strip.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, o: offset, last: e.clientX, t: performance.now(), id: e.pointerId, on: false }; moved = 0;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) { if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 10) drag = null; return; } drag.on = true; strip.classList.add("drag"); try { strip.setPointerCapture(e.pointerId); } catch (x) {} }
+    moved = Math.abs(dx); offset = drag.o - dx;
+    var now = performance.now(); vel = -(e.clientX - drag.last) / Math.max(1, now - drag.t) * 16; drag.last = e.clientX; drag.t = now;
+  });
+  function endDrag() { if (drag) { strip.classList.remove("drag"); drag = null; } }
+  window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", endDrag);
+  track.addEventListener("click", function (e) { if (moved > 6) { e.preventDefault(); moved = 0; } }, true);
+  // videos load when close and play only while on screen
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); } else if (v.src) v.pause(); });
+    }, { rootMargin: "0px 400px" });
+    [].forEach.call(track.querySelectorAll("video"), function (v) { io.observe(v); });
+  }
+
+  // kind words: one quote at a time, with arrows
+  var qbox = document.getElementById("quotes"), qn = document.getElementById("qn"), qi = 0;
+  QUOTES.forEach(function (q, i) {
+    var b = el("blockquote"), p = el("p"), f = el("footer"), ini = el("i"), who = el("div"), n = el("b"), r = el("span");
+    p.textContent = "\u201c" + q.q + "\u201d"; ini.textContent = q.n.replace(/\./g, "").split(" ").slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
+    n.textContent = q.n; r.textContent = q.r; who.appendChild(n); who.appendChild(r); f.appendChild(ini); f.appendChild(who);
+    b.appendChild(p); b.appendChild(f); qbox.appendChild(b);
+  });
+  function showQ(k) { qi = (k + QUOTES.length) % QUOTES.length; [].forEach.call(qbox.children, function (b, i) { b.classList.toggle("on", i === qi); }); qn.textContent = (qi + 1) + " / " + QUOTES.length; }
+  showQ(0);
+  document.getElementById("qprev").addEventListener("click", function () { showQ(qi - 1); });
+  document.getElementById("qnext").addEventListener("click", function () { showQ(qi + 1); });
+
+  // project inquiry: every link marked data-contact opens the form; it posts to /api/contact, which sends it to Slack
+  var ask = document.getElementById("ask"), askForm = ask.querySelector("form"), askMsg = ask.querySelector(".msg"), askSend = ask.querySelector(".send"), askFrom = null;
+  function askOpen(from) {
+    askFrom = from; ask.classList.remove("sent"); askMsg.hidden = true;
+    ask.classList.add("open"); ask.setAttribute("aria-hidden", "false"); lockScroll();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ask.classList.add("shown"); askForm.elements.name.focus(); }); });
+  }
+  function askClose() {
+    if (!ask.classList.contains("open")) return;
+    ask.classList.remove("shown"); ask.setAttribute("aria-hidden", "true"); unlockScroll();
+    setTimeout(function () { ask.classList.remove("open"); }, 300);
+    if (askFrom) askFrom.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-contact]");
+    if (a) { e.preventDefault(); askOpen(a); }
+  });
+  ask.querySelector(".x").addEventListener("click", askClose);
+  ask.addEventListener("click", function (e) { if (e.target === ask) askClose(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") askClose(); });
+  function askError(t) { askMsg.textContent = t; askMsg.hidden = false; }
+  askForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = askForm.elements, data = { name: el.name.value, company: el.company.value, email: el.email.value, link: el.link.value, message: el.message.value, website_url: el.website_url.value,
+      services: el.services.value,
+      budget: (askForm.querySelector("[name=budget]:checked") || {}).value || "" };
+    if (!data.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) || !data.message.trim()) {
+      askError("Please add your name, a valid email and a few lines about the project."); return;
+    }
+    askMsg.hidden = true; askSend.disabled = true; askSend.textContent = "Sending…";
+    fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); ask.classList.add("sent"); askForm.reset(); })
+      .catch(function () { askError("Something went wrong. Please write to webmaster@internetguild.co."); })
+      .then(function () { askSend.disabled = false; askSend.textContent = "Send"; });
+  });
+})();
+</script>
+</body>
+</html>
