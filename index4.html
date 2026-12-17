@@ -34,13 +34,9 @@
   .hero .sel { margin-top: 72px; color: var(--dim); }
   .hero .sel b { display: block; margin-bottom: 10px; font-weight: 400; }
 
-  /* filters + the wall of work */
-  .wall { padding: 24px 16px 96px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 32px; }
-  .filters button { padding: 3px 10px; border: 1px solid #d6d6d6; border-radius: 999px; background: none; font: inherit; font-size: 11px; line-height: 15px; color: var(--ink); cursor: pointer; }
-  .filters button.on { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  /* the wall of work: every client, one after another */
+  .wall { padding: 72px 16px 96px; }
   .work { margin-bottom: 72px; }
-  .work[hidden] { display: none; }
   /* 8px between the pieces, across and down */
   .media { display: grid; gap: 8px; }
   .row { display: flex; gap: 8px; }
@@ -50,10 +46,6 @@
   .cap b { color: var(--ink); font-weight: 500; }
   .cap span { display: block; }
   .badge { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--blue); border-radius: 999px; color: var(--blue); font-style: normal; font-size: 10px; line-height: 13px; }
-  .empty { display: none; color: var(--grey); }
-  .more { display: flex; justify-content: center; }
-  .more button { padding: 4px 14px; border: 0; border-radius: 999px; background: var(--blue); color: #ffffff; font: inherit; font-size: 11px; cursor: pointer; }
-  .more[hidden] { display: none; }
 
   /* about + footer */
   .about { padding: 120px 16px 0; scroll-margin-top: 0; }
@@ -149,13 +141,6 @@
 </header>
 
 <main class="wall" id="work">
-  <nav class="filters" aria-label="Filter the work">
-    <button type="button" class="on" data-f="all">All</button>
-    <button type="button" data-f="web">Web</button>
-    <button type="button" data-f="brand">Brand</button>
-    <button type="button" data-f="product">Product</button>
-    <button type="button" data-f="ai">AI</button>
-  </nav>
     <article class="work" data-tags="brand product web">
       <a class="media" href="/case?c=towerbank">
         <div class="row"><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/towerbank-poster.webp" alt="Towerbank credit card street poster." loading="lazy" decoding="async"></div><div class="pc" style="flex: 1.778 1 0; aspect-ratio: 1920 / 1080"><video data-src="/projects/towerbank-cards-sm.mp4" poster="/projects/poster-towerbank-cards.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="pc" style="flex: 1.000 1 0; aspect-ratio: 1500 / 1500"><img src="/projects/towerbank-app.webp" alt="Towerbank investments app on iPhone." loading="lazy" decoding="async"></div></div>
@@ -221,8 +206,6 @@
       </div>
       <p class="cap"><b>INTERNET GUILD // brand</b><span>web concept, 2026</span><span>Lorem ipsum: Dolor Sit &amp; Amet Consectetur</span></p>
     </article>
-  <p class="empty" id="empty">Nothing here yet — lorem ipsum dolor sit amet.</p>
-  <div class="more" id="more"><button type="button">Load more</button></div>
 </main>
 
 <section class="about blue" id="about">
@@ -291,25 +274,6 @@
     root.classList.remove("locked"); root.style.paddingRight = ""; root.style.removeProperty("--sb");
   }
 
-  // the wall shows five pieces of work at a time; Load more adds the rest
-  var works = [].slice.call(document.querySelectorAll(".work")), shown = 5, filter = "all";
-  var more = document.getElementById("more"), empty = document.getElementById("empty");
-  function render() {
-    var match = works.filter(function (w) { return filter === "all" || (" " + w.dataset.tags + " ").indexOf(" " + filter + " ") > -1; });
-    works.forEach(function (w) { w.hidden = true; });
-    match.slice(0, shown).forEach(function (w) { w.hidden = false; });
-    more.hidden = match.length <= shown;
-    empty.style.display = match.length ? "none" : "block";
-  }
-  [].forEach.call(document.querySelectorAll(".filters button"), function (b) {
-    b.addEventListener("click", function () {
-      filter = b.dataset.f; shown = 5;
-      [].forEach.call(document.querySelectorAll(".filters button"), function (x) { x.classList.toggle("on", x === b); });
-      render();
-    });
-  });
-  more.querySelector("button").addEventListener("click", function () { shown += 5; render(); });
-  render();
   // videos load when close and play only while on screen
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
