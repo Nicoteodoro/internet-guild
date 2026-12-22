@@ -1,4 +1,8 @@
-# The site is not ready: keep every file out of search results.
-# Crawlers must still be able to fetch pages to see this, so robots.txt blocks nothing.
+# Only the home goes to search results for now: every other address, file and
+# unknown path gets noindex. robots.txt blocks nothing, so crawlers can read it.
 /*
   X-Robots-Tag: noindex
+
+# the home itself stays indexable
+/
+  ! X-Robots-Tag
