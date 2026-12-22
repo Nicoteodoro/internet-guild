@@ -1,0 +1,4 @@
+# The site is not ready: keep every file out of search results.
+# Crawlers must still be able to fetch pages to see this, so robots.txt blocks nothing.
+/*
+  X-Robots-Tag: noindex
