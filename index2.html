@@ -36,7 +36,8 @@
   .intro { position: relative; min-height: 100vh; min-height: 100svh; padding: 96px 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow: hidden; background: var(--blue); color: #ffffff; }
   /* everything in the hero in white: text, client logos and the globe (a white disc with blue lines) */
   .intro .big { max-width: 780px; text-wrap: balance; }
-  .intro .lead { max-width: 600px; margin-top: 20px; font-size: 18px; line-height: 25px; text-wrap: balance; }
+  @media (min-width: 801px) { .intro .big { font-size: 44px; line-height: 46px; } }
+  .intro .lead { max-width: 720px; margin-top: 20px; font-size: 22px; line-height: 26px; text-wrap: balance; }
   @media (max-width: 800px) { .intro .lead { margin-top: 16px; font-size: 16px; line-height: 22px; } }
   .intro .gw { white-space: nowrap; }
   .intro .logos img { filter: brightness(0) invert(1); opacity: 1; }
