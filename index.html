@@ -117,6 +117,10 @@
   .price small { font-size: 12px; font-weight: 400; color: var(--grey); }
   .plan ul { list-style: none; margin: 12px 0 16px; padding: 0; display: grid; gap: 4px; }
   .plan li::before { content: "✓"; margin-right: 8px; color: var(--blue); }
+  /* pricing buttons */
+  .btn { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 4px; font-size: 13px; line-height: 16px; font-weight: 500; }
+  .btn.ink { background: var(--blue); color: #ffffff; }
+  .btn.ink:hover { opacity: .85; }
   .plan .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; color: var(--grey); }
   .gantt { display: grid; grid-template-columns: 60px repeat(5, 1fr); gap: 6px 4px; padding: 12px; border-radius: 4px; background: #ffffff; border: 1px solid var(--line); font-size: 10px; line-height: 14px; color: var(--grey); }
   .gantt i { height: 14px; border-radius: 2px; background: #eeeeee; }
@@ -124,16 +128,17 @@
 
 
   .about { margin-top: 120px; padding: 120px 16px 0; scroll-margin-top: 0; }
-  .about .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  /* the About text sits in the same centered 600px column as Pricing; the blue still runs full width */
+  .about .cols { display: grid; grid-template-columns: 1fr; gap: 16px; width: min(600px, 100%); margin: 0 auto; }
   .about .lbl { color: var(--dim); }
-  .about p { margin: 0 0 16px; max-width: 380px; }
+  .about p { margin: 0 0 16px; }
   .about .dimp { color: var(--dim); }
-  .about .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 380px; margin: 40px 0; }
+  .about .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0; }
   .about ul { list-style: none; margin: 0; padding: 0; }
   .about li:first-child { color: var(--dim); margin-bottom: 4px; }
   .bfoot { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 160px; padding: 16px 0; font-size: 12px; line-height: 16px; }
   .bfoot .links { display: flex; justify-content: space-between; } .bfoot .links span { display: flex; gap: 16px; }
-  @media (max-width: 800px) { .about .cols, .bfoot { grid-template-columns: 1fr; } .about { padding-top: 88px; } .bfoot { margin-top: 96px; } }
+  @media (max-width: 800px) { .bfoot { grid-template-columns: 1fr; } .about { padding-top: 88px; } .bfoot { margin-top: 96px; } }
 
   /* contact form (same as the home) */
   html.locked, html.locked body { overflow: hidden; }
