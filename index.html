@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* home-d: blue split hero (b), endless row of work (a), testimonial cards, pricing and FAQ (c), blue about and footer (b) */
+  /* home: blue hero from the old home, endless row of work, testimonial cards, pricing, blue about and footer */
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   :root { --blue: #0000FE; --ink: #000000; --grey: #6f6f6f; --soft: #8c8c88; --line: #ececec; --dim: rgba(255, 255, 255, .62); --bline: rgba(255, 255, 255, .18); }
@@ -122,12 +122,6 @@
   .gantt i { height: 14px; border-radius: 2px; background: #eeeeee; }
   .gantt i.hot { background: var(--blue); }
 
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { display: flex; justify-content: space-between; padding: 14px 0; cursor: pointer; list-style: none; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: var(--grey); }
-  .faq details[open] summary::after { content: "−"; }
-  .faq details p { margin: 0 0 16px; color: var(--grey); }
 
   .about { margin-top: 120px; padding: 120px 16px 0; scroll-margin-top: 0; }
   .about .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -267,15 +261,6 @@
       <div class="row"><a class="btn ink" href="mailto:webmaster@internetguild.co" data-contact>Start a project</a> Lorem ipsum dolor sit amet.</div>
     </div>
   </div>
-</section>
-
-<section class="col blk faq" id="faq"><h2 class="kicker">FAQ</h2>
-  <details><summary>Lorem ipsum dolor sit amet?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></details>
-  <details><summary>Consectetur adipiscing elit?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></details>
-  <details><summary>Sed do eiusmod tempor incididunt?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></details>
-  <details><summary>Ut labore et dolore magna aliqua?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></details>
-  <details><summary>Quis nostrud exercitation ullamco?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></details>
-  <details><summary>Duis aute irure dolor in reprehenderit?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></details>
 </section>
 
 <section class="about blue" id="about">
