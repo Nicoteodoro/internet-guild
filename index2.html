@@ -263,6 +263,44 @@
   ];
   var ul = document.getElementById("logos");
   CLIENT_LOGOS.forEach(function (c) { var li = el("li"), im = el("img"); im.src = c.src; im.alt = c.name; li.appendChild(im); ul.appendChild(li); });
+  // the globe in the title turns on its axis: disc, rim and parallels stay still, the meridians travel
+  // across the front. With reduced motion (or no script) the logo's own drawing stays as it is.
+  (function () {
+    var svg = document.querySelector(".intro .globe svg");
+    if (!svg || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var NS = "http://www.w3.org/2000/svg", C = 41, R = 28.9, RAD = Math.PI / 180;
+    var PITCH = 22 * RAD, TURN = 8000, HALVES = 6, cosP = Math.cos(PITCH), sinP = Math.sin(PITCH);
+    function add(parent, tag, at) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); parent.appendChild(n); return n; }
+    // a point of the sphere on screen; z > 0 faces us
+    function pt(lat, lon) {
+      var x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon);
+      return [C + R * x, C - R * (y * cosP - z * sinP), y * sinP + z * cosP];
+    }
+    // only the part of the line on the front of the sphere
+    function line(f, n) {
+      var d = "", pen = false;
+      for (var i = 0; i <= n; i++) { var p = f(i / n); if (p[2] < 0) { pen = false; continue; } d += (pen ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); pen = true; }
+      return d;
+    }
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    add(svg, "circle", { cx: C, cy: C, r: C, style: "fill: #ffffff" });
+    var g = add(svg, "g", { transform: "rotate(-34.7 41 41)", style: "fill: none; stroke: var(--blue); stroke-width: 4.2; stroke-linejoin: round" });
+    [28, -20].forEach(function (lat) { add(g, "path", { d: line(function (t) { return pt(lat * RAD, (t * 2 - 1) * Math.PI); }, 96) }); });
+    var mer = []; for (var i = 0; i < HALVES; i++) mer.push(add(g, "path", {}));
+    add(g, "circle", { cx: C, cy: C, r: R });
+    function draw(turn) {
+      mer.forEach(function (m, i) { var lon = (turn + i / HALVES) * 2 * Math.PI; m.setAttribute("d", line(function (t) { return pt((t - 0.5) * Math.PI, lon); }, 32)); });
+    }
+    var raf = 0;
+    function frame(now) { draw((now % TURN) / TURN); raf = requestAnimationFrame(frame); }
+    draw(0.1);
+    // it only runs while the hero is on screen
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      var on = es[es.length - 1].isIntersecting;
+      if (on && !raf) raf = requestAnimationFrame(frame); else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(svg); else raf = requestAnimationFrame(frame);
+  })();
+
   // local time next to the place
   var clock = document.getElementById("clock");
   function tm() { clock.textContent = "(" + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase().replace(" ", "") + ")"; }
