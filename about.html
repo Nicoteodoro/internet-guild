@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>About · Internet Guild</title>
+<meta name="description" content="Internet Guild is a design and engineering studio for founders who embrace simplicity.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* about: a centered statement with client logos, a full-screen blue band with the facts, one quote, a footer with a giant wordmark */
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  :root { --blue: #0000FE; --ink: #1a1a1a; --grey: #8c8c88; --line: #e8e8e8; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fafafa; color: var(--ink); font-family: "Helvetica Now Display", Helvetica, Arial, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  p, h1, h2 { margin: 0; }
+
+  /* header: links left, logo in the middle, a call to action right; it stays on top */
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 8; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px; transition: color .3s ease; }
+  .top nav { display: flex; gap: 16px; }
+  .top nav a { opacity: .55; } .top nav a.on, .top nav a:hover { opacity: 1; }
+  .top .logo img { display: block; width: 120px; height: auto; }
+  .top .go { justify-self: end; padding: 7px 12px; border-radius: 999px; background: var(--ink); color: #ffffff; font-size: 12px; line-height: 14px; transition: background .3s ease, color .3s ease; }
+  .top.on-blue { color: #ffffff; }
+  .top.on-blue .go { background: #ffffff; color: var(--blue); }
+
+  /* 1. the statement, client logos below, a blue glow at the foot */
+  .intro { position: relative; min-height: 100vh; min-height: 100svh; padding: 200px 16px 160px; text-align: center; overflow: hidden; }
+  .intro::after { content: ""; position: absolute; left: 50%; bottom: -60vh; width: 140vw; height: 90vh; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 254, .55), rgba(0, 0, 254, .18) 55%, rgba(0, 0, 254, 0)); filter: blur(20px); pointer-events: none; }
+  .big { max-width: 560px; margin: 0 auto; font-size: 40px; line-height: 42px; font-weight: 700; letter-spacing: -0.02em; }
+  .big .globe { display: inline-block; width: 30px; height: 30px; vertical-align: -3px; margin: 0 2px; }
+  .big .globe svg { display: block; width: 100%; height: 100%; }
+  .big .dim { color: var(--grey); }
+  .logos { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 48px; max-width: 520px; margin: 96px auto 0; padding: 0; list-style: none; }
+  .logos li { display: flex; align-items: center; justify-content: center; height: 24px; }
+  .logos img { display: block; max-height: 22px; max-width: 120px; filter: brightness(0); opacity: .85; }
+
+  /* 2. full-screen blue band: where we are, what we do, the facts */
+  .band { position: relative; min-height: 100vh; min-height: 100svh; padding: 160px 16px 120px; color: #ffffff; overflow: hidden;
+    background: radial-gradient(60% 50% at 50% 38%, #4d4dff 0%, rgba(0, 0, 254, 0) 70%), radial-gradient(80% 60% at 15% 90%, #00009e 0%, rgba(0, 0, 254, 0) 70%), var(--blue); }
+  .band .inner { max-width: 440px; margin: 0 auto; }
+  .band .big { max-width: 560px; margin: 0 auto 120px; text-align: center; color: #ffffff; }
+  .band p { margin-bottom: 14px; }
+  .band dl { margin: 56px 0 0; display: grid; grid-template-columns: 110px 1fr; gap: 20px 16px; }
+  .band dt { color: rgba(255, 255, 255, .62); }
+  .band dd { margin: 0; }
+
+  /* 3. one quote */
+  .quote { padding: 160px 16px; text-align: center; }
+  .quote .mark { display: block; width: 32px; height: 32px; margin: 0 auto 28px; }
+  .quote .mark svg { display: block; width: 100%; height: 100%; }
+  .quote blockquote { max-width: 620px; margin: 0 auto; }
+  .quote p { font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.015em; }
+  .quote footer { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; text-align: left; }
+  .quote footer i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #ffffff; font-style: normal; font-size: 10px; }
+  .quote footer span { display: block; color: var(--grey); }
+
+  /* 4. footer: links, a short line, the call to action, then the name, huge */
+  .foot { position: relative; overflow: hidden; padding: 64px 16px 0; }
+  .foot .grid { display: grid; grid-template-columns: 1fr 1fr 2fr 1fr; gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .foot .col { display: grid; gap: 6px; align-content: start; }
+  .foot .col img { display: block; width: 96px; height: auto; margin-bottom: 8px; }
+  .foot .col a { opacity: .6; } .foot .col a:hover { opacity: 1; }
+  .foot .say p { margin-bottom: 20px; max-width: 360px; } .foot .say .dim { color: var(--grey); }
+  .foot .btn { display: inline-flex; padding: 8px 14px; border-radius: 999px; background: var(--blue); color: #ffffff; font-size: 12px; line-height: 14px; }
+  .foot .mail span { display: block; color: var(--grey); }
+  .foot .mail a { text-decoration: underline; text-underline-offset: 3px; }
+  .wordmark { margin: 56px -0.04em -0.2em; font-size: 15.6vw; line-height: .9; font-weight: 700; letter-spacing: -0.05em; white-space: nowrap; text-align: center;
+    background: linear-gradient(180deg, #0000FE, #6b6bff); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+
+  @media (max-width: 800px) {
+    .top { grid-template-columns: auto 1fr auto; gap: 12px; } .top .logo { order: -1; } .top nav { justify-self: center; }
+    .big { font-size: 28px; line-height: 31px; } .big .globe { width: 22px; height: 22px; }
+    .intro { padding-top: 150px; } .logos { grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 72px; }
+    .band { padding-top: 120px; } .band .big { margin-bottom: 72px; } .band dl { grid-template-columns: 1fr; gap: 4px; } .band dd { margin-bottom: 14px; }
+    .quote { padding: 112px 16px; } .quote p { font-size: 21px; line-height: 25px; }
+    .foot .grid { grid-template-columns: 1fr 1fr; } .foot .say { grid-column: 1 / -1; }
+  }
+
+  /* contact form (same as the home) */
+  html.locked, html.locked body { overflow: hidden; }
+  html.locked .dock { left: calc(50% - var(--sb, 0px) / 2); }
+  .shade, .ask, .ask .card { overscroll-behavior: contain; }
+  /* project inquiry: a small form in a white card over the page */
+  .ask { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(0, 0, 0, 0); transition: background .3s ease; }
+  .ask.open { display: flex; }
+  .ask.shown { background: rgba(0, 0, 0, 0.35); }
+  .ask .card { position: relative; width: min(480px, 100%); max-height: 100%; overflow: auto; padding: 32px; background: #ffffff; color: #000000; border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .3s ease, transform .3s ease; }
+  .ask.shown .card { opacity: 1; transform: none; }
+  .ask .x { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 0; background: none; font: inherit; font-size: 20px; line-height: 32px; color: #8c8c88; cursor: pointer; }
+  .ask h2 { margin: 0 0 24px; font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: 0; }
+  .ask form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .ask label { display: grid; gap: 6px; font-size: 12px; line-height: 15px; color: #8c8c88; }
+  .ask label.full { grid-column: 1 / -1; }
+  .ask input, .ask textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; background: #f2f2f2;
+    font: inherit; font-size: 14px; line-height: 18px; color: #000000; letter-spacing: 0.02em; outline: none; }
+  .ask textarea { min-height: 96px; resize: vertical; }
+  .ask input:focus, .ask textarea:focus { border-color: #0000FE; background: #ffffff; }
+  .ask .pick { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ask .pick legend { grid-column: 1 / -1; padding: 0; margin-bottom: 6px; font-size: 12px; line-height: 15px; color: #8c8c88; }
+  .ask .pick label { display: block; position: relative; cursor: pointer; }
+  .ask .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ask .pick span { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; background: #f2f2f2;
+    font-size: 14px; line-height: 18px; color: #000000; transition: border-color .15s ease, background .15s ease; }
+  .ask .pick span::before { content: ""; flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #b5b5b0; border-radius: 3px; background: #ffffff; }
+  .ask .pick input[type=radio] + span::before { border-radius: 50%; }
+  .ask .pick label:hover span { background: #ebebeb; }
+  .ask .pick input:checked + span { border-color: #0000FE; background: #ffffff; }
+  .ask .pick input:checked + span::before { border-color: #0000FE; background: #0000FE; box-shadow: inset 0 0 0 3px #ffffff; }
+  .ask .pick input:focus-visible + span { outline: 2px solid #0000FE; outline-offset: 2px; }
+  .ask .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ask .send { grid-column: 1 / -1; justify-self: end; padding: 8px 16px; border: 0; border-radius: 6px; background: #0000FE; color: #ffffff; font: inherit; font-size: 14px; line-height: 18px; cursor: pointer; }
+  .ask .send:disabled { opacity: .5; cursor: default; }
+  .ask .msg { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 17px; color: #c0392b; }
+  .ask .done { display: none; }
+  .ask.sent form, .ask.sent h2.q { display: none; }
+  .ask.sent .done { display: block; }
+  .ask .done p { margin: 0; color: #3a3a3a; }
+  .ask .alt { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #e6e6e6; font-size: 13px; line-height: 17px; color: #8c8c88; text-align: center; }
+  .ask .alt a { color: #000000; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 800px) {
+    .ask .card { padding: 24px 16px; }
+    .ask form { grid-template-columns: 1fr; }
+    .ask input, .ask textarea { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav aria-label="Main"><a href="/#work">Work</a><a class="on" href="/about">About</a></nav>
+  <a class="logo" href="/"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"></a>
+  <a class="go" href="mailto:webmaster@internetguild.co" data-contact>Start a project</a>
+</header>
+
+<main>
+  <section class="intro" aria-label="Internet Guild">
+    <h1 class="big">Internet Guild is a design and engineering studio based around the <span class="globe" aria-hidden="true"><svg viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M41 82C63.6437 82 82 63.6437 82 41C82 18.3563 63.6437 0 41 0C18.3563 0 0 18.3563 0 41C0 63.6437 18.3563 82 41 82Z" fill="#0000FE"/>
+<path d="M62.9423 25.7897C54.5396 13.6664 37.8998 10.6501 25.7764 19.0529C13.6529 27.4556 10.6367 44.0956 19.0396 56.2189C27.4423 68.3423 44.0821 71.3584 56.2055 62.9557C68.329 54.5529 71.3451 37.9131 62.9423 25.7897ZM66.6009 23.254C76.4042 37.398 72.8852 56.811 58.7412 66.6142C44.5974 76.4175 25.1842 72.8987 15.3809 58.7547C5.57768 44.6107 9.09663 25.1977 23.2406 15.3944C37.3845 5.59116 56.7977 9.10994 66.6009 23.254Z" fill="white"/>
+<path d="M13.3547 38.0919C13.5012 38.3032 15.3199 38.7553 16.4244 38.8986C17.5277 39.042 19.0867 38.9283 21.0801 38.4244C25.0597 37.4179 29.9528 35.0637 34.636 31.8178C39.3192 28.5719 43.2414 24.8163 45.5805 21.443C46.7521 19.7534 47.4054 18.3335 47.6586 17.2501C47.912 16.1656 47.7722 14.8997 47.6259 14.6885L51.2315 12.9133C52.3404 14.5133 52.4174 16.4479 51.9933 18.2628C51.5688 20.0791 50.5979 22.0188 49.2382 23.9796C46.5145 27.9075 42.1592 32.0195 37.1718 35.4763C32.1842 38.9331 26.8052 41.5681 22.1712 42.7398C19.8578 43.3248 17.7009 43.5531 15.8511 43.313C14.0028 43.0731 12.2183 42.3221 11.1094 40.7222L13.3547 38.0919Z" fill="white"/>
+<path d="M19.0493 56.2179C19.386 56.7037 20.1238 57.2293 21.6774 57.4305C23.2297 57.6316 25.3536 57.4658 28.0022 56.7955C33.292 55.4568 39.7482 52.3426 45.9031 48.0766C52.0582 43.8105 57.2401 38.8582 60.3506 34.3748C61.9077 32.1299 62.8084 30.1993 63.165 28.6753C63.5218 27.1499 63.2888 26.2745 62.9521 25.7887L66.6106 23.2529C67.9105 25.1283 68.0274 27.4338 67.4998 29.6893C66.9717 31.9461 65.7532 34.3962 64.0079 36.912C60.5131 41.9499 54.8981 47.2583 48.4389 51.7351C41.9799 56.2118 35.0383 59.6065 29.0943 61.1109C26.1261 61.862 23.4042 62.1431 21.1055 61.8454C18.8082 61.5478 16.6905 60.629 15.3906 58.7537L19.0493 56.2179Z" fill="white"/>
+<path d="M47.9815 36.1619C43.545 29.761 38.6037 24.7293 34.2734 21.7419C32.1019 20.2435 30.1832 19.3284 28.6339 18.9553C27.0856 18.5826 26.148 18.7981 25.5886 19.1858C25.0294 19.5734 24.4985 20.3756 24.3042 21.9564C24.1097 23.538 24.2932 25.6559 24.9339 28.2151C26.2113 33.3183 29.1886 39.7115 33.6251 46.1124C38.0616 52.5133 43.003 57.545 47.3332 60.5324C49.5047 62.0308 51.4234 62.9459 52.9727 63.319C54.521 63.6917 55.4586 63.4762 56.0178 63.0885C56.5772 62.7009 57.1081 61.8986 57.3024 60.3179C57.497 58.7363 57.3134 56.6184 56.6727 54.0592C55.3953 48.9558 52.418 42.5628 47.9815 36.1619ZM51.5706 33.6743C56.2371 40.407 59.4927 47.2965 60.9331 53.0509C61.6514 55.9204 61.9482 58.6256 61.6639 60.9388C61.3793 63.2529 60.4721 65.4175 58.5536 66.7471C56.6353 68.0768 54.2899 68.1665 52.0233 67.6207C49.7575 67.0751 47.3286 65.8477 44.8937 64.1678C40.0109 60.7993 34.7024 55.3327 30.036 48.6C25.3695 41.8673 22.114 34.9778 20.6735 29.2234C19.9552 26.3539 19.6584 23.6485 19.9428 21.3355C20.2273 19.0214 21.1345 16.8568 23.0529 15.5272C24.9713 14.1975 27.3167 14.1078 29.5833 14.6536C31.849 15.1992 34.278 16.4266 36.7129 18.1065C41.5957 21.475 46.9042 26.9416 51.5706 33.6743Z" fill="white"/>
+<path d="M67.2815 53.4121C68.0554 54.5288 63.2515 59.1983 56.5518 63.842C49.8519 68.4856 43.7932 71.3448 43.0193 70.2283C42.2454 69.1116 47.0493 64.4421 53.749 59.7984C60.4487 55.1547 66.5074 52.2954 67.2815 53.4121Z" fill="white"/>
+<path d="M38.3204 11.6327C39.0943 12.7494 34.2904 17.4191 27.5907 22.0626C20.8909 26.7063 14.8323 29.5656 14.0584 28.449C13.2845 27.3323 18.0882 22.6627 24.7881 18.0191C31.4878 13.3754 37.5464 10.5162 38.3204 11.6327Z" fill="white"/>
+</svg></span> <span class="dim">world.</span></h1>
+    <ul class="logos" id="logos" aria-label="Clients"></ul>
+  </section>
+
+  <section class="band" id="band" aria-label="The studio">
+    <h2 class="big">Currently in Lorem Ipsum <span id="clock"></span>.</h2>
+    <div class="inner">
+      <p>Internet Guild is a design and engineering studio. We design, build and ship websites, products and AI&#8209;powered experiences for founders who embrace simplicity.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+      <dl>
+        <dt>Services</dt><dd>Brand identity, websites, product design, AI, development.</dd>
+        <dt>Industries</dt><dd>Lorem ipsum, dolor sit, amet, consectetur.</dd>
+        <dt>Engagements</dt><dd>Lorem ipsum dolor sit amet.</dd>
+        <dt>Pricing</dt><dd>Projects start at $[lorem].</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="What a client said">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M41 82C63.6437 82 82 63.6437 82 41C82 18.3563 63.6437 0 41 0C18.3563 0 0 18.3563 0 41C0 63.6437 18.3563 82 41 82Z" fill="#0000FE"/>
+<path d="M62.9423 25.7897C54.5396 13.6664 37.8998 10.6501 25.7764 19.0529C13.6529 27.4556 10.6367 44.0956 19.0396 56.2189C27.4423 68.3423 44.0821 71.3584 56.2055 62.9557C68.329 54.5529 71.3451 37.9131 62.9423 25.7897ZM66.6009 23.254C76.4042 37.398 72.8852 56.811 58.7412 66.6142C44.5974 76.4175 25.1842 72.8987 15.3809 58.7547C5.57768 44.6107 9.09663 25.1977 23.2406 15.3944C37.3845 5.59116 56.7977 9.10994 66.6009 23.254Z" fill="white"/>
+<path d="M13.3547 38.0919C13.5012 38.3032 15.3199 38.7553 16.4244 38.8986C17.5277 39.042 19.0867 38.9283 21.0801 38.4244C25.0597 37.4179 29.9528 35.0637 34.636 31.8178C39.3192 28.5719 43.2414 24.8163 45.5805 21.443C46.7521 19.7534 47.4054 18.3335 47.6586 17.2501C47.912 16.1656 47.7722 14.8997 47.6259 14.6885L51.2315 12.9133C52.3404 14.5133 52.4174 16.4479 51.9933 18.2628C51.5688 20.0791 50.5979 22.0188 49.2382 23.9796C46.5145 27.9075 42.1592 32.0195 37.1718 35.4763C32.1842 38.9331 26.8052 41.5681 22.1712 42.7398C19.8578 43.3248 17.7009 43.5531 15.8511 43.313C14.0028 43.0731 12.2183 42.3221 11.1094 40.7222L13.3547 38.0919Z" fill="white"/>
+<path d="M19.0493 56.2179C19.386 56.7037 20.1238 57.2293 21.6774 57.4305C23.2297 57.6316 25.3536 57.4658 28.0022 56.7955C33.292 55.4568 39.7482 52.3426 45.9031 48.0766C52.0582 43.8105 57.2401 38.8582 60.3506 34.3748C61.9077 32.1299 62.8084 30.1993 63.165 28.6753C63.5218 27.1499 63.2888 26.2745 62.9521 25.7887L66.6106 23.2529C67.9105 25.1283 68.0274 27.4338 67.4998 29.6893C66.9717 31.9461 65.7532 34.3962 64.0079 36.912C60.5131 41.9499 54.8981 47.2583 48.4389 51.7351C41.9799 56.2118 35.0383 59.6065 29.0943 61.1109C26.1261 61.862 23.4042 62.1431 21.1055 61.8454C18.8082 61.5478 16.6905 60.629 15.3906 58.7537L19.0493 56.2179Z" fill="white"/>
+<path d="M47.9815 36.1619C43.545 29.761 38.6037 24.7293 34.2734 21.7419C32.1019 20.2435 30.1832 19.3284 28.6339 18.9553C27.0856 18.5826 26.148 18.7981 25.5886 19.1858C25.0294 19.5734 24.4985 20.3756 24.3042 21.9564C24.1097 23.538 24.2932 25.6559 24.9339 28.2151C26.2113 33.3183 29.1886 39.7115 33.6251 46.1124C38.0616 52.5133 43.003 57.545 47.3332 60.5324C49.5047 62.0308 51.4234 62.9459 52.9727 63.319C54.521 63.6917 55.4586 63.4762 56.0178 63.0885C56.5772 62.7009 57.1081 61.8986 57.3024 60.3179C57.497 58.7363 57.3134 56.6184 56.6727 54.0592C55.3953 48.9558 52.418 42.5628 47.9815 36.1619ZM51.5706 33.6743C56.2371 40.407 59.4927 47.2965 60.9331 53.0509C61.6514 55.9204 61.9482 58.6256 61.6639 60.9388C61.3793 63.2529 60.4721 65.4175 58.5536 66.7471C56.6353 68.0768 54.2899 68.1665 52.0233 67.6207C49.7575 67.0751 47.3286 65.8477 44.8937 64.1678C40.0109 60.7993 34.7024 55.3327 30.036 48.6C25.3695 41.8673 22.114 34.9778 20.6735 29.2234C19.9552 26.3539 19.6584 23.6485 19.9428 21.3355C20.2273 19.0214 21.1345 16.8568 23.0529 15.5272C24.9713 14.1975 27.3167 14.1078 29.5833 14.6536C31.849 15.1992 34.278 16.4266 36.7129 18.1065C41.5957 21.475 46.9042 26.9416 51.5706 33.6743Z" fill="white"/>
+<path d="M67.2815 53.4121C68.0554 54.5288 63.2515 59.1983 56.5518 63.842C49.8519 68.4856 43.7932 71.3448 43.0193 70.2283C42.2454 69.1116 47.0493 64.4421 53.749 59.7984C60.4487 55.1547 66.5074 52.2954 67.2815 53.4121Z" fill="white"/>
+<path d="M38.3204 11.6327C39.0943 12.7494 34.2904 17.4191 27.5907 22.0626C20.8909 26.7063 14.8323 29.5656 14.0584 28.449C13.2845 27.3323 18.0882 22.6627 24.7881 18.0191C31.4878 13.3754 37.5464 10.5162 38.3204 11.6327Z" fill="white"/>
+</svg></span>
+    <blockquote>
+      <p>&ldquo;He clearly understood our vision, proposed solutions that truly aligned with our ideas, and took the time to teach us how to maintain the site ourselves.&rdquo;</p>
+      <footer><i>KB</i><div><b>Karen Brendel</b><span>Growth Manager, Eureka Labs</span></div></footer>
+    </blockquote>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="grid">
+    <div class="col"><img src="/logo-guild.svg?v=3" alt="Internet Guild" width="408" height="59"><a href="#">X / Twitter</a><a href="#">LinkedIn</a></div>
+    <div class="col"><a href="/#work">Work</a><a href="/about">About</a></div>
+    <div class="say"><p>Design and engineering for the new web. <span class="dim">Websites, products and AI for founders who embrace simplicity.</span></p><a class="btn" href="mailto:webmaster@internetguild.co" data-contact>Start a project</a></div>
+    <div class="mail"><span>Prefer email?</span><a href="mailto:webmaster@internetguild.co">webmaster@internetguild.co</a></div>
+  </div>
+  <div class="wordmark" aria-hidden="true">Internet Guild</div>
+</footer>
+
+<div class="ask" id="ask" aria-hidden="true">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <h2 class="q" id="ask-title">Tell us about your project</h2>
+    <form novalidate>
+      <label>Your name<input name="name" autocomplete="name" placeholder="Jane Doe" required></label>
+      <label>Company<input name="company" autocomplete="organization" placeholder="Acme Inc."></label>
+      <label class="full">Email<input name="email" type="email" autocomplete="email" placeholder="jane@acme.com" required></label>
+      <label class="full">Website or product link (optional)<input name="link" placeholder="acme.com"></label>
+      <label class="full">What do you need?<input name="services" placeholder="Brand, website, product, AI…"></label>
+      <fieldset class="pick">
+        <legend>Budget</legend>
+        <label><input type="radio" name="budget" value="Under $10k"><span>Under $10k</span></label>
+        <label><input type="radio" name="budget" value="$10k–$25k"><span>$10k–$25k</span></label>
+        <label><input type="radio" name="budget" value="$25k–$50k"><span>$25k–$50k</span></label>
+        <label><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+      </fieldset>
+      <label class="full">What are you building?<textarea name="message" placeholder="A few lines about the project and the timing." required></textarea></label>
+      <div class="trap" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off"></div>
+      <p class="msg" role="alert" hidden></p>
+      <button class="send" type="submit">Send</button>
+    </form>
+    <div class="done" role="status">
+      <h2>Thanks, we got it.</h2>
+      <p>We'll get back to you soon.</p>
+    </div>
+    <p class="alt">Prefer email? <a href="mailto:webmaster@internetguild.co">webmaster@internetguild.co</a></p>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  "use strict";
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+  // scroll lock for the window and the form; the space of the vanished scrollbar is kept so nothing shifts
+  function lockScroll() {
+    var root = document.documentElement, sb = window.innerWidth - root.clientWidth;
+    root.style.setProperty("--sb", sb + "px"); root.style.paddingRight = sb ? sb + "px" : "";
+    root.classList.add("locked");
+  }
+  function unlockScroll() {
+    var root = document.documentElement;
+    root.classList.remove("locked"); root.style.paddingRight = ""; root.style.removeProperty("--sb");
+  }
+
+  var CLIENT_LOGOS = [
+    { name: "Towerbank", src: "/clients/towerbank.svg" },
+    { name: "Buenbit", src: "/clients/buenbit.svg" },
+    { name: "Emi", src: "/clients/emi.png" },
+    { name: "Cary Health", src: "/clients/cary-health.svg" },
+    { name: "peiGo", src: "/clients/peigo.svg" },
+    { name: "ikigii", src: "/clients/ikigii.svg?v=2" }
+  ];
+  var ul = document.getElementById("logos");
+  CLIENT_LOGOS.forEach(function (c) { var li = el("li"), im = el("img"); im.src = c.src; im.alt = c.name; li.appendChild(im); ul.appendChild(li); });
+  // local time next to the place
+  var clock = document.getElementById("clock");
+  function tm() { clock.textContent = "(" + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase().replace(" ", "") + ")"; }
+  tm(); setInterval(tm, 30000);
+  // header turns white over the blue band
+  var bar = document.querySelector(".top"), band = document.getElementById("band");
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { bar.classList.toggle("on-blue", es[0].isIntersecting); }, { rootMargin: "-30px 0px -100% 0px" }).observe(band);
+
+  // project inquiry: every link marked data-contact opens the form; it posts to /api/contact, which sends it to Slack
+  var ask = document.getElementById("ask"), askForm = ask.querySelector("form"), askMsg = ask.querySelector(".msg"), askSend = ask.querySelector(".send"), askFrom = null;
+  function askOpen(from) {
+    askFrom = from; ask.classList.remove("sent"); askMsg.hidden = true;
+    ask.classList.add("open"); ask.setAttribute("aria-hidden", "false"); lockScroll();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ask.classList.add("shown"); askForm.elements.name.focus(); }); });
+  }
+  function askClose() {
+    if (!ask.classList.contains("open")) return;
+    ask.classList.remove("shown"); ask.setAttribute("aria-hidden", "true"); unlockScroll();
+    setTimeout(function () { ask.classList.remove("open"); }, 300);
+    if (askFrom) askFrom.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-contact]");
+    if (a) { e.preventDefault(); askOpen(a); }
+  });
+  ask.querySelector(".x").addEventListener("click", askClose);
+  ask.addEventListener("click", function (e) { if (e.target === ask) askClose(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") askClose(); });
+  function askError(t) { askMsg.textContent = t; askMsg.hidden = false; }
+  askForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = askForm.elements, data = { name: el.name.value, company: el.company.value, email: el.email.value, link: el.link.value, message: el.message.value, website_url: el.website_url.value,
+      services: el.services.value,
+      budget: (askForm.querySelector("[name=budget]:checked") || {}).value || "" };
+    if (!data.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) || !data.message.trim()) {
+      askError("Please add your name, a valid email and a few lines about the project."); return;
+    }
+    askMsg.hidden = true; askSend.disabled = true; askSend.textContent = "Sending…";
+    fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); ask.classList.add("sent"); askForm.reset(); })
+      .catch(function () { askError("Something went wrong. Please write to webmaster@internetguild.co."); })
+      .then(function () { askSend.disabled = false; askSend.textContent = "Send"; });
+  });
+})();
+</script>
+</body>
+</html>
