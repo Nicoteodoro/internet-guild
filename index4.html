@@ -11,37 +11,39 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/HelveticaNowDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* index 4: one white screen; the studio in the middle, the Earth drawn with our letters on both sides */
+  /* index 4: one blue screen, everything on it in white; the studio in the middle, the Earth drawn with our letters on both sides */
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-  :root { --blue: #0000FE; --ink: #1a1a1a; --grey: #8c8c88; --line: #ededed; --mid: min(890px, 50vw); }
+  :root { --blue: #0000FE; --ink: #1a1a1a; --dim: rgba(255, 255, 255, .64); --mid: min(890px, 50vw); }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #ffffff; color: var(--ink); font-family: "Helvetica Now Display", Helvetica, Arial, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--blue); color: #ffffff; font-family: "Helvetica Now Display", Helvetica, Arial, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   p, h1, h2 { margin: 0; }
 
   .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
   .earth { position: absolute; top: 0; height: 100%; width: calc(50% - var(--mid) / 2); }
   .earth.l { left: 0; } .earth.r { right: 0; }
-  .corner { position: absolute; z-index: 1; font-size: 12px; line-height: 16px; color: var(--grey); }
-  a.corner:hover { color: var(--blue); }
+  .corner { position: absolute; z-index: 1; font-size: 12px; line-height: 16px; color: var(--dim); }
+  a.corner:hover { color: #ffffff; }
   .tl { top: 32px; left: 32px; } .tr { top: 32px; right: 32px; } .bl { bottom: 32px; left: 32px; } .br { bottom: 32px; right: 32px; }
   .mid { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--mid); transform: translateX(-50%); padding: 96px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .mark { position: absolute; z-index: 1; top: 25px; left: 50%; transform: translateX(-50%); }
   .mark img { display: block; width: 200px; height: auto; }
   .hero h1 { max-width: 14.5em; font-size: clamp(30px, 2.75vw, 44px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-  .hero h1 .gw { white-space: nowrap; color: var(--blue); }
+  .hero h1 .gw { white-space: nowrap; }
+  .hero .globe svg path[fill="#0000FE"] { fill: #ffffff; }
+  .hero .globe svg path[fill="white"] { fill: var(--blue); }
   .hero .globe { display: inline-block; width: .82em; height: .82em; vertical-align: -.115em; }
   .hero .globe svg { display: block; width: 100%; height: 100%; }
-  .lead { margin-top: 16px; font-size: 18px; line-height: 23px; color: var(--grey); } .lead b { color: var(--ink); font-weight: 500; }
+  .lead { margin-top: 16px; font-size: 18px; line-height: 23px; color: var(--dim); } .lead b { color: #ffffff; font-weight: 500; }
   .acts { display: flex; gap: 8px; margin-top: 24px; }
-  .act { padding: 9px 16px; border-radius: 4px; background: #f0f0f0; font-size: 14px; line-height: 18px; }
-  .act:hover { background: #e6e6e6; } .act.main { background: var(--blue); color: #ffffff; } .act.main:hover { opacity: .85; }
-  .cl { margin-top: 72px; font-size: 12px; line-height: 16px; color: var(--grey); }
+  .act { padding: 9px 16px; border-radius: 4px; background: rgba(255, 255, 255, .16); font-size: 14px; line-height: 18px; }
+  .act:hover { background: rgba(255, 255, 255, .24); } .act.main { background: #ffffff; color: var(--blue); } .act.main:hover { opacity: .88; }
+  .cl { margin-top: 72px; font-size: 12px; line-height: 16px; color: var(--dim); }
   .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 28px; margin: 18px 0 0; padding: 0; list-style: none; }
-  .logos img { display: block; height: 20px; width: auto; filter: brightness(0); opacity: .5; }
+  .logos img { display: block; height: 20px; width: auto; filter: brightness(0) invert(1); }
 
 
   /* phones: one column; the Earth rises from the foot of the screen */
@@ -50,7 +52,7 @@
     .hero { min-height: 640px; } .earth.r { display: none; }
     .earth.l { top: auto; bottom: 0; width: 100%; height: 26%; }
     .mid { padding: 84px 16px 28vh; } .mark img { width: 150px; } .mark { top: 22px; }
-    .tl, .tr { display: none; } .bl { left: 16px; bottom: 14px; } .br { right: 16px; bottom: 14px; } .bl, .br { color: var(--ink); background: #ffffff; border-radius: 4px; padding: 2px 6px; }
+    .tl, .tr { display: none; } .bl { left: 16px; bottom: 14px; } .br { right: 16px; bottom: 14px; } .bl, .br { color: #ffffff; background: var(--blue); border-radius: 4px; padding: 2px 6px; }
     .lead { font-size: 16px; line-height: 21px; } .cl { margin-top: 36px; } .logos { gap: 14px 24px; max-width: 320px; } .logos img { height: 17px; }
 
   }
@@ -217,10 +219,10 @@
     }
     function draw(turn) {
       sides.forEach(function (s) {
-        s.x.clearRect(0, 0, s.w, s.h); s.x.fillStyle = "#0000FE";
+        s.x.clearRect(0, 0, s.w, s.h); s.x.fillStyle = "#ffffff";
         s.cells.forEach(function (c) {
           if (land(c[2], c[3] - turn)) { s.x.globalAlpha = c[4]; s.x.fillText(c[5], c[0], c[1]); }
-          else if (c[6]) { s.x.globalAlpha = 0.22; s.x.fillText("\u00b7", c[0], c[1]); }
+          else if (c[6]) { s.x.globalAlpha = 0.3; s.x.fillText("\u00b7", c[0], c[1]); }
         });
       });
     }
@@ -250,7 +252,7 @@
     var NS = "http://www.w3.org/2000/svg", C = 41, R = 28.9, TURN = 8000, HALVES = 8, mer = [];
     var g = document.createElementNS(NS, "g");
     g.setAttribute("transform", "rotate(-34.7 41 41)");
-    g.setAttribute("style", "fill: none; stroke: #ffffff; stroke-width: 4");
+    g.setAttribute("style", "fill: none; stroke: var(--blue); stroke-width: 4");
     for (var i = 0; i < HALVES; i++) mer.push(g.appendChild(document.createElementNS(NS, "path")));
     still.parentNode.replaceChild(g, still);
     // each meridian is half an ellipse from pole to pole; the ones at the back are hidden
